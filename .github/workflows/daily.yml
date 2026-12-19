@@ -1,6 +1,6 @@
 name: daily-devops-jobs
-# Daily check of every company with a known job endpoint. Results land in results/latest.json
-# and results/latest.csv (plus a dated copy) before 05:30 IST.
+# Daily check of every company with a known job endpoint. Results land in results/latest.json,
+# results/latest.csv and results/health.json (plus dated copies) before 05:30 IST.
 on:
   schedule:
     - cron: '0 23 * * *'    # 23:00 UTC = 04:30 IST
@@ -20,7 +20,17 @@ jobs:
         with:
           python-version: '3.12'
       - name: Check companies for new DevOps / SRE / cloud roles in India
-        run: python3 jobwatch.py run --hours 24
+        id: check
+        continue-on-error: true          # results are saved even if this step fails
+        timeout-minutes: 52
+        run: python3 jobwatch.py run --hours 24 --max-minutes 45
+      - name: Record run status
+        if: always()
+        run: |
+          mkdir -p results
+          printf '{"workflow":"daily","outcome":"%s","finished_utc":"%s","run_url":"%s"}\n' \
+            "${{ steps.check.outcome }}" "$(date -u +%FT%TZ)" \
+            "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" > results/run_status.json
       - name: Save results
         if: always()
         run: |
@@ -28,5 +38,14 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add results/ state/
           git diff --cached --quiet && exit 0
-          git commit -m "daily: results $(TZ=Asia/Kolkata date +%F)"
-          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
+          git commit -q -m "daily: results $(TZ=Asia/Kolkata date +%F)"
+          for i in 1 2 3 4 5; do
+            git pull --rebase -q && git push -q && exit 0
+            sleep $((i * 10))
+          done
+          echo "::error::could not push results"; exit 1
+      - name: Fail the run if the check failed (GitHub then emails the repo owner)
+        if: steps.check.outcome != 'success'
+        run: |
+          echo "::error::daily check outcome: ${{ steps.check.outcome }} (see results/health.json)"
+          exit 1

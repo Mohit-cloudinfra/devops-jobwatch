@@ -1,13 +1,19 @@
 name: detect-job-systems
-# One-time build of each company's job system (resumable). Runs nightly at 01:00 IST;
-# once every company is checked it finishes in seconds. Manual run: Actions tab > Run workflow.
+# Nightly at 01:00 IST. Until every company has been checked once, it works through the list
+# (resumable, stops after 170 min and continues the next night). After that it exits in seconds,
+# except on Sundays (IST), when it spends up to 40 min re-checking broken companies and
+# companies with no job page found in the last 4 weeks. Manual run: Actions tab > Run workflow.
 on:
   schedule:
     - cron: '30 19 * * *'   # 19:30 UTC = 01:00 IST
   workflow_dispatch:
     inputs:
       redo:
-        description: 'Re-check every company (slow)'
+        description: 'Re-check every company (slow, ~2-3 h)'
+        type: boolean
+        default: false
+      maintenance:
+        description: 'Run the Sunday maintenance pass now'
         type: boolean
         default: false
 permissions:
@@ -24,14 +30,27 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Detect job systems (stops after 170 min, continues next night)
-        run: python3 jobwatch.py detect --max-minutes 170 ${{ inputs.redo && '--redo' || '' }}
+      - name: Detect job systems
+        id: detect
+        continue-on-error: true
+        run: >
+          python3 jobwatch.py detect --auto --max-minutes 170 --maintenance-minutes 40
+          ${{ inputs.redo && '--redo' || '' }} ${{ inputs.maintenance && '--maintenance' || '' }}
       - name: Save progress
         if: always()
         run: |
           git config user.name "jobwatch-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add companies.csv state/
+          git add companies.csv state/ats_directory.csv 2>/dev/null || git add companies.csv
           git diff --cached --quiet && exit 0
-          git commit -m "detect: update company job systems"
-          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
+          git commit -q -m "detect: update company job systems"
+          for i in 1 2 3 4 5; do
+            git pull --rebase -q && git push -q && exit 0
+            sleep $((i * 10))
+          done
+          echo "::error::could not push detection progress"; exit 1
+      - name: Fail the run if detection crashed
+        if: steps.detect.outcome != 'success'
+        run: |
+          echo "::error::detection outcome: ${{ steps.detect.outcome }}"
+          exit 1

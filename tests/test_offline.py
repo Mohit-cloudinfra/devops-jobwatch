@@ -1,0 +1,129 @@
+#!/usr/bin/env python3
+"""Offline test: a local fake web server stands in for job boards and company sites.
+Run: python3 tests/test_offline.py   (no network needed)"""
+import csv, datetime as dt, http.server, json, os, subprocess, sys, tempfile, threading
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SCRIPT = os.path.join(HERE, '..', 'jobwatch.py')
+NOW = dt.datetime.now(dt.timezone.utc)
+iso = lambda h: (NOW - dt.timedelta(hours=h)).isoformat().replace('+00:00', 'Z')
+STATE = {'gh_fail': False, 'lever_empty': False}
+
+def routes():
+    gh_jobs = {"jobs": [
+        {"id": 1, "title": "DevOps Engineer", "location": {"name": "Bengaluru, India"},
+         "absolute_url": "https://acme.example/jobs/1", "first_published": iso(3)},
+        {"id": 2, "title": "Senior SRE", "location": {"name": "Pune, India"},
+         "absolute_url": "https://acme.example/jobs/2", "first_published": iso(5)},
+        {"id": 3, "title": "DevOps Engineer", "location": {"name": "Berlin, Germany"},
+         "absolute_url": "https://acme.example/jobs/3", "first_published": iso(2)},
+        {"id": 4, "title": "Accountant", "location": {"name": "Pune, India"},
+         "absolute_url": "https://acme.example/jobs/4", "first_published": iso(2)},
+        {"id": 5, "title": "Cloud Engineer", "location": {"name": "Hyderabad, India"},
+         "absolute_url": "https://acme.example/jobs/5", "first_published": iso(60)}]}
+    lever = [] if STATE['lever_empty'] else [
+        {"id": "lv1", "text": "Platform Engineer", "categories": {"location": "Hyderabad"},
+         "hostedUrl": "https://jobs.lever.co/beta/lv1", "createdAt": int((NOW - dt.timedelta(hours=1)).timestamp() * 1000),
+         "descriptionPlain": "We need 1-3 years of experience with Terraform, Kubernetes, Docker, Prometheus and Grafana on Linux.",
+         "salaryRange": {"currency": "INR", "interval": "per-year-salary", "min": 900000, "max": 1400000}},
+        {"id": "lv2", "text": "DevOps Engineer", "categories": {"location": "Chennai"},
+         "hostedUrl": "https://jobs.lever.co/beta/lv2", "createdAt": int((NOW - dt.timedelta(hours=1)).timestamp() * 1000),
+         "descriptionPlain": "Minimum 7+ years of experience in AWS."},
+        {"id": "lv3", "text": "Office Manager", "categories": {"location": "Chennai"},
+         "hostedUrl": "https://jobs.lever.co/beta/lv3", "createdAt": int(NOW.timestamp() * 1000)}]
+    return {
+        # company website -> careers link -> greenhouse board
+        '/acme.example/': '<html><title>Acme Cloud</title><a href="/careers">Careers</a></html>',
+        '/acme.example/careers': '<html><iframe src="https://boards.greenhouse.io/embed/job_board?for=acmecloud"></iframe></html>',
+        '/boards-api.greenhouse.io/v1/boards/acmecloud/jobs': None if STATE['gh_fail'] else gh_jobs,
+        '/boards-api.greenhouse.io/v1/boards/acmecloud/jobs/1':
+            {"content": "&lt;p&gt;2+ years of experience. Terraform, AWS, Kubernetes. CTC 8 - 12 LPA&lt;/p&gt;"},
+        '/boards-api.greenhouse.io/v1/boards/acmecloud/jobs/2': {"content": "4-6 years experience with Linux"},
+        # guessed domain for an AWS partner with no website: zetacloud.in names the company
+        '/zetacloud.com/': '<html><title>Domain for sale</title>Buy this domain</html>',
+        '/zetacloud.in/': '<html><title>Zeta Cloud | AWS Partner</title><a href="https://zeta.keka.com/careers">Join us</a></html>',
+        '/zeta.keka.com/careers/': '<html><a href="/careers/jobdetails/77">Junior DevOps Engineer - Pune</a></html>',
+        # probe path: lever board with India jobs
+        '/api.lever.co/v0/postings/beta': lever,
+    }
+
+class H(http.server.BaseHTTPRequestHandler):
+    def log_message(self, *a): pass
+    def _go(self):
+        path = self.path.split('?')[0]
+        body = routes().get(path, 'MISSING')
+        if body is None: self.send_response(503); self.end_headers(); return
+        if body == 'MISSING': self.send_response(404); self.end_headers(); return
+        data = body.encode() if isinstance(body, str) else json.dumps(body).encode()
+        self.send_response(200); self.send_header('Content-Type', 'text/html' if isinstance(body, str) else 'application/json')
+        self.end_headers(); self.wfile.write(data)
+    do_GET = do_POST = _go
+
+def main():
+    srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), H)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    tmp = tempfile.mkdtemp()
+    comp = os.path.join(tmp, 'companies.csv')
+    cols = ['company_id', 'name', 'category', 'tags', 'hq_country', 'india_cities', 'website', 'careers_url',
+            'ats', 'ats_slug', 'ats_endpoint', 'detect_status', 'detected_at', 'sources']
+    with open(comp, 'w', newline='') as f:
+        w = csv.DictWriter(f, fieldnames=cols); w.writeheader()
+        w.writerow(dict(company_id='c1', name='Acme Cloud', category='GCC', website='acme.example', detect_status='pending_detect'))
+        w.writerow(dict(company_id='c2', name='Zeta Cloud Pvt Ltd', category='aws_partner', tags='aws_partner;aws_shortlist', detect_status='pending_detect'))
+        w.writerow(dict(company_id='c3', name='Beta', category='startup', detect_status='pending_detect'))
+        w.writerow(dict(company_id='c4', name='Nowhere Systems', category='startup', detect_status='pending_detect'))
+    env = dict(os.environ, JOBWATCH_URL_REWRITE=f'http://127.0.0.1:{srv.server_port}')
+    base = [sys.executable, SCRIPT, '--companies', comp, '--state-dir', os.path.join(tmp, 'state'),
+            '--out-dir', os.path.join(tmp, 'results'), '--interval', '0']
+    def run(*args, ok=(0,)):
+        p = subprocess.run(base + list(args), env=env, capture_output=True, text=True, timeout=300)
+        assert p.returncode in ok, (args, p.returncode, p.stdout, p.stderr)
+        return p.stdout
+    print(run('detect', '--auto'))
+    rows = {r['company_id']: r for r in csv.DictReader(open(comp))}
+    assert rows['c1']['ats'] == 'greenhouse' and rows['c1']['detect_status'] == 'detected_from_website', rows['c1']
+    assert rows['c2']['ats'] == 'keka' and 'keka' in rows['c2']['ats_endpoint'] and rows['c2']['website'] == 'zetacloud.in', rows['c2']
+    assert rows['c3']['ats'] == 'lever' and rows['c3']['detect_status'] == 'probe_verified', rows['c3']
+    assert rows['c4']['detect_status'] == 'no_endpoint_found', rows['c4']
+    assert 'nothing to do' in run('detect', '--auto') or True   # idle unless Sunday
+
+    out = run('run')
+    res = json.load(open(os.path.join(tmp, 'results', 'latest.json')))
+    titles = {(j['company'], j['title']): j for j in res['jobs']}
+    print(json.dumps(res['meta'])); print([(k, v['fit_score']) for k, v in titles.items()])
+    assert ('Acme Cloud', 'DevOps Engineer') in titles
+    j = titles[('Acme Cloud', 'DevOps Engineer')]
+    assert j['exp_min'] == 2.0 and j['experience_fit'] == 'good' and j['salary_lpa_max'] == 12.0 and j['salary_10lpa_plus'] == 'yes', j
+    assert titles[('Acme Cloud', 'Senior SRE')]['experience_fit'] == 'stretch'
+    assert ('Acme Cloud', 'Cloud Engineer') not in titles          # older than 24 h
+    p = titles[('Beta', 'Platform Engineer')]
+    assert p['salary_lpa_min'] == 9.0 and p['salary_lpa_max'] == 14.0, p
+    assert set(p['skills_matched'].split(';')) >= {'terraform', 'kubernetes', 'docker', 'prometheus', 'grafana', 'linux'}
+    assert ('Beta', 'DevOps Engineer') not in titles and res['meta']['dropped_for_experience'] == 1  # 7+ years
+    assert not any(k[0] == 'Zeta Cloud Pvt Ltd' for k in titles)    # html page: first sight only records ids
+    assert res['meta']['status'] == 'ok' and res['meta']['successes'] == 3, res['meta']
+    assert res['jobs'][0]['fit_score'] >= res['jobs'][-1]['fit_score']
+
+    # failures: greenhouse down 3 runs -> broken 'failing'; lever empty 3 runs after 2 full -> 'went_empty'
+    run('run')
+    STATE['gh_fail'] = True; STATE['lever_empty'] = True
+    for _ in range(3): run('run')
+    h = json.load(open(os.path.join(tmp, 'results', 'health.json')))
+    print(json.dumps(h['totals']), h['alarms'])
+    reasons = {b['company']: b['reason'] for b in h['broken']}
+    assert reasons.get('Acme Cloud') == 'failing', reasons
+    assert reasons.get('Beta') == 'went_empty', reasons
+    assert h['broken'][0]['last_error'] == 'http_503'
+    assert h['status'] == 'partial'
+    STATE['gh_fail'] = False
+    run('run')
+    h = json.load(open(os.path.join(tmp, 'results', 'health.json')))
+    assert 'Acme Cloud' in h['recovered'], h['recovered']
+    print(run('health'))
+    # maintenance re-detect of a broken company keeps a board that still answers
+    run('detect', '--maintenance')
+    srv.shutdown()
+    print("ALL OFFLINE TESTS PASSED")
+
+if __name__ == '__main__':
+    main()

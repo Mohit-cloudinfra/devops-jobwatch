@@ -2,21 +2,27 @@
 """jobwatch: watch company career pages / ATS boards for new DevOps, SRE,
 cloud and platform roles in India.
 
-Stdlib only (Python 3.9+). Two commands:
+Stdlib only (Python 3.9+). Commands:
 
-  python3 jobwatch.py detect   # one-time (resumable): find each company's job system
-  python3 jobwatch.py run      # daily: list matching India roles posted in the last 24h
+  python3 jobwatch.py detect --auto  # nightly: finish/repair each company's job system
+  python3 jobwatch.py run            # daily: list matching India roles posted in the last 24h
+  python3 jobwatch.py health         # print the health summary of the last run
 
 See README.md for details. Reads/writes files next to this script by default.
 """
-import argparse, csv, concurrent.futures as cf, datetime as dt, gzip, html, io, json
+import argparse, csv, concurrent.futures as cf, datetime as dt, gzip, html, json, random
 import os, re, sys, threading, time, unicodedata, urllib.error, urllib.parse, urllib.request
+from collections import Counter
 
+VERSION = "2.0"
 HERE = os.path.dirname(os.path.abspath(__file__))
-UA = "Mozilla/5.0 (X11; Linux x86_64) jobwatch/1.0 (+public job board reader)"
+# Generic, no personal details.
+UA = "Mozilla/5.0 (compatible; jobwatch/2.0; reads public job listings)"
 TIMEOUT = 20
-COLS = ['company_id', 'name', 'category', 'hq_country', 'india_cities', 'careers_url', 'ats',
-        'ats_slug', 'ats_endpoint', 'detect_status', 'sources']
+IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
+COLS = ['company_id', 'name', 'category', 'tags', 'hq_country', 'india_cities', 'website', 'careers_url',
+        'ats', 'ats_slug', 'ats_endpoint', 'detect_status', 'detected_at', 'sources']
+PENDING = ('', 'pending_detect', 'seed_from_source')
 
 # Public ATS directory used to map company names to board slugs (CC BY 4.0, LastRound AI).
 ATS_DIRECTORY_URL = ("https://datahub.io/lastroundai-hiring-data/lastroundai-hiring-data/_r/-/"
@@ -40,15 +46,33 @@ INDIA_RE = re.compile(r"""\b(india|bengaluru|bangalore|hyderabad|secunderabad|pu
     karnataka|telangana|maharashtra|tamil\s+nadu|kerala|haryana|andhra\s+pradesh|gujarat)\b""",
                       re.I | re.X)
 
+# Fit score: Sai's core skills. Lambda / DynamoDB are deliberately not boosted.
+SKILLS = [  # (name, regex, points)
+    ('terraform', re.compile(r'\bterraform\b|\bopentofu\b', re.I), 15),
+    ('kubernetes', re.compile(r'\bkubernetes\b|\bk8s\b|\beks\b|\baks\b|\bgke\b|\bhelm\b|\bopenshift\b', re.I), 15),
+    ('aws', re.compile(r'\baws\b|amazon web services|\bec2\b|\bcloudformation\b', re.I), 13),
+    ('docker', re.compile(r'\bdocker\b|\bcontainers?\b|\bpodman\b', re.I), 12),
+    ('linux', re.compile(r'\blinux\b|\bunix\b|\brhel\b|\bubuntu\b|\bbash\b|shell scripting', re.I), 12),
+    ('prometheus', re.compile(r'\bprometheus\b', re.I), 10),
+    ('grafana', re.compile(r'\bgrafana\b', re.I), 8),
+]
+CORE_TITLE_RE = re.compile(r'\b(dev\s*-?\s*ops|sre|site\s+reliability|platform\s+engineer|cloud\s+engineer|'
+                           r'infrastructure\s+engineer)\b', re.I)
+MAX_EXP_KEEP = 4          # minimum stated experience above this -> dropped
+EXP_RE = re.compile(r'(\d{1,2}(?:\.\d)?)\s*\+?\s*(?:(?:-|–|—|to)\s*(\d{1,2}(?:\.\d)?)\s*\+?\s*)?'
+                    r'(?:years?|yrs?)\b', re.I)
+
 # ---------------------------------------------------------------- polite HTTP
 class Http:
-    """Per-host rate limiting + small retry. Optional URL rewrite for offline tests."""
+    """Per-host rate limiting, retries with exponential backoff + jitter, Retry-After,
+    per-request timeouts. Never raises. Optional URL rewrite for offline tests."""
     def __init__(self, per_host_interval=0.3, rewrite=None):
         self.interval = per_host_interval
         self.rewrite = rewrite or os.environ.get("JOBWATCH_URL_REWRITE")
         self.lock = threading.Lock()
         self.next_ok = {}
         self.count = 0
+        self.local = threading.local()   # last status/error seen by this thread
 
     def _wait(self, host):
         with self.lock:
@@ -59,42 +83,62 @@ class Http:
         if t > now:
             time.sleep(t - now)
 
-    def get(self, url, data=None, headers=None, accept="application/json"):
+    def _backoff(self, host, attempt, retry_after=None):
+        delay = min(30.0, (2 ** attempt) + random.uniform(0, 1))
+        if retry_after:
+            try: delay = min(60.0, max(delay, float(retry_after)))
+            except ValueError: pass
+        with self.lock:   # also slow every other request to this host
+            self.next_ok[host] = max(self.next_ok.get(host, 0), time.monotonic() + delay)
+        time.sleep(delay)
+
+    def get(self, url, data=None, headers=None, accept="application/json", timeout=TIMEOUT, tries=3):
         """Returns (status, text). status 0 on network error."""
         real = url
         if self.rewrite:  # tests: http://127.0.0.1:PORT/<host>/<path>
             p = urllib.parse.urlsplit(url)
-            url = self.rewrite.rstrip('/') + '/' + p.netloc + p.path + ('?' + p.query if p.query else '')
+            url = self.rewrite.rstrip('/') + '/' + p.netloc + (p.path or '/') + ('?' + p.query if p.query else '')
         host = urllib.parse.urlsplit(real).netloc
         h = {"User-Agent": UA, "Accept": accept, "Accept-Encoding": "gzip"}
         if headers: h.update(headers)
         body = None
         if data is not None:
             body = json.dumps(data).encode(); h["Content-Type"] = "application/json"
-        for attempt in range(3):
+        status, err = 0, ''
+        for attempt in range(tries):
             self._wait(host)
             try:
                 req = urllib.request.Request(url, data=body, headers=h)
-                with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+                with urllib.request.urlopen(req, timeout=timeout) as r:
                     raw = r.read(5_000_000)
                     if r.headers.get("Content-Encoding") == "gzip":
                         raw = gzip.decompress(raw)
+                    self.local.status, self.local.error = r.status, ''
                     return r.status, raw.decode("utf-8", "replace")
             except urllib.error.HTTPError as e:
-                if e.code in (429, 500, 502, 503, 504) and attempt < 2:
-                    time.sleep(2 * (attempt + 1) + (5 if e.code == 429 else 0)); continue
-                return e.code, ""
-            except Exception:
-                if attempt < 1:
-                    time.sleep(1); continue
-                return 0, ""
-        return 0, ""
+                status, err = e.code, f"http_{e.code}"
+                if e.code in (408, 425, 429, 500, 502, 503, 504) and attempt < tries - 1:
+                    self._backoff(host, attempt, e.headers.get('Retry-After') if e.headers else None)
+                    continue
+                break
+            except Exception as e:
+                status, err = 0, type(e).__name__
+                if attempt < min(tries, 2) - 1:
+                    self._backoff(host, attempt); continue
+                break
+        self.local.status, self.local.error = status, err
+        return status, ""
 
     def json(self, url, **kw):
         st, txt = self.get(url, **kw)
         if st != 200: return st, None
         try: return st, json.loads(txt)
-        except Exception: return st, None
+        except Exception:
+            self.local.error = 'bad_json'
+            return st, None
+
+    def last_error(self):
+        return getattr(self.local, 'error', '') or 'no_data'
 
 # ---------------------------------------------------------------- helpers
 SUFFIX = (r'\b(private|pvt|limited|ltd|inc|llc|llp|corp|corporation|co|company|india|technologies|'
@@ -131,10 +175,20 @@ def parse_iso(s):
         return None
 
 def now_utc(): return dt.datetime.now(dt.timezone.utc)
+def today_ist(): return dt.datetime.now(IST).strftime('%Y-%m-%d')
+
+def strip_html(s):
+    s = html.unescape(s or '')
+    s = re.sub(r'<(script|style)[^>]*>.*?</\1>', ' ', s, flags=re.S | re.I)
+    s = re.sub(r'<[^>]+>', ' ', s)
+    return re.sub(r'\s+', ' ', html.unescape(s)).strip()
 
 def read_companies(path):
     with open(path, newline='', encoding='utf-8') as f:
-        return list(csv.DictReader(f))
+        rows = list(csv.DictReader(f))
+    for r in rows:
+        for c in COLS: r[c] = r.get(c) or ''
+    return rows
 
 def write_companies(path, rows):
     tmp = path + '.tmp'
@@ -143,8 +197,20 @@ def write_companies(path, rows):
         for r in rows: w.writerow({c: r.get(c, '') for c in COLS})
     os.replace(tmp, path)
 
+def load_json(path, default):
+    try:
+        with open(path, encoding='utf-8') as f: return json.load(f)
+    except (OSError, ValueError):
+        return default
+
+def save_json(path, obj, indent=None):
+    tmp = path + '.tmp'
+    with open(tmp, 'w', encoding='utf-8') as f: json.dump(obj, f, indent=indent)
+    os.replace(tmp, path)
+
 # ---------------------------------------------------------------- ATS adapters
-# Each fetch_* returns a list of dicts: id, title, location, url, posted_at (datetime|None)
+# Each fetch_* returns a list of dicts: id, title, location, url, posted_at (datetime|None),
+# and optionally desc (plain text) and salary (text). None means the fetch failed.
 def ep_for(ats, slug):
     return {
         'greenhouse': f"https://boards-api.greenhouse.io/v1/boards/{slug}/jobs",
@@ -156,7 +222,7 @@ def ep_for(ats, slug):
 
 def fetch_greenhouse(http, ep):
     st, d = http.json(ep)
-    if not d: return None
+    if not isinstance(d, dict): return None
     out = []
     for j in d.get('jobs', []):
         out.append(dict(id=str(j.get('id')), title=j.get('title', ''),
@@ -166,6 +232,10 @@ def fetch_greenhouse(http, ep):
                         updated_at=parse_iso(j.get('updated_at'))))
     return out
 
+def lever_salary(sr):
+    if not isinstance(sr, dict) or not sr.get('min'): return ''
+    return f"{sr.get('currency', '')} {sr.get('min')}-{sr.get('max', '')} {sr.get('interval', '')}".strip()
+
 def fetch_lever(http, ep):
     st, d = http.json(ep)
     if not isinstance(d, list): return None
@@ -174,30 +244,35 @@ def fetch_lever(http, ep):
         cat = j.get('categories') or {}
         locs = [cat.get('location') or ''] + list(cat.get('allLocations') or [])
         ts = j.get('createdAt')
+        desc = ' '.join([j.get('descriptionPlain') or '', j.get('additionalPlain') or ''] +
+                        [strip_html(x.get('content', '')) for x in (j.get('lists') or []) if isinstance(x, dict)])
         out.append(dict(id=j.get('id', ''), title=j.get('text', ''),
                         location='; '.join(x for x in dict.fromkeys(locs) if x) + (' ' + (j.get('country') or '')),
-                        url=j.get('hostedUrl', ''),
+                        url=j.get('hostedUrl', ''), desc=desc.strip(), salary=lever_salary(j.get('salaryRange')),
                         posted_at=dt.datetime.fromtimestamp(ts / 1000, dt.timezone.utc) if ts else None))
     return out
 
 def fetch_ashby(http, ep):
-    st, d = http.json(ep)
-    if not d: return None
+    st, d = http.json(ep + ('&' if '?' in ep else '?') + 'includeCompensation=true')
+    if not isinstance(d, dict): return None
     out = []
     for j in d.get('jobs', []):
         if j.get('isListed') is False: continue
         locs = [j.get('location') or ''] + [x.get('location', '') for x in (j.get('secondaryLocations') or [])]
         country = (((j.get('address') or {}).get('postalAddress') or {}).get('addressCountry')) or ''
+        comp = j.get('compensation') or {}
         out.append(dict(id=j.get('id', ''), title=j.get('title', ''),
                         location='; '.join(x for x in locs if x) + (' ' + country if country else ''),
-                        url=j.get('jobUrl', ''), posted_at=parse_iso(j.get('publishedAt'))))
+                        url=j.get('jobUrl', ''), posted_at=parse_iso(j.get('publishedAt')),
+                        desc=j.get('descriptionPlain') or strip_html(j.get('descriptionHtml', '')),
+                        salary=comp.get('compensationTierSummary') or comp.get('scrapeableCompensationSalarySummary') or ''))
     return out
 
 def fetch_smartrecruiters(http, ep):
     out, offset = [], 0
     while True:
         st, d = http.json(ep + f"&offset={offset}")
-        if not d: return out or None
+        if not isinstance(d, dict): return out or None
         for j in d.get('content', []):
             loc = j.get('location') or {}
             out.append(dict(id=j.get('id', ''), title=j.get('name', ''),
@@ -213,12 +288,13 @@ def fetch_workday(http, ep):
     # ep = https://{tenant}.wd{n}.myworkdayjobs.com/wday/cxs/{tenant}/{site}/jobs
     host = urllib.parse.urlsplit(ep)
     site = ep.rstrip('/').split('/')[-2]
-    out, seen = [], set()
+    out, seen, any_ok = [], set(), False
     for q in WD_SEARCHES:
         st, d = http.json(ep, data={"appliedFacets": {}, "limit": 20, "offset": 0, "searchText": q})
-        if d is None:
-            if not out and q == WD_SEARCHES[0]: return None
+        if not isinstance(d, dict):
+            if not any_ok and q == WD_SEARCHES[0]: return None
             continue
+        any_ok = True
         for j in d.get('jobPostings', []):
             path = j.get('externalPath', '')
             if path in seen: continue
@@ -240,7 +316,7 @@ def workday_posted(txt):
 LINK_RE = re.compile(r'<a\b[^>]*href=["\']([^"\']+)["\'][^>]*>(.*?)</a>', re.I | re.S)
 def fetch_html(http, ep):
     """Generic careers page: JSON-LD JobPosting blocks + anchor texts that look like job titles.
-    No dates, so newness comes from the seen-jobs file."""
+    Usually no dates, so newness comes from the seen-jobs file."""
     st, txt = http.get(ep, accept="text/html,application/xhtml+xml")
     if st != 200 or not txt: return None
     out = []
@@ -250,8 +326,11 @@ def fetch_html(http, ep):
         for it in (data if isinstance(data, list) else data.get('@graph', [data]) if isinstance(data, dict) else []):
             if isinstance(it, dict) and it.get('@type') == 'JobPosting':
                 loc = json.dumps(it.get('jobLocation', ''))
+                sal = it.get('baseSalary')
                 out.append(dict(id=it.get('url') or it.get('title', ''), title=it.get('title', ''),
-                                location=loc, url=it.get('url', ep), posted_at=parse_iso(it.get('datePosted'))))
+                                location=loc, url=it.get('url', ep), posted_at=parse_iso(it.get('datePosted')),
+                                desc=strip_html(it.get('description', '')),
+                                salary=json.dumps(sal)[:200] if sal else ''))
     for href, label in LINK_RE.findall(txt):
         label = html.unescape(re.sub(r'<[^>]+>', ' ', label)).strip()
         label = re.sub(r'\s+', ' ', label)
@@ -263,9 +342,90 @@ def fetch_html(http, ep):
 FETCHERS = {'greenhouse': fetch_greenhouse, 'lever': fetch_lever, 'lever_eu': fetch_lever,
             'ashby': fetch_ashby, 'smartrecruiters': fetch_smartrecruiters,
             'workday': fetch_workday, 'html': fetch_html}
+# Hosted job pages with no open API (Keka, Darwinbox, Zoho Recruit, Freshteam, iCIMS, Workable,
+# SuccessFactors) are read as plain pages.
+def fetcher_for(ats): return FETCHERS.get(ats, fetch_html)
+DATED_ATS = ('greenhouse', 'lever', 'lever_eu', 'ashby', 'smartrecruiters', 'workday')
+
+def detail_text(http, ats, ep, job):
+    """Job description for the few jobs that already matched (to read experience and salary)."""
+    try:
+        if ats == 'greenhouse':
+            st, d = http.json(f"{ep}/{job['id']}")
+            if isinstance(d, dict): return strip_html(d.get('content', ''))
+        elif ats == 'workday':
+            base = ep[:-len('/jobs')] if ep.endswith('/jobs') else ep
+            st, d = http.json(base + job['id'])
+            if isinstance(d, dict): return strip_html((d.get('jobPostingInfo') or {}).get('jobDescription', ''))
+        elif ats == 'smartrecruiters':
+            m = re.search(r'/companies/([^/]+)/postings', ep)
+            if m:
+                st, d = http.json(f"https://api.smartrecruiters.com/v1/companies/{m.group(1)}/postings/{job['id']}")
+                if isinstance(d, dict):
+                    secs = ((d.get('jobAd') or {}).get('sections') or {})
+                    return ' '.join(strip_html((v or {}).get('text', '')) for v in secs.values() if isinstance(v, dict))
+    except Exception:
+        pass
+    return ''
+
+# ---------------------------------------------------------------- job scoring
+def parse_experience(text):
+    """Return (min_years, max_years) stated near the word 'experience', or (None, None)."""
+    if not text: return None, None
+    lows, highs = [], []
+    for m in EXP_RE.finditer(text):
+        ctx = text[max(0, m.start() - 80): m.end() + 80].lower()
+        if 'experienc' not in ctx and ' exp' not in ctx: continue
+        lo = float(m.group(1)); hi = float(m.group(2)) if m.group(2) else None
+        if lo > 25 or (hi is not None and (hi < lo or hi > 30)): continue
+        lows.append(lo)
+        if hi is not None: highs.append(hi)
+    if not lows: return None, None
+    lo = max(lows)                     # the overall requirement is usually the largest minimum
+    hi = max(highs) if highs else None
+    if hi is not None and hi < lo: hi = None
+    return lo, hi
+
+SAL_LPA_RE = re.compile(r'(?:₹|rs\.?|inr)?\s*(\d{1,3}(?:\.\d{1,2})?)\s*(?:-|–|—|to)\s*(?:₹|rs\.?|inr)?\s*'
+                        r'(\d{1,3}(?:\.\d{1,2})?)\s*(?:lpa|lakhs?|lacs?|l\.?p\.?a\.?)(?![a-z])', re.I)
+SAL_LPA1_RE = re.compile(r'(?:up\s*to|upto|max(?:imum)?|ctc[^0-9]{0,15})\s*(?:₹|rs\.?|inr)?\s*(\d{1,3}(?:\.\d{1,2})?)\s*'
+                         r'(?:lpa|lakhs?|lacs?)(?![a-z])', re.I)
+SAL_INR_RE = re.compile(r'(?:₹|inr|rs\.?)\s*([\d,]{6,})\s*(?:-|–|—|to)\s*(?:₹|inr|rs\.?)?\s*([\d,]{6,})', re.I)
+SAL_M_RE = re.compile(r'(?:₹|inr)\s*(\d+(?:\.\d+)?)\s*([mk])\s*(?:-|–|—|to)\s*(?:₹|inr)?\s*(\d+(?:\.\d+)?)\s*([mk])', re.I)
+LEVER_INR_RE = re.compile(r'INR\s+(\d+)-(\d+)\s+per-year', re.I)
+
+def parse_salary(salary_text, desc):
+    """Return (text, lpa_min, lpa_max). Only INR yearly figures are converted to LPA."""
+    st = (salary_text or '').strip()
+    m = LEVER_INR_RE.match(st)
+    if m: return st, round(int(m.group(1)) / 1e5, 1), round(int(m.group(2)) / 1e5, 1)
+    for src in (st, desc or ''):
+        if not src: continue
+        m = SAL_LPA_RE.search(src)
+        if m: return m.group(0).strip()[:120], float(m.group(1)), float(m.group(2))
+        m = SAL_M_RE.search(src)
+        if m:
+            f = lambda v, u: float(v) * (10.0 if u.lower() == 'm' else 0.01)
+            return m.group(0).strip()[:120], round(f(m.group(1), m.group(2)), 1), round(f(m.group(3), m.group(4)), 1)
+        m = SAL_INR_RE.search(src)
+        if m:
+            a, b = (int(x.replace(',', '')) for x in m.groups())
+            if (100_000 <= a <= b <= 50_000_000 and
+                    not re.search(r'per\s*month|/\s*month|monthly', src[m.end():m.end() + 30], re.I)):
+                return m.group(0).strip()[:120], round(a / 1e5, 1), round(b / 1e5, 1)
+        m = SAL_LPA1_RE.search(src)
+        if m: return m.group(0).strip()[:120], None, float(m.group(1))
+    return st[:120], None, None
+
+def fit_score(title, desc):
+    text = f"{title}\n{desc or ''}"
+    matched = [name for name, rx, _ in SKILLS if rx.search(text)]
+    score = sum(p for name, rx, p in SKILLS if name in matched)
+    if CORE_TITLE_RE.search(title or ''): score += 15
+    return min(100, score), matched
 
 # ---------------------------------------------------------------- detection
-ATS_PATTERNS = [  # (ats, regex on careers page HTML/links, slug group builder)
+ATS_PATTERNS = [  # (ats, regex on careers page HTML/links)
     ('greenhouse', re.compile(r'(?:boards|job-boards)(?:\.eu)?\.greenhouse\.io/(?:embed/job_board\?for=)?([A-Za-z0-9_-]+)', re.I)),
     ('greenhouse', re.compile(r'greenhouse\.io/embed/job_board/js\?for=([A-Za-z0-9_-]+)', re.I)),
     ('lever', re.compile(r'jobs\.lever\.co/([A-Za-z0-9_.-]+)', re.I)),
@@ -282,6 +442,9 @@ ATS_PATTERNS = [  # (ats, regex on careers page HTML/links, slug group builder)
     ('workable', re.compile(r'apply\.workable\.com/([A-Za-z0-9_-]+)', re.I)),
 ]
 BAD_SLUGS = {'embed', 'v1', 'api', 'js', 'jobs', 'careers', 'www', 'static', 'assets'}
+CAREER_LINK_RE = re.compile(r'career|jobs?\b|join[\s_-]*(?:us|our)|work[\s_-]*with[\s_-]*us|openings|hiring|vacanc', re.I)
+PARKED_RE = re.compile(r'domain (?:is )?for sale|buy this domain|parked (?:free|domain)|this domain may be for sale', re.I)
+GUESS_TLDS = ['.com', '.in', '.co.in', '.io', '.ai', '.cloud', '.tech']
 
 def endpoint_from_detection(ats, m):
     if ats == 'workday':
@@ -302,14 +465,59 @@ def endpoint_from_detection(ats, m):
              'successfactors': f"https://{slug}"}
     return slug, pages.get(ats)
 
-def detect_from_page(http, url):
-    st, txt = http.get(url, accept="text/html,application/xhtml+xml")
-    if st != 200 or not txt: return None
+def ats_in_text(txt):
     for ats, rx in ATS_PATTERNS:
         for m in rx.finditer(txt):
             r = endpoint_from_detection(ats, m)
             if r and r[1]: return ats, r[0], r[1]
-    return 'html', '', url  # no ATS found: watch the careers page itself
+    return None
+
+def detect_from_page(http, url):
+    st, txt = http.get(url, accept="text/html,application/xhtml+xml")
+    if st != 200 or not txt: return None
+    return ats_in_text(txt) or ('html', '', url)  # no ATS found: watch the careers page itself
+
+def name_on_page(txt, company):
+    """True when the page's title or opening text names the company (guards guessed domains)."""
+    key = norm(company)
+    if len(key) < 4: return False
+    m = re.search(r'<title[^>]*>(.*?)</title>', txt, re.I | re.S)
+    head = (m.group(1) if m else '') + ' ' + strip_html(txt[:20000])[:3000]
+    h = re.sub(r'[^a-z0-9]', '', head.lower())
+    return key[:max(4, min(len(key), 10))] in h
+
+def detect_from_website(http, website, company, guessed):
+    """Homepage -> ATS link on it, or its careers link -> ATS.
+    Returns (result|None, careers_url|''); result is (ats, slug, endpoint)."""
+    url = website if website.startswith('http') else 'https://' + website
+    st, txt = http.get(url, accept="text/html,application/xhtml+xml",
+                       timeout=10 if guessed else TIMEOUT, tries=1 if guessed else 3)
+    if st != 200 or not txt: return None, ''
+    if guessed and (PARKED_RE.search(txt[:20000]) or not name_on_page(txt, company)): return None, ''
+    hit = ats_in_text(txt)
+    if hit: return hit, ''
+    links = []
+    for href, label in LINK_RE.findall(txt):
+        if CAREER_LINK_RE.search(href) or CAREER_LINK_RE.search(strip_html(label)):
+            u = urllib.parse.urljoin(url, html.unescape(href))
+            if u.startswith('http') and u not in links and not u.lower().endswith(('.pdf', '.jpg', '.png')):
+                links.append(u)
+    if not links:
+        links = [urllib.parse.urljoin(url, p) for p in ('/careers', '/jobs')]
+    careers = ''
+    for u in links[:3]:
+        r = detect_from_page(http, u)
+        if not r: continue
+        if r[0] != 'html': return r, u
+        careers = careers or u
+    return None, careers or url   # site exists: remember it even if no careers page was found
+
+def guessed_sites(name):
+    stems = []
+    for s in slug_candidates(name):
+        s = s.replace('-', '')
+        if len(s) >= 4 and s not in stems: stems.append(s)
+    return [s + t for s in stems[:2] for t in GUESS_TLDS]
 
 def name_matches(board_name, company):
     a, b = norm(board_name), norm(company)
@@ -320,7 +528,7 @@ def verify_probe(http, ats, slug, company):
     name matches the company (Greenhouse) or it lists at least one India location."""
     ep = ep_for(ats, slug)
     if ats == 'greenhouse':
-        st, meta = http.json(f"https://boards-api.greenhouse.io/v1/boards/{slug}")
+        st, meta = http.json(f"https://boards-api.greenhouse.io/v1/boards/{slug}", tries=2)
         if not meta or not name_matches(meta.get('name', ''), company): return None
         return ep
     jobs = FETCHERS[ats](http, ep)
@@ -331,7 +539,7 @@ def verify_probe(http, ats, slug, company):
 def load_directory(http, cache_path):
     """name -> [(ats, slug)] from the public ATS directory (cached locally)."""
     if not os.path.exists(cache_path):
-        st, txt = http.get(ATS_DIRECTORY_URL, accept="text/csv")
+        st, txt = http.get(ATS_DIRECTORY_URL, accept="text/csv", timeout=60)
         if st == 200 and txt:
             with open(cache_path, 'w', encoding='utf-8') as f: f.write(txt)
         else:
@@ -348,125 +556,326 @@ def load_directory(http, cache_path):
 
 def detect_one(http, row, directory, probe):
     name = row['name']
+    careers = row.get('careers_url', '')
+    extra = {}
     # 1) careers page given by a source: read it and look for the job system it links to
-    if row.get('careers_url'):
-        r = detect_from_page(http, row['careers_url'])
+    if careers:
+        r = detect_from_page(http, careers)
         if r and r[0] != 'html':
             return dict(ats=r[0], ats_slug=r[1], ats_endpoint=r[2], detect_status='detected_from_careers_page')
-    # 2) public ATS directory match by name, verified live
+    # 2) company website (from a source, or guessed for AWS partners): its careers link -> job system
+    sites = [(row['website'], False)] if row.get('website') else []
+    if not sites and 'aws_partner' in row.get('tags', ''):
+        sites = [(s, True) for s in guessed_sites(name)]
+    for site, guessed in sites:
+        r, page = detect_from_website(http, site, name, guessed)
+        if r:
+            return dict(ats=r[0], ats_slug=r[1], ats_endpoint=r[2], website=site,
+                        careers_url=careers or page, detect_status='detected_from_website')
+        if page:
+            extra['website'] = site
+            if not careers and page.rstrip('/') != ('https://' + site).rstrip('/'):
+                careers = page
+            break
+    # 3) public ATS directory match by name, verified live
     for ats, slug in directory.get(norm(name), []):
         ep = ep_for(ats, slug)
-        st, _ = http.get(ep)
+        st, _ = http.get(ep, tries=2)
         if st == 200:
-            return dict(ats=ats, ats_slug=slug, ats_endpoint=ep, detect_status='directory_match_verified')
-    # 3) probe likely slugs on the open ATS APIs, accept only verified boards
+            return dict(ats=ats, ats_slug=slug, ats_endpoint=ep, detect_status='directory_match_verified', **extra)
+    # 4) probe likely slugs on the open ATS APIs, accept only verified boards
     if probe:
         for slug in slug_candidates(name):
             for ats in ('greenhouse', 'lever', 'ashby', 'smartrecruiters'):
                 ep = verify_probe(http, ats, slug, name)
                 if ep:
-                    return dict(ats=ats, ats_slug=slug, ats_endpoint=ep, detect_status='probe_verified')
-    # 4) careers page with no known job system: watch the page itself
-    if row.get('careers_url'):
-        return dict(ats='html', ats_slug='', ats_endpoint=row['careers_url'], detect_status='careers_page_html')
-    return dict(ats='', ats_slug='', ats_endpoint='', detect_status='no_endpoint_found')
+                    return dict(ats=ats, ats_slug=slug, ats_endpoint=ep, detect_status='probe_verified', **extra)
+    # 5) careers page with no known job system: watch the page itself
+    if careers:
+        return dict(ats='html', ats_slug='', ats_endpoint=careers, careers_url=careers,
+                    detect_status='careers_page_html', **extra)
+    return dict(ats='', ats_slug='', ats_endpoint='', detect_status='no_endpoint_found', **extra)
+
+def broken_ids(health):
+    return {cid for cid, h in (health.get('companies') or {}).items() if h.get('broken')}
+
+def pick_detect_rows(rows, a, health):
+    """What to (re)check tonight: pending rows first; otherwise maintenance on Sundays (IST)."""
+    if a.redo: return list(rows), 'redo'
+    pending = [r for r in rows if r.get('detect_status') in PENDING]
+    if pending: return pending, 'pending'
+    is_sunday = dt.datetime.now(IST).weekday() == 6
+    if not (a.maintenance or (a.auto and is_sunday)): return [], 'idle'
+    today = dt.datetime.now(IST).date()
+    def age_days(r):
+        try: return (today - dt.date.fromisoformat(r.get('detected_at') or '2000-01-01')).days
+        except ValueError: return 9999
+    hb = broken_ids(health)
+    broken = [r for r in rows if r['company_id'] in hb and age_days(r) >= 6]
+    stale = [r for r in rows if r['company_id'] not in hb and age_days(r) >= 28 and
+             (r.get('detect_status') in ('no_endpoint_found', 'careers_page_html', 'endpoint_lost')
+              or r.get('detect_status', '').startswith('error'))]
+    stale.sort(key=lambda r: r.get('detected_at') or '')
+    return broken + stale, 'maintenance'
 
 def cmd_detect(a):
     http = Http(a.interval)
     rows = read_companies(a.companies)
-    directory = load_directory(http, os.path.join(a.state_dir, 'ats_directory.csv'))
-    todo = [r for r in rows if a.redo or r.get('detect_status') in ('', 'pending_detect', 'seed_from_source')]
+    health = load_json(os.path.join(a.state_dir, 'health.json'), {})
+    todo, mode = pick_detect_rows(rows, a, health)
     if a.limit: todo = todo[:a.limit]
-    print(f"detect: {len(todo)} companies to check, {len(directory)} directory names loaded")
-    t0, done, lock = time.time(), 0, threading.Lock()
-    def work(r):
-        try: res = detect_one(http, r, directory, not a.no_probe)
-        except Exception as e: res = dict(detect_status=f'error:{type(e).__name__}')
-        return r, res
-    deadline = t0 + a.max_minutes * 60 if a.max_minutes else None
+    if not todo:
+        print(f"detect: nothing to do ({mode}); maintenance runs on Sundays (IST)")
+        return 0
+    directory = load_directory(http, os.path.join(a.state_dir, 'ats_directory.csv'))
+    comps = health.get('companies') or {}
+    print(f"detect[{mode}]: {len(todo)} companies to check, {len(directory)} directory names loaded")
+    t0, done = time.time(), 0
+    budget = a.maintenance_minutes if mode == 'maintenance' else a.max_minutes
+    deadline = t0 + budget * 60 if budget else None
     stop = threading.Event()
-    def work2(r):
+    stamp = today_ist()
+    def work(r):
         if deadline and time.time() > deadline:
             stop.set(); return r, None
-        return work(r)
+        try: return r, detect_one(http, r, directory, not a.no_probe)
+        except Exception as e: return r, dict(detect_status=f'error:{type(e).__name__}')
     with cf.ThreadPoolExecutor(a.workers) as ex:
-        for r, res in ex.map(work2, todo):
-            if res is None: continue  # time budget reached; left pending for the next run
-            r.update(res); done += 1
+        for r, res in ex.map(work, todo):
+            if res is None: continue  # time budget reached; left as is for the next run
+            if mode == 'maintenance' and r.get('ats_endpoint') and not res.get('ats_endpoint'):
+                # Re-check found nothing. A board that keeps failing is dropped; one that still
+                # answers (just empty for now) keeps its endpoint.
+                if (comps.get(r['company_id']) or {}).get('broken_reason') == 'failing':
+                    r.update(ats='', ats_slug='', ats_endpoint='', detect_status='endpoint_lost')
+            else:
+                r.update(res)
+            r['detected_at'] = stamp
+            done += 1
             if done % 100 == 0:
-                with lock: write_companies(a.companies, rows)  # checkpoint, resumable
+                write_companies(a.companies, rows)  # checkpoint, resumable
                 print(f"  {done}/{len(todo)}  {time.time() - t0:.0f}s  requests={http.count}")
     write_companies(a.companies, rows)
-    from collections import Counter
-    if stop.is_set(): print(f"  time budget of {a.max_minutes} min reached; rerun detect to continue")
-    print(f"detect done in {time.time() - t0:.0f}s, {http.count} requests")
+    if stop.is_set(): print(f"  time budget of {budget} min reached; the next run continues")
+    print(f"detect done in {time.time() - t0:.0f}s, {done} checked, {http.count} requests")
     print("  status:", dict(Counter(r['detect_status'] for r in rows)))
     print("  ats:", dict(Counter(r['ats'] or '-' for r in rows)))
+    return 0
+
+# ---------------------------------------------------------------- health
+BROKEN_AFTER_FAILURES = 3      # consecutive failed runs
+EMPTY_DAYS = 3                 # runs in a row with zero jobs ...
+EMPTY_USUAL_MIN = 3            # ... at a company that earlier showed at least this many jobs
+KEEP_COUNTS = 10
+
+def update_health(health, rows, results, run_at):
+    comps = health.setdefault('companies', {})
+    prev_broken = {cid for cid, h in comps.items() if h.get('broken')}
+    for r in rows:
+        cid = r['company_id']
+        res = results.get(cid)
+        if res is None: continue                     # not checked (time limit)
+        h = comps.setdefault(cid, {})
+        h.update(name=r['name'], ats=r['ats'], endpoint_host=urllib.parse.urlsplit(r['ats_endpoint']).netloc)
+        h['checks'] = h.get('checks', 0) + 1
+        if res['ok']:
+            h['last_success_utc'] = run_at
+            h['consecutive_failures'] = 0
+            h['last_error'] = ''
+            h['counts'] = (h.get('counts') or [])[-(KEEP_COUNTS - 1):] + [res['count']]
+        else:
+            h['last_failure_utc'] = run_at
+            h['consecutive_failures'] = h.get('consecutive_failures', 0) + 1
+            h['last_error'] = res['error']
+        counts = h.get('counts') or []
+        reason = ''
+        if h['consecutive_failures'] >= BROKEN_AFTER_FAILURES:
+            reason = 'failing'
+        elif (len(counts) >= EMPTY_DAYS + 2 and all(c == 0 for c in counts[-EMPTY_DAYS:])
+              and max(counts[:-EMPTY_DAYS]) >= EMPTY_USUAL_MIN):
+            reason = 'went_empty'
+        h['broken'] = bool(reason)
+        h['broken_reason'] = reason
+        if reason and not h.get('broken_since'): h['broken_since'] = run_at
+        if not reason: h.pop('broken_since', None)
+    live = {r['company_id'] for r in rows}
+    for cid in [c for c in comps if c not in live]: del comps[cid]
+    now_broken = {cid for cid, h in comps.items() if h.get('broken')}
+    return prev_broken, now_broken
+
+def health_summary(health, all_rows, results, prev_broken, now_broken, meta):
+    comps = health.get('companies', {})
+    def item(cid):
+        h = comps[cid]
+        return dict(company=h.get('name'), company_id=cid, ats=h.get('ats'), host=h.get('endpoint_host'),
+                    reason=h.get('broken_reason'), consecutive_failures=h.get('consecutive_failures', 0),
+                    last_error=h.get('last_error', ''), last_success_utc=h.get('last_success_utc', ''),
+                    broken_since=h.get('broken_since', ''), recent_job_counts=(h.get('counts') or [])[-5:])
+    failed_today = [dict(company=comps[c]['name'], ats=comps[c].get('ats'), error=res['error'])
+                    for c, res in results.items() if not res['ok'] and c in comps]
+    fail_by_ats = Counter(f['ats'] for f in failed_today)
+    checked_by_ats = Counter(comps[c].get('ats') for c in results if c in comps)
+    alarms = []
+    for ats, n in sorted(checked_by_ats.items()):
+        if n >= 10 and fail_by_ats.get(ats, 0) / n > 0.5:
+            alarms.append(f"{fail_by_ats[ats]} of {n} {ats} companies failed today: the {ats} reader may need a fix")
+    if not meta['companies_with_endpoint']:
+        alarms.append("no company has a job endpoint yet: the nightly detection has not finished its first pass")
+    if meta['companies_checked'] and meta['successes'] == 0:
+        alarms.append("every company failed: network or GitHub runner problem")
+    if meta['skipped_time_limit']:
+        alarms.append(f"{meta['skipped_time_limit']} companies were not checked: time limit reached")
+    if meta.get('error'):
+        alarms.append(f"run crashed: {meta['error']}")
+    return dict(
+        run_at_utc=meta['run_at_utc'], status=meta['status'], alarms=alarms,
+        totals=dict(companies_in_list=len(all_rows), with_job_endpoint=meta['companies_with_endpoint'],
+                    checked=meta['companies_checked'], ok=meta['successes'], failed=meta['failures'],
+                    broken=len(now_broken), newly_broken=len(now_broken - prev_broken),
+                    recovered=len(prev_broken - now_broken)),
+        coverage=dict(by_detect_status=dict(Counter(r['detect_status'] or '-' for r in all_rows)),
+                      by_ats=dict(Counter(r['ats'] or '-' for r in all_rows)),
+                      aws_partners_with_endpoint=sum(1 for r in all_rows if 'aws_partner' in r['tags'] and r['ats_endpoint']),
+                      aws_partners_total=sum(1 for r in all_rows if 'aws_partner' in r['tags'])),
+        failures_by_ats=dict(fail_by_ats),
+        newly_broken=[item(c) for c in sorted(now_broken - prev_broken)],
+        recovered=[comps[c]['name'] for c in sorted(prev_broken - now_broken) if c in comps],
+        broken=[item(c) for c in sorted(now_broken)],
+        failed_today=failed_today[:300])
 
 # ---------------------------------------------------------------- daily run
-def load_seen(path):
-    if os.path.exists(path):
-        with open(path, encoding='utf-8') as f: return json.load(f)
-    return {}
+def priority(r):
+    t = r.get('tags', '')
+    return 0 if 'aws_shortlist' in t else 1 if 'aws_partner' in t else 2
+
+def evaluate_jobs(http, r, jobs, known, first_time, cutoff, a, stats):
+    hits = []
+    for j in jobs:
+        title = j.get('title') or ''
+        if not TITLE_RE.search(title): continue
+        if not a.allow_senior and SENIOR_EXCLUDE_RE.search(title): continue
+        loc = j.get('location') or ''
+        if loc and not INDIA_RE.search(loc): continue
+        if not loc and r['ats'] in DATED_ATS: continue
+        p = j.get('posted_at')
+        if p is not None:
+            take, why = p >= cutoff, 'posted_in_window'
+        else:
+            take, why = (j['id'] not in known and not first_time), 'new_since_last_run'
+        if not take: continue
+        desc, sal = j.get('desc') or '', j.get('salary') or ''
+        if not desc and r['ats'] in ('greenhouse', 'workday', 'smartrecruiters'):
+            desc = detail_text(http, r['ats'], r['ats_endpoint'], j)
+        exp_min, exp_max = parse_experience(title + ' . ' + desc)
+        if exp_min is not None and exp_min > MAX_EXP_KEEP:
+            stats['dropped_experience'] += 1; continue
+        exp_fit = 'unknown' if exp_min is None else 'good' if exp_min <= 3 else 'stretch'
+        sal_text, lpa_lo, lpa_hi = parse_salary(sal, desc)
+        score, skills = fit_score(title, desc)
+        hits.append(dict(
+            company=r['name'], category=r['category'], tags=r.get('tags', ''), title=title,
+            location=loc or 'see posting', url=j.get('url', ''), ats=r['ats'],
+            posted_at=p.isoformat() if p else '', reason=why,
+            senior_flag='yes' if SENIOR_FLAG_RE.search(title) else '',
+            fit_score=score, skills_matched=';'.join(skills), description_read='yes' if desc else 'no',
+            exp_min='' if exp_min is None else exp_min, exp_max='' if exp_max is None else exp_max,
+            experience_fit=exp_fit, salary_text=sal_text,
+            salary_lpa_min='' if lpa_lo is None else lpa_lo, salary_lpa_max='' if lpa_hi is None else lpa_hi,
+            salary_10lpa_plus=('yes' if (lpa_hi or 0) >= 10 else 'no' if lpa_hi else 'unknown')))
+    return hits
+
+OUT_FIELDS = ['company', 'category', 'tags', 'title', 'location', 'url', 'ats', 'posted_at', 'reason',
+              'senior_flag', 'fit_score', 'skills_matched', 'description_read', 'exp_min', 'exp_max',
+              'experience_fit', 'salary_text', 'salary_lpa_min', 'salary_lpa_max', 'salary_10lpa_plus']
 
 def cmd_run(a):
+    t0 = time.time()
+    run_at = now_utc().isoformat()
     http = Http(a.interval)
-    rows = [r for r in read_companies(a.companies) if r.get('ats') in FETCHERS and r.get('ats_endpoint')]
+    all_rows = read_companies(a.companies)
+    rows = [r for r in all_rows if r.get('ats') and r.get('ats_endpoint')]
+    rows.sort(key=priority)           # AWS shortlist first, in case the time limit is reached
     if a.limit: rows = rows[:a.limit]
     seen_path = os.path.join(a.state_dir, 'seen_jobs.json')
-    seen = load_seen(seen_path)
+    health_path = os.path.join(a.state_dir, 'health.json')
+    seen = load_json(seen_path, {})
+    health = load_json(health_path, {})
     cutoff = now_utc() - dt.timedelta(hours=a.hours)
+    deadline = t0 + a.max_minutes * 60 if a.max_minutes else None
     print(f"run: checking {len(rows)} companies with a job endpoint (window {a.hours}h)")
-    t0 = time.time()
+    stats = Counter()
+    results, hits, crashed = {}, [], ''
+
     def work(r):
-        try: return r, FETCHERS[r['ats']](http, r['ats_endpoint'])
-        except Exception: return r, None
-    hits, failed = [], []
-    with cf.ThreadPoolExecutor(a.workers) as ex:
-        for r, jobs in ex.map(work, rows):
-            cid = r['company_id']
-            if jobs is None: failed.append(r['name']); continue
-            first_time = cid not in seen
-            known = set(seen.get(cid, []))
-            for j in jobs:
-                if not TITLE_RE.search(j['title'] or ''): continue
-                if not a.allow_senior and SENIOR_EXCLUDE_RE.search(j['title']): continue
-                loc = j['location'] or ''
-                if j['location'] and not INDIA_RE.search(loc): continue
-                if not j['location'] and r['ats'] != 'html': continue
-                p = j.get('posted_at')
-                is_new_id = j['id'] not in known
-                if p is not None:
-                    take = p >= cutoff
-                    why = 'posted_in_window' if take else ''
-                else:
-                    take = is_new_id and not first_time
-                    why = 'new_since_last_run' if take else ''
-                if take:
-                    hits.append(dict(company=r['name'], category=r['category'], title=j['title'],
-                                     location=loc or 'see posting', url=j['url'], ats=r['ats'],
-                                     posted_at=p.isoformat() if p else '', reason=why,
-                                     senior_flag='yes' if SENIOR_FLAG_RE.search(j['title']) else ''))
-            seen[cid] = sorted(known | {j['id'] for j in jobs})[-2000:]
-    # de-duplicate by url
+        if deadline and time.time() > deadline: return r, 'skip', ''
+        try:
+            jobs = fetcher_for(r['ats'])(http, r['ats_endpoint'])
+            return r, jobs, ('' if jobs is not None else http.last_error())
+        except Exception as e:
+            return r, None, f'exception:{type(e).__name__}'
+
+    try:
+        with cf.ThreadPoolExecutor(a.workers) as ex:
+            futs = [ex.submit(work, r) for r in rows]
+            for fu in cf.as_completed(futs):
+                r, jobs, err = fu.result()
+                cid = r['company_id']
+                if isinstance(jobs, str): stats['skipped'] += 1; continue
+                if jobs is None:
+                    results[cid] = dict(ok=False, error=err or 'no_data', count=0); continue
+                results[cid] = dict(ok=True, error='', count=len(jobs))
+                first_time = cid not in seen
+                known = set(seen.get(cid, []))
+                try:
+                    hits += evaluate_jobs(http, r, jobs, known, first_time, cutoff, a, stats)
+                except Exception as e:
+                    print(f"  evaluate failed for {r['name']}: {type(e).__name__}: {e}")
+                seen[cid] = sorted(known | {j['id'] for j in jobs if j.get('id')})[-2000:]
+    except BaseException as e:   # still write what we have
+        crashed = f"{type(e).__name__}: {e}"
+        print("run crashed:", crashed)
+
     uniq = {h['url'] or (h['company'] + h['title']): h for h in hits}
-    hits = sorted(uniq.values(), key=lambda h: (h['posted_at'] == '', h['posted_at']), reverse=False)
-    hits.sort(key=lambda h: h['posted_at'], reverse=True)
+    hits = sorted(uniq.values(), key=lambda h: h['posted_at'], reverse=True)
+    hits.sort(key=lambda h: h['fit_score'], reverse=True)    # stable: best fit first, newest within
+    ok = sum(1 for v in results.values() if v['ok'])
+    status = ('crashed' if crashed else 'failed' if rows and not ok else
+              'partial' if (len(results) - ok or stats['skipped']) else 'ok')
+    meta = dict(version=VERSION, run_at_utc=run_at, run_finished_utc=now_utc().isoformat(),
+                duration_seconds=round(time.time() - t0), window_hours=a.hours,
+                companies_in_list=len(all_rows), companies_with_endpoint=len(rows),
+                companies_checked=len(results), successes=ok, failures=len(results) - ok,
+                skipped_time_limit=stats['skipped'], requests=http.count, matches=len(hits),
+                dropped_for_experience=stats['dropped_experience'], status=status, error=crashed)
+    prev_broken, now_broken = update_health(health, rows, results, run_at)
+    summary = health_summary(health, all_rows, results, prev_broken, now_broken, meta)
+
     os.makedirs(a.out_dir, exist_ok=True)
-    day = dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30))).strftime('%Y-%m-%d')
-    meta = dict(run_at_utc=now_utc().isoformat(), companies_checked=len(rows), failed=len(failed),
-                requests=http.count, seconds=round(time.time() - t0), window_hours=a.hours, matches=len(hits))
+    day = today_ist()
+    health_brief = dict(broken=summary['totals']['broken'],
+                        newly_broken=[b['company'] for b in summary['newly_broken']], alarms=summary['alarms'])
+    failed_names = [f['company'] for f in summary['failed_today']]
     for name in (f'{day}.json', 'latest.json'):
-        with open(os.path.join(a.out_dir, name), 'w', encoding='utf-8') as f:
-            json.dump(dict(meta=meta, jobs=hits, failed_companies=failed), f, indent=1)
+        save_json(os.path.join(a.out_dir, name),
+                  dict(meta=meta, health=health_brief, jobs=hits, failed_companies=failed_names), indent=1)
     for name in (f'{day}.csv', 'latest.csv'):
         with open(os.path.join(a.out_dir, name), 'w', newline='', encoding='utf-8') as f:
-            w = csv.DictWriter(f, fieldnames=['company', 'category', 'title', 'location', 'url', 'ats',
-                                              'posted_at', 'reason', 'senior_flag'])
-            w.writeheader(); w.writerows(hits)
-    with open(seen_path + '.tmp', 'w', encoding='utf-8') as f: json.dump(seen, f)
-    os.replace(seen_path + '.tmp', seen_path)
+            w = csv.DictWriter(f, fieldnames=OUT_FIELDS); w.writeheader(); w.writerows(hits)
+    save_json(os.path.join(a.out_dir, 'health.json'), summary, indent=1)
+    save_json(seen_path, seen)
+    save_json(health_path, health)
     print(json.dumps(meta))
+    if summary['alarms']: print("ALARMS:", *summary['alarms'], sep='\n  ')
+    # Non-zero only when the run as a whole failed, so GitHub marks it red and emails.
+    return 1 if status in ('crashed', 'failed') else 0
+
+def cmd_health(a):
+    s = load_json(os.path.join(a.out_dir, 'health.json'), None)
+    if not s: print("no health.json yet"); return 1
+    print(json.dumps({k: s[k] for k in ('run_at_utc', 'status', 'alarms', 'totals', 'failures_by_ats')}, indent=1))
+    for b in s['broken'][:50]:
+        print(f"  BROKEN {b['company']} ({b['ats']}, {b['reason']}, last error {b['last_error'] or '-'})")
+    return 0
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -477,12 +886,21 @@ def main():
     ap.add_argument('--interval', type=float, default=0.3, help='min seconds between requests to one host')
     ap.add_argument('--limit', type=int, default=0, help='only the first N companies (testing)')
     sub = ap.add_subparsers(dest='cmd', required=True)
-    d = sub.add_parser('detect'); d.add_argument('--redo', action='store_true'); d.add_argument('--no-probe', action='store_true')
+    d = sub.add_parser('detect')
+    d.add_argument('--redo', action='store_true', help='re-check every company (slow)')
+    d.add_argument('--auto', action='store_true', help='pending first; maintenance on Sundays (IST)')
+    d.add_argument('--maintenance', action='store_true', help='re-check broken and stale companies now')
+    d.add_argument('--no-probe', action='store_true')
     d.add_argument('--max-minutes', type=int, default=0, help='stop after N minutes; rerun continues')
-    r = sub.add_parser('run'); r.add_argument('--hours', type=int, default=24); r.add_argument('--allow-senior', action='store_true')
+    d.add_argument('--maintenance-minutes', type=int, default=40, help='time budget for Sunday maintenance')
+    r = sub.add_parser('run')
+    r.add_argument('--hours', type=int, default=24)
+    r.add_argument('--allow-senior', action='store_true')
+    r.add_argument('--max-minutes', type=int, default=45, help='stop starting new companies after N minutes')
+    sub.add_parser('health')
     a = ap.parse_args()
     os.makedirs(a.state_dir, exist_ok=True)
-    {'detect': cmd_detect, 'run': cmd_run}[a.cmd](a)
+    sys.exit({'detect': cmd_detect, 'run': cmd_run, 'health': cmd_health}[a.cmd](a) or 0)
 
 if __name__ == '__main__':
     main()
