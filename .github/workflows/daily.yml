@@ -1,0 +1,32 @@
+name: daily-devops-jobs
+# Daily check of every company with a known job endpoint. Results land in results/latest.json
+# and results/latest.csv (plus a dated copy) before 05:30 IST.
+on:
+  schedule:
+    - cron: '0 23 * * *'    # 23:00 UTC = 04:30 IST
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: jobwatch
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check companies for new DevOps / SRE / cloud roles in India
+        run: python3 jobwatch.py run --hours 24
+      - name: Save results
+        if: always()
+        run: |
+          git config user.name "jobwatch-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/ state/
+          git diff --cached --quiet && exit 0
+          git commit -m "daily: results $(TZ=Asia/Kolkata date +%F)"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
