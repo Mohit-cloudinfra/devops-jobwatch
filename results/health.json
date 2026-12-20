@@ -1,0 +1,396 @@
+{
+ "run_at_utc": "2026-12-20T01:40:25.649627+00:00",
+ "status": "partial",
+ "alarms": [],
+ "totals": {
+  "companies_in_list": 7622,
+  "with_job_endpoint": 862,
+  "checked": 862,
+  "ok": 793,
+  "failed": 69,
+  "broken": 0,
+  "newly_broken": 0,
+  "recovered": 0
+ },
+ "coverage": {
+  "by_detect_status": {
+   "no_endpoint_found": 6760,
+   "directory_match_verified": 352,
+   "probe_verified": 258,
+   "detected_from_careers_page": 37,
+   "careers_page_html": 209,
+   "detected_from_website": 6
+  },
+  "by_ats": {
+   "-": 6760,
+   "greenhouse": 298,
+   "smartrecruiters": 143,
+   "lever": 79,
+   "ashby": 99,
+   "workday": 5,
+   "html": 209,
+   "keka": 11,
+   "darwinbox": 13,
+   "zoho": 4,
+   "freshteam": 1
+  },
+  "aws_partners_with_endpoint": 65,
+  "aws_partners_total": 129
+ },
+ "failures_by_ats": {
+  "html": 63,
+  "keka": 2,
+  "workday": 3,
+  "lever": 1
+ },
+ "newly_broken": [],
+ "recovered": [],
+ "broken": [],
+ "failed_today": [
+  {
+   "company": "Hostin Services Private Limited (Cloud.in)",
+   "ats": "html",
+   "error": "http_404"
+  },
+  {
+   "company": "comprinno",
+   "ats": "keka",
+   "error": "http_404"
+  },
+  {
+   "company": "Crest Data",
+   "ats": "html",
+   "error": "http_404"
+  },
+  {
+   "company": "BrowserStack",
+   "ats": "workday",
+   "error": "http_429"
+  },
+  {
+   "company": "Impact Analytics",
+   "ats": "html",
+   "error": "http_404"
+  },
+  {
+   "company": "Sprinklr",
+   "ats": "workday",
+   "error": "http_429"
+  },
+  {
+   "company": "ThoughtSpot",
+   "ats": "html",
+   "error": "http_429"
+  },
+  {
+   "company": "Ather Energy",
+   "ats": "html",
+   "error": "http_403"
+  },
+  {
+   "company": "BlackBuck",
+   "ats": "html",
+   "error": "http_404"
+  },
+  {
+   "company": "Blinkit",
+   "ats": "html",
+   "error": "http_403"
+  },
+  {
+   "company": "Capillary Technologies",
+   "ats": "html",
+   "error": "http_403"
+  },
+  {
+   "company": "CallHealth",
+   "ats": "html",
+   "error": "http_405"
+  },
+  {
+   "company": "CoinDCX",
+   "ats": "html",
+   "error": "http_403"
+  },
+  {
+   "company": "Credgenics",
+   "ats": "html",
+   "error": "http_404"
+  },
+  {
+   "company": "Directi",
+   "ats": "lever",
+   "error": "http_404"
+  },
+  {
+   "company": "DealShare",
+   "ats": "html",
+   "error": "http_403"
+  },
+  {
+   "company": "Dailyhunt",
+   "ats": "html",
+   "error": "URLError"
+  },
+  {
+   "company": "Dunzo",
+   "ats": "html",
+   "error": "URLError"
+  },
+  {
+   "company": "Embibe",
+   "ats": "html",
+   "error": "http_404"
+  },
+  {
+   "company": "EyeROV",
+   "ats": "html",
+   "error": "http_404"
+  },
+  {
+   "company": "Games24x7",
+   "ats": "html",
+   "error": "http_404"
+  },
+  {
+   "company": "Fresh Bus",
+   "ats": "html",
+   "error": "http_404"
+  },
+  {
+   "company": "Go Digit Insurance",
+   "ats": "html",
+   "error": "http_403"
+  },
+  {
+   "company": "FreshToHome",
+   "ats": "html",
+   "error": "http_404"
+  },
+  {
+   "company": "HashedIn",
+   "ats": "html",
+   "error": "http_403"
+  },
+  {
+   "company": "Infinity Learn",
+   "ats": "html",
+   "error": "http_404"
+  },
+  {
+   "company": "Frontlines EduTech",
+   "ats": "html",
+   "error": "URLError"
+  },
+  {
+   "company": "Jupiter",
+   "ats": "html",
+   "error": "http_404"
+  },
+  {
+   "company": "Fractal Analytics",
+   "ats": "workday",
+   "error": "http_429"
+  },
+  {
+   "company": "KFin Technologies",
+   "ats": "html",
+   "error": "http_403"
+  },
+  {
+   "company": "mFilterIt",
+   "ats": "html",
+   "error": "http_404"
+  },
+  {
+   "company": "Furlenco",
+   "ats": "html",
+   "error": "http_503"
+  },
+  {
+   "company": "Navi",
+   "ats": "html",
+   "error": "http_403"
+  },
+  {
+   "company": "Netcore Cloud",
+   "ats": "html",
+   "error": "http_403"
+  },
+  {
+   "company": "Marut Drones",
+   "ats": "html",
+   "error": "http_404"
+  },
+  {
+   "company": "Ninjacart",
+   "ats": "html",
+   "error": "http_404"
+  },
+  {
+   "company": "Ola",
+   "ats": "html",
+   "error": "http_403"
+  },
+  {
+   "company": "Moglix",
+   "ats": "html",
+   "error": "URLError"
+  },
+  {
+   "company": "NanoHealth",
+   "ats": "html",
+   "error": "http_404"
+  },
+  {
+   "company": "OfBusiness",
+   "ats": "html",
+   "error": "http_404"
+  },
+  {
+   "company": "nurture.farm",
+   "ats": "html",
+   "error": "http_404"
+  },
+  {
+   "company": "Paymatrix",
+   "ats": "html",
+   "error": "http_403"
+  },
+  {
+   "company": "Paxcom",
+   "ats": "keka",
+   "error": "http_404"
+  },
+  {
+   "company": "Park+",
+   "ats": "html",
+   "error": "http_404"
+  },
+  {
+   "company": "PeopleStrong",
+   "ats": "html",
+   "error": "http_404"
+  },
+  {
+   "company": "OYO",
+   "ats": "html",
+   "error": "URLError"
+  },
+  {
+   "company": "Recykal",
+   "ats": "html",
+   "error": "http_404"
+  },
+  {
+   "company": "Playment",
+   "ats": "html",
+   "error": "http_403"
+  },
+  {
+   "company": "Skyroot Aerospace",
+   "ats": "html",
+   "error": "http_404"
+  },
+  {
+   "company": "Snapdeal",
+   "ats": "html",
+   "error": "http_403"
+  },
+  {
+   "company": "Swipe (getswipe)",
+   "ats": "html",
+   "error": "http_404"
+  },
+  {
+   "company": "Uniphore",
+   "ats": "html",
+   "error": "http_404"
+  },
+  {
+   "company": "Rivigo",
+   "ats": "html",
+   "error": "URLError"
+  },
+  {
+   "company": "The Good Glamm Group",
+   "ats": "html",
+   "error": "URLError"
+  },
+  {
+   "company": "UrbanKisaan",
+   "ats": "html",
+   "error": "http_404"
+  },
+  {
+   "company": "Vizury",
+   "ats": "html",
+   "error": "http_403"
+  },
+  {
+   "company": "WebEngage",
+   "ats": "html",
+   "error": "http_403"
+  },
+  {
+   "company": "Valuefy",
+   "ats": "html",
+   "error": "http_404"
+  },
+  {
+   "company": "Yubi (CredAvenue)",
+   "ats": "html",
+   "error": "http_404"
+  },
+  {
+   "company": "Wehouse",
+   "ats": "html",
+   "error": "http_404"
+  },
+  {
+   "company": "Zivame",
+   "ats": "html",
+   "error": "URLError"
+  },
+  {
+   "company": "Zepto",
+   "ats": "html",
+   "error": "URLError"
+  },
+  {
+   "company": "Acko",
+   "ats": "html",
+   "error": "URLError"
+  },
+  {
+   "company": "CredRight",
+   "ats": "html",
+   "error": "URLError"
+  },
+  {
+   "company": "FirstCry",
+   "ats": "html",
+   "error": "TimeoutError"
+  },
+  {
+   "company": "ideaForge",
+   "ats": "html",
+   "error": "URLError"
+  },
+  {
+   "company": "Infra.Market",
+   "ats": "html",
+   "error": "URLError"
+  },
+  {
+   "company": "Ola Electric",
+   "ats": "html",
+   "error": "URLError"
+  },
+  {
+   "company": "Udaan",
+   "ats": "html",
+   "error": "URLError"
+  }
+ ]
+}
