@@ -1,13 +1,13 @@
 {
- "run_at_utc": "2026-12-20T01:40:25.649627+00:00",
+ "run_at_utc": "2026-12-21T01:49:08.583140+00:00",
  "status": "partial",
  "alarms": [],
  "totals": {
   "companies_in_list": 7622,
   "with_job_endpoint": 862,
   "checked": 862,
-  "ok": 793,
-  "failed": 69,
+  "ok": 774,
+  "failed": 88,
   "broken": 0,
   "newly_broken": 0,
   "recovered": 0
@@ -38,9 +38,9 @@
   "aws_partners_total": 129
  },
  "failures_by_ats": {
-  "html": 63,
+  "html": 80,
   "keka": 2,
-  "workday": 3,
+  "workday": 5,
   "lever": 1
  },
  "newly_broken": [],
@@ -48,9 +48,9 @@
  "broken": [],
  "failed_today": [
   {
-   "company": "Hostin Services Private Limited (Cloud.in)",
+   "company": "Habilelabs Private Limited",
    "ats": "html",
-   "error": "http_404"
+   "error": "http_403"
   },
   {
    "company": "comprinno",
@@ -58,7 +58,27 @@
    "error": "http_404"
   },
   {
+   "company": "Infimatrix Technologies Pvt Ltd",
+   "ats": "html",
+   "error": "http_403"
+  },
+  {
+   "company": "Daffodil Technologies (I) Pvt.Ltd.",
+   "ats": "html",
+   "error": "http_403"
+  },
+  {
    "company": "Crest Data",
+   "ats": "html",
+   "error": "http_404"
+  },
+  {
+   "company": "Tech Mahindra",
+   "ats": "html",
+   "error": "http_403"
+  },
+  {
+   "company": "Hostin Services Private Limited (Cloud.in)",
    "ats": "html",
    "error": "http_404"
   },
@@ -68,9 +88,34 @@
    "error": "http_429"
   },
   {
+   "company": "HackerEarth",
+   "ats": "html",
+   "error": "http_403"
+  },
+  {
    "company": "Impact Analytics",
    "ats": "html",
    "error": "http_404"
+  },
+  {
+   "company": "DevOps TechLab",
+   "ats": "html",
+   "error": "URLError"
+  },
+  {
+   "company": "Zimetrics Technologies",
+   "ats": "html",
+   "error": "URLError"
+  },
+  {
+   "company": "InfraBeat Technologies Pvt. Ltd.",
+   "ats": "html",
+   "error": "URLError"
+  },
+  {
+   "company": "Postman",
+   "ats": "workday",
+   "error": "http_403"
   },
   {
    "company": "Sprinklr",
@@ -90,7 +135,7 @@
   {
    "company": "BlackBuck",
    "ats": "html",
-   "error": "http_404"
+   "error": "http_403"
   },
   {
    "company": "Blinkit",
@@ -103,12 +148,22 @@
    "error": "http_403"
   },
   {
+   "company": "CarWale",
+   "ats": "html",
+   "error": "http_403"
+  },
+  {
+   "company": "CoinDCX",
+   "ats": "html",
+   "error": "http_403"
+  },
+  {
    "company": "CallHealth",
    "ats": "html",
    "error": "http_405"
   },
   {
-   "company": "CoinDCX",
+   "company": "Cashfree Payments",
    "ats": "html",
    "error": "http_403"
   },
@@ -118,9 +173,9 @@
    "error": "http_404"
   },
   {
-   "company": "Directi",
-   "ats": "lever",
-   "error": "http_404"
+   "company": "Disney+ Hotstar (JioStar)",
+   "ats": "workday",
+   "error": "http_403"
   },
   {
    "company": "DealShare",
@@ -128,14 +183,14 @@
    "error": "http_403"
   },
   {
-   "company": "Dailyhunt",
-   "ats": "html",
-   "error": "URLError"
+   "company": "Directi",
+   "ats": "lever",
+   "error": "http_404"
   },
   {
-   "company": "Dunzo",
+   "company": "ekincare",
    "ats": "html",
-   "error": "URLError"
+   "error": "http_403"
   },
   {
    "company": "Embibe",
@@ -143,7 +198,27 @@
    "error": "http_404"
   },
   {
+   "company": "Dunzo",
+   "ats": "html",
+   "error": "URLError"
+  },
+  {
+   "company": "Dailyhunt",
+   "ats": "html",
+   "error": "URLError"
+  },
+  {
    "company": "EyeROV",
+   "ats": "html",
+   "error": "http_404"
+  },
+  {
+   "company": "Go Digit Insurance",
+   "ats": "html",
+   "error": "http_403"
+  },
+  {
+   "company": "Fresh Bus",
    "ats": "html",
    "error": "http_404"
   },
@@ -153,14 +228,9 @@
    "error": "http_404"
   },
   {
-   "company": "Fresh Bus",
+   "company": "Frontlines EduTech",
    "ats": "html",
-   "error": "http_404"
-  },
-  {
-   "company": "Go Digit Insurance",
-   "ats": "html",
-   "error": "http_403"
+   "error": "URLError"
   },
   {
    "company": "FreshToHome",
@@ -178,11 +248,6 @@
    "error": "http_404"
   },
   {
-   "company": "Frontlines EduTech",
-   "ats": "html",
-   "error": "URLError"
-  },
-  {
    "company": "Jupiter",
    "ats": "html",
    "error": "http_404"
@@ -198,14 +263,19 @@
    "error": "http_403"
   },
   {
+   "company": "Furlenco",
+   "ats": "html",
+   "error": "http_503"
+  },
+  {
    "company": "mFilterIt",
    "ats": "html",
    "error": "http_404"
   },
   {
-   "company": "Furlenco",
+   "company": "Mu Sigma",
    "ats": "html",
-   "error": "http_503"
+   "error": "http_403"
   },
   {
    "company": "Navi",
@@ -214,21 +284,6 @@
   },
   {
    "company": "Netcore Cloud",
-   "ats": "html",
-   "error": "http_403"
-  },
-  {
-   "company": "Marut Drones",
-   "ats": "html",
-   "error": "http_404"
-  },
-  {
-   "company": "Ninjacart",
-   "ats": "html",
-   "error": "http_404"
-  },
-  {
-   "company": "Ola",
    "ats": "html",
    "error": "http_403"
   },
@@ -243,9 +298,14 @@
    "error": "http_404"
   },
   {
-   "company": "OfBusiness",
+   "company": "Ninjacart",
    "ats": "html",
    "error": "http_404"
+  },
+  {
+   "company": "Ola",
+   "ats": "html",
+   "error": "http_403"
   },
   {
    "company": "nurture.farm",
@@ -253,9 +313,14 @@
    "error": "http_404"
   },
   {
-   "company": "Paymatrix",
+   "company": "OfBusiness",
    "ats": "html",
-   "error": "http_403"
+   "error": "http_404"
+  },
+  {
+   "company": "Ampity Infotech",
+   "ats": "html",
+   "error": "URLError"
   },
   {
    "company": "Paxcom",
@@ -268,6 +333,11 @@
    "error": "http_404"
   },
   {
+   "company": "Paymatrix",
+   "ats": "html",
+   "error": "http_403"
+  },
+  {
    "company": "PeopleStrong",
    "ats": "html",
    "error": "http_404"
@@ -278,14 +348,19 @@
    "error": "URLError"
   },
   {
+   "company": "Playment",
+   "ats": "html",
+   "error": "http_403"
+  },
+  {
    "company": "Recykal",
    "ats": "html",
    "error": "http_404"
   },
   {
-   "company": "Playment",
+   "company": "DataSleek (Alanco Technologies)",
    "ats": "html",
-   "error": "http_403"
+   "error": "URLError"
   },
   {
    "company": "Skyroot Aerospace",
@@ -298,24 +373,29 @@
    "error": "http_403"
   },
   {
-   "company": "Swipe (getswipe)",
-   "ats": "html",
-   "error": "http_404"
-  },
-  {
-   "company": "Uniphore",
-   "ats": "html",
-   "error": "http_404"
-  },
-  {
    "company": "Rivigo",
    "ats": "html",
    "error": "URLError"
   },
   {
+   "company": "Swipe (getswipe)",
+   "ats": "html",
+   "error": "http_404"
+  },
+  {
+   "company": "Unicommerce",
+   "ats": "html",
+   "error": "http_403"
+  },
+  {
    "company": "The Good Glamm Group",
    "ats": "html",
    "error": "URLError"
+  },
+  {
+   "company": "Valuefy",
+   "ats": "html",
+   "error": "http_403"
   },
   {
    "company": "UrbanKisaan",
@@ -333,7 +413,7 @@
    "error": "http_403"
   },
   {
-   "company": "Valuefy",
+   "company": "Wehouse",
    "ats": "html",
    "error": "http_404"
   },
@@ -343,9 +423,14 @@
    "error": "http_404"
   },
   {
-   "company": "Wehouse",
+   "company": "Zetwerk",
    "ats": "html",
-   "error": "http_404"
+   "error": "http_403"
+  },
+  {
+   "company": "Zepto",
+   "ats": "html",
+   "error": "URLError"
   },
   {
    "company": "Zivame",
@@ -353,9 +438,9 @@
    "error": "URLError"
   },
   {
-   "company": "Zepto",
+   "company": "Uniphore",
    "ats": "html",
-   "error": "URLError"
+   "error": "http_404"
   },
   {
    "company": "Acko",
@@ -383,12 +468,22 @@
    "error": "URLError"
   },
   {
+   "company": "Manthan",
+   "ats": "html",
+   "error": "URLError"
+  },
+  {
    "company": "Ola Electric",
    "ats": "html",
    "error": "URLError"
   },
   {
    "company": "Udaan",
+   "ats": "html",
+   "error": "URLError"
+  },
+  {
+   "company": "Marut Drones",
    "ats": "html",
    "error": "URLError"
   }
