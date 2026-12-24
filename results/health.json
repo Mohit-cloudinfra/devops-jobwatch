@@ -1,16 +1,16 @@
 {
- "run_at_utc": "2026-12-23T03:05:14.776138+00:00",
+ "run_at_utc": "2026-12-24T03:00:27.534921+00:00",
  "status": "partial",
  "alarms": [],
  "totals": {
   "companies_in_list": 7622,
   "with_job_endpoint": 862,
   "checked": 862,
-  "ok": 787,
-  "failed": 75,
-  "broken": 67,
-  "newly_broken": 0,
-  "recovered": 2
+  "ok": 795,
+  "failed": 67,
+  "broken": 65,
+  "newly_broken": 1,
+  "recovered": 3
  },
  "coverage": {
   "by_detect_status": {
@@ -38,15 +38,32 @@
   "aws_partners_total": 129
  },
  "failures_by_ats": {
+  "html": 63,
   "keka": 2,
-  "html": 71,
   "workday": 1,
   "lever": 1
  },
- "newly_broken": [],
+ "newly_broken": [
+  {
+   "company": "Donatekart",
+   "company_id": "c02365",
+   "ats": "html",
+   "host": "www.donatekart.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_403",
+   "last_success_utc": "2026-12-21T01:49:08.583140+00:00",
+   "broken_since": "2026-12-24T03:00:27.534921+00:00",
+   "recent_job_counts": [
+    0,
+    0
+   ]
+  }
+ ],
  "recovered": [
-  "BrowserStack",
-  "Fractal Analytics"
+  "Sprinklr",
+  "FirstCry",
+  "Netcore Cloud"
  ],
  "broken": [
   {
@@ -55,20 +72,8 @@
    "ats": "html",
    "host": "www.impactanalytics.co",
    "reason": "failing",
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "http_404",
-   "last_success_utc": "",
-   "broken_since": "2026-12-22T03:41:31.767534+00:00",
-   "recent_job_counts": []
-  },
-  {
-   "company": "Sprinklr",
-   "company_id": "c01742",
-   "ats": "workday",
-   "host": "sprinklr.wd1.myworkdayjobs.com",
-   "reason": "failing",
-   "consecutive_failures": 4,
-   "last_error": "http_429",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
    "recent_job_counts": []
@@ -79,8 +84,8 @@
    "ats": "html",
    "host": "www.thoughtspot.com",
    "reason": "failing",
-   "consecutive_failures": 4,
-   "last_error": "http_429",
+   "consecutive_failures": 5,
+   "last_error": "http_500",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
    "recent_job_counts": []
@@ -91,7 +96,7 @@
    "ats": "html",
    "host": "acko.hirexp.com",
    "reason": "failing",
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "URLError",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -103,7 +108,7 @@
    "ats": "html",
    "host": "www.atherenergy.com",
    "reason": "failing",
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "http_403",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -115,7 +120,7 @@
    "ats": "html",
    "host": "www.blackbuck.com",
    "reason": "failing",
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "http_404",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -127,7 +132,7 @@
    "ats": "html",
    "host": "grofers.com",
    "reason": "failing",
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "http_403",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -139,7 +144,7 @@
    "ats": "html",
    "host": "www.callhealth.com",
    "reason": "failing",
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "http_405",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -151,7 +156,7 @@
    "ats": "html",
    "host": "www.capillarytech.com",
    "reason": "failing",
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "http_403",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -163,7 +168,7 @@
    "ats": "html",
    "host": "careers.coindcx.com",
    "reason": "failing",
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "http_403",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -175,7 +180,7 @@
    "ats": "html",
    "host": "credgenics.com",
    "reason": "failing",
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "http_404",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -187,7 +192,7 @@
    "ats": "html",
    "host": "www.credright.com",
    "reason": "failing",
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "URLError",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -199,7 +204,7 @@
    "ats": "html",
    "host": "careers.dailyhunt.com",
    "reason": "failing",
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "URLError",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -211,7 +216,7 @@
    "ats": "html",
    "host": "www.dealshare.in",
    "reason": "failing",
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "http_403",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -223,11 +228,26 @@
    "ats": "lever",
    "host": "api.lever.co",
    "reason": "failing",
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "http_404",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
    "recent_job_counts": []
+  },
+  {
+   "company": "Donatekart",
+   "company_id": "c02365",
+   "ats": "html",
+   "host": "www.donatekart.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_403",
+   "last_success_utc": "2026-12-21T01:49:08.583140+00:00",
+   "broken_since": "2026-12-24T03:00:27.534921+00:00",
+   "recent_job_counts": [
+    0,
+    0
+   ]
   },
   {
    "company": "Dunzo",
@@ -235,7 +255,7 @@
    "ats": "html",
    "host": "www.dunzo.com",
    "reason": "failing",
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "URLError",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -247,7 +267,7 @@
    "ats": "html",
    "host": "www.embibe.com",
    "reason": "failing",
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "http_404",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -259,20 +279,8 @@
    "ats": "html",
    "host": "www.eyerov.com",
    "reason": "failing",
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "http_404",
-   "last_success_utc": "",
-   "broken_since": "2026-12-22T03:41:31.767534+00:00",
-   "recent_job_counts": []
-  },
-  {
-   "company": "FirstCry",
-   "company_id": "c02468",
-   "ats": "html",
-   "host": "www.firstcry.com",
-   "reason": "failing",
-   "consecutive_failures": 4,
-   "last_error": "TimeoutError",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
    "recent_job_counts": []
@@ -283,7 +291,7 @@
    "ats": "html",
    "host": "freshbus.com",
    "reason": "failing",
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "http_404",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -295,7 +303,7 @@
    "ats": "html",
    "host": "www.freshtohome.com",
    "reason": "failing",
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "http_404",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -307,7 +315,7 @@
    "ats": "html",
    "host": "frontlines.in",
    "reason": "failing",
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "URLError",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -319,7 +327,7 @@
    "ats": "html",
    "host": "jobs.furlenco.com",
    "reason": "failing",
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "http_503",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -331,7 +339,7 @@
    "ats": "html",
    "host": "www.games24x7.com",
    "reason": "failing",
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "http_404",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -343,7 +351,7 @@
    "ats": "html",
    "host": "www.godigit.com",
    "reason": "failing",
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "http_403",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -355,7 +363,7 @@
    "ats": "html",
    "host": "hashedin.com",
    "reason": "failing",
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "http_403",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -367,7 +375,7 @@
    "ats": "html",
    "host": "www.ideaforge.co.in",
    "reason": "failing",
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "URLError",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -379,7 +387,7 @@
    "ats": "html",
    "host": "infinitylearn.com",
    "reason": "failing",
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "http_404",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -391,7 +399,7 @@
    "ats": "html",
    "host": "careers.infra.market",
    "reason": "failing",
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "URLError",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -403,7 +411,7 @@
    "ats": "html",
    "host": "jobs.lever.co",
    "reason": "failing",
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "http_404",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -415,7 +423,7 @@
    "ats": "html",
    "host": "www.kfintech.com",
    "reason": "failing",
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "http_403",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -427,8 +435,8 @@
    "ats": "html",
    "host": "marutdrones.com",
    "reason": "failing",
-   "consecutive_failures": 4,
-   "last_error": "URLError",
+   "consecutive_failures": 5,
+   "last_error": "http_404",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
    "recent_job_counts": []
@@ -439,7 +447,7 @@
    "ats": "html",
    "host": "mfilterit.com",
    "reason": "failing",
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "http_404",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -451,7 +459,7 @@
    "ats": "html",
    "host": "moglix.tallite.com",
    "reason": "failing",
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "URLError",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -463,7 +471,7 @@
    "ats": "html",
    "host": "www.nanohealth.in",
    "reason": "failing",
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "http_404",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -475,19 +483,7 @@
    "ats": "html",
    "host": "navi.com",
    "reason": "failing",
-   "consecutive_failures": 4,
-   "last_error": "http_403",
-   "last_success_utc": "",
-   "broken_since": "2026-12-22T03:41:31.767534+00:00",
-   "recent_job_counts": []
-  },
-  {
-   "company": "Netcore Cloud",
-   "company_id": "c02841",
-   "ats": "html",
-   "host": "netcorecloud.com",
-   "reason": "failing",
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "http_403",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -499,7 +495,7 @@
    "ats": "html",
    "host": "ninjacart.in",
    "reason": "failing",
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "http_404",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -511,7 +507,7 @@
    "ats": "html",
    "host": "nurture.farm",
    "reason": "failing",
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "http_404",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -523,7 +519,7 @@
    "ats": "html",
    "host": "careers.ofbusiness.com",
    "reason": "failing",
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "http_404",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -535,7 +531,7 @@
    "ats": "html",
    "host": "www.olacabs.com",
    "reason": "failing",
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "http_403",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -547,7 +543,7 @@
    "ats": "html",
    "host": "ola.skillate.com",
    "reason": "failing",
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "URLError",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -559,7 +555,7 @@
    "ats": "html",
    "host": "oyorooms.careersitemanager.com",
    "reason": "failing",
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "URLError",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -571,7 +567,7 @@
    "ats": "html",
    "host": "parkplus.io",
    "reason": "failing",
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "http_404",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -583,7 +579,7 @@
    "ats": "keka",
    "host": "cdn.keka.com",
    "reason": "failing",
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "http_404",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -595,7 +591,7 @@
    "ats": "html",
    "host": "www.paymatrix.in",
    "reason": "failing",
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "http_403",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -607,7 +603,7 @@
    "ats": "html",
    "host": "www.peoplestrong.com",
    "reason": "failing",
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "http_404",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -619,7 +615,7 @@
    "ats": "html",
    "host": "www.playment.io",
    "reason": "failing",
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "http_403",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -631,7 +627,7 @@
    "ats": "html",
    "host": "recykal.com",
    "reason": "failing",
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "http_404",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -643,7 +639,7 @@
    "ats": "html",
    "host": "www.rivigo.com",
    "reason": "failing",
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "URLError",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -655,7 +651,7 @@
    "ats": "html",
    "host": "skyroot.in",
    "reason": "failing",
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "http_404",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -667,7 +663,7 @@
    "ats": "html",
    "host": "www.snapdeal.com",
    "reason": "failing",
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "http_403",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -679,7 +675,7 @@
    "ats": "html",
    "host": "www.getswipe.in",
    "reason": "failing",
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "http_404",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -691,7 +687,7 @@
    "ats": "html",
    "host": "careers.myglamm.com",
    "reason": "failing",
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "URLError",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -703,7 +699,7 @@
    "ats": "html",
    "host": "careers.udaan.com",
    "reason": "failing",
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "URLError",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -715,7 +711,7 @@
    "ats": "html",
    "host": "jobs.lever.co",
    "reason": "failing",
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "http_404",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -727,7 +723,7 @@
    "ats": "html",
    "host": "urbankisaan.com",
    "reason": "failing",
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "http_404",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -739,7 +735,7 @@
    "ats": "html",
    "host": "valuefy-solutions.breezy.hr",
    "reason": "failing",
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "http_404",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -751,7 +747,7 @@
    "ats": "html",
    "host": "www.vizury.com",
    "reason": "failing",
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "http_403",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -763,7 +759,7 @@
    "ats": "html",
    "host": "webengage.com",
    "reason": "failing",
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "http_403",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -775,7 +771,7 @@
    "ats": "html",
    "host": "www.wehouse.in",
    "reason": "failing",
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "http_404",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -787,7 +783,7 @@
    "ats": "html",
    "host": "jobs.lever.co",
    "reason": "failing",
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "http_404",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -799,7 +795,7 @@
    "ats": "html",
    "host": "www.zepto.team",
    "reason": "failing",
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "URLError",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -811,7 +807,7 @@
    "ats": "html",
    "host": "careers.zivame.com",
    "reason": "failing",
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "URLError",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -823,7 +819,7 @@
    "ats": "keka",
    "host": "cdn.keka.com",
    "reason": "failing",
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "http_404",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -835,7 +831,7 @@
    "ats": "html",
    "host": "companies.naukri.com",
    "reason": "failing",
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "http_404",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -847,7 +843,7 @@
    "ats": "html",
    "host": "crestdata.ai",
    "reason": "failing",
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "http_404",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -856,13 +852,13 @@
  ],
  "failed_today": [
   {
-   "company": "comprinno",
-   "ats": "keka",
+   "company": "Hostin Services Private Limited (Cloud.in)",
+   "ats": "html",
    "error": "http_404"
   },
   {
-   "company": "Hostin Services Private Limited (Cloud.in)",
-   "ats": "html",
+   "company": "comprinno",
+   "ats": "keka",
    "error": "http_404"
   },
   {
@@ -871,39 +867,24 @@
    "error": "http_404"
   },
   {
+   "company": "BrowserStack",
+   "ats": "workday",
+   "error": "http_429"
+  },
+  {
    "company": "Impact Analytics",
    "ats": "html",
    "error": "http_404"
   },
   {
-   "company": "DevOps TechLab",
-   "ats": "html",
-   "error": "URLError"
-  },
-  {
-   "company": "Zimetrics Technologies",
-   "ats": "html",
-   "error": "URLError"
-  },
-  {
-   "company": "InfraBeat Technologies Pvt. Ltd.",
-   "ats": "html",
-   "error": "URLError"
-  },
-  {
-   "company": "Motherson Technology Services Limited",
-   "ats": "html",
-   "error": "http_522"
-  },
-  {
-   "company": "Sprinklr",
-   "ats": "workday",
-   "error": "http_429"
-  },
-  {
    "company": "ThoughtSpot",
    "ats": "html",
-   "error": "http_429"
+   "error": "http_500"
+  },
+  {
+   "company": "Acko",
+   "ats": "html",
+   "error": "URLError"
   },
   {
    "company": "Blinkit",
@@ -916,12 +897,22 @@
    "error": "http_403"
   },
   {
+   "company": "Capillary Technologies",
+   "ats": "html",
+   "error": "http_403"
+  },
+  {
    "company": "BlackBuck",
    "ats": "html",
    "error": "http_404"
   },
   {
-   "company": "Capillary Technologies",
+   "company": "CarWale",
+   "ats": "html",
+   "error": "http_403"
+  },
+  {
+   "company": "CoinDCX",
    "ats": "html",
    "error": "http_403"
   },
@@ -929,11 +920,6 @@
    "company": "CallHealth",
    "ats": "html",
    "error": "http_405"
-  },
-  {
-   "company": "CoinDCX",
-   "ats": "html",
-   "error": "http_403"
   },
   {
    "company": "Credgenics",
@@ -961,6 +947,11 @@
    "error": "URLError"
   },
   {
+   "company": "Embibe",
+   "ats": "html",
+   "error": "http_404"
+  },
+  {
    "company": "Dailyhunt",
    "ats": "html",
    "error": "URLError"
@@ -971,7 +962,12 @@
    "error": "http_404"
   },
   {
-   "company": "Embibe",
+   "company": "Go Digit Insurance",
+   "ats": "html",
+   "error": "http_403"
+  },
+  {
+   "company": "Games24x7",
    "ats": "html",
    "error": "http_404"
   },
@@ -981,14 +977,9 @@
    "error": "http_404"
   },
   {
-   "company": "Games24x7",
+   "company": "FreshToHome",
    "ats": "html",
    "error": "http_404"
-  },
-  {
-   "company": "Go Digit Insurance",
-   "ats": "html",
-   "error": "http_403"
   },
   {
    "company": "HashedIn",
@@ -1011,11 +1002,6 @@
    "error": "http_404"
   },
   {
-   "company": "Furlenco",
-   "ats": "html",
-   "error": "http_503"
-  },
-  {
    "company": "KFin Technologies",
    "ats": "html",
    "error": "http_403"
@@ -1026,9 +1012,14 @@
    "error": "http_404"
   },
   {
-   "company": "Ampity Infotech",
+   "company": "Furlenco",
    "ats": "html",
-   "error": "URLError"
+   "error": "http_503"
+  },
+  {
+   "company": "Marut Drones",
+   "ats": "html",
+   "error": "http_404"
   },
   {
    "company": "Navi",
@@ -1036,9 +1027,9 @@
    "error": "http_403"
   },
   {
-   "company": "Netcore Cloud",
+   "company": "Ninjacart",
    "ats": "html",
-   "error": "http_403"
+   "error": "http_404"
   },
   {
    "company": "Moglix",
@@ -1046,7 +1037,12 @@
    "error": "URLError"
   },
   {
-   "company": "Ninjacart",
+   "company": "Ola",
+   "ats": "html",
+   "error": "http_403"
+  },
+  {
+   "company": "Park+",
    "ats": "html",
    "error": "http_404"
   },
@@ -1056,32 +1052,7 @@
    "error": "http_404"
   },
   {
-   "company": "Ola",
-   "ats": "html",
-   "error": "http_403"
-  },
-  {
    "company": "OfBusiness",
-   "ats": "html",
-   "error": "http_404"
-  },
-  {
-   "company": "nurture.farm",
-   "ats": "html",
-   "error": "http_404"
-  },
-  {
-   "company": "DataSleek (Alanco Technologies)",
-   "ats": "html",
-   "error": "URLError"
-  },
-  {
-   "company": "Paxcom",
-   "ats": "keka",
-   "error": "http_404"
-  },
-  {
-   "company": "Park+",
    "ats": "html",
    "error": "http_404"
   },
@@ -1091,9 +1062,14 @@
    "error": "http_403"
   },
   {
-   "company": "OYO",
+   "company": "nurture.farm",
    "ats": "html",
-   "error": "URLError"
+   "error": "http_404"
+  },
+  {
+   "company": "Paxcom",
+   "ats": "keka",
+   "error": "http_404"
   },
   {
    "company": "PeopleStrong",
@@ -1111,6 +1087,11 @@
    "error": "http_404"
   },
   {
+   "company": "OYO",
+   "ats": "html",
+   "error": "URLError"
+  },
+  {
    "company": "Skyroot Aerospace",
    "ats": "html",
    "error": "http_404"
@@ -1126,29 +1107,14 @@
    "error": "http_403"
   },
   {
-   "company": "Swipe (getswipe)",
-   "ats": "html",
-   "error": "http_404"
-  },
-  {
    "company": "Uniphore",
    "ats": "html",
    "error": "http_404"
   },
   {
-   "company": "The Good Glamm Group",
-   "ats": "html",
-   "error": "URLError"
-  },
-  {
    "company": "UrbanKisaan",
    "ats": "html",
    "error": "http_404"
-  },
-  {
-   "company": "Vizury",
-   "ats": "html",
-   "error": "http_403"
   },
   {
    "company": "Valuefy",
@@ -1161,7 +1127,17 @@
    "error": "http_403"
   },
   {
-   "company": "Wehouse",
+   "company": "Vizury",
+   "ats": "html",
+   "error": "http_403"
+  },
+  {
+   "company": "The Good Glamm Group",
+   "ats": "html",
+   "error": "URLError"
+  },
+  {
+   "company": "Swipe (getswipe)",
    "ats": "html",
    "error": "http_404"
   },
@@ -1171,9 +1147,9 @@
    "error": "http_404"
   },
   {
-   "company": "Zepto",
+   "company": "Wehouse",
    "ats": "html",
-   "error": "URLError"
+   "error": "http_404"
   },
   {
    "company": "Zivame",
@@ -1181,12 +1157,7 @@
    "error": "URLError"
   },
   {
-   "company": "FreshToHome",
-   "ats": "html",
-   "error": "http_404"
-  },
-  {
-   "company": "Acko",
+   "company": "Zepto",
    "ats": "html",
    "error": "URLError"
   },
@@ -1194,11 +1165,6 @@
    "company": "CredRight",
    "ats": "html",
    "error": "URLError"
-  },
-  {
-   "company": "FirstCry",
-   "ats": "html",
-   "error": "TimeoutError"
   },
   {
    "company": "ideaForge",
@@ -1211,22 +1177,12 @@
    "error": "URLError"
   },
   {
-   "company": "Manthan",
-   "ats": "html",
-   "error": "URLError"
-  },
-  {
    "company": "Ola Electric",
    "ats": "html",
    "error": "URLError"
   },
   {
    "company": "Udaan",
-   "ats": "html",
-   "error": "URLError"
-  },
-  {
-   "company": "Marut Drones",
    "ats": "html",
    "error": "URLError"
   }
