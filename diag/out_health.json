@@ -1,0 +1,121 @@
+{
+ "run_at_utc": "2026-12-26T07:52:06.950391+00:00",
+ "status": "partial",
+ "alarms": [],
+ "totals": {
+  "companies_in_list": 181,
+  "with_job_endpoint": 101,
+  "checked": 101,
+  "ok": 90,
+  "failed": 11,
+  "broken": 0,
+  "newly_broken": 0,
+  "recovered": 0,
+  "cannot_read": 2
+ },
+ "coverage": {
+  "by_detect_status": {
+   "no_endpoint_found": 78,
+   "careers_page_html": 69,
+   "detected_from_website": 21,
+   "detected_from_careers_page": 13
+  },
+  "by_ats": {
+   "-": 78,
+   "html": 69,
+   "workday": 6,
+   "icims": 1,
+   "recruitee": 1,
+   "oracle": 3,
+   "successfactors": 1,
+   "phenom": 1,
+   "smartrecruiters": 1,
+   "keka": 11,
+   "greenhouse": 2,
+   "darwinbox": 2,
+   "freshteam": 1,
+   "zoho": 4
+  },
+  "aws_partners_with_endpoint": 14,
+  "aws_partners_total": 39
+ },
+ "failures_by_ats": {
+  "html": 4,
+  "workday": 6,
+  "icims": 1
+ },
+ "newly_broken": [],
+ "recovered": [],
+ "broken": [],
+ "failed_today": [
+  {
+   "company": "Tech Mahindra",
+   "ats": "html",
+   "error": "no_data"
+  },
+  {
+   "company": "Moog",
+   "ats": "workday",
+   "error": "bad_json"
+  },
+  {
+   "company": "Bruker",
+   "ats": "icims",
+   "error": "URLError"
+  },
+  {
+   "company": "Levi Strauss & Co.",
+   "ats": "workday",
+   "error": "bad_json"
+  },
+  {
+   "company": "Go Digit Insurance",
+   "ats": "html",
+   "error": "http_403"
+  },
+  {
+   "company": "Swipe (getswipe)",
+   "ats": "html",
+   "error": "http_404"
+  },
+  {
+   "company": "Zepto",
+   "ats": "html",
+   "error": "URLError"
+  },
+  {
+   "company": "Ferring Pharmaceuticals",
+   "ats": "workday",
+   "error": "http_429"
+  },
+  {
+   "company": "Greystar",
+   "ats": "workday",
+   "error": "http_429"
+  },
+  {
+   "company": "SimCorp",
+   "ats": "workday",
+   "error": "http_429"
+  },
+  {
+   "company": "Gilead Sciences",
+   "ats": "workday",
+   "error": "http_429"
+  }
+ ],
+ "cannot_read": [
+  {
+   "company": "Subex",
+   "ats": "darwinbox",
+   "careers_url": "https://subex.com/careers",
+   "reason": "site blocks automated reads"
+  },
+  {
+   "company": "HomeLane",
+   "ats": "darwinbox",
+   "careers_url": "https://homelane.darwinbox.in/ms/candidate/careers",
+   "reason": "site blocks automated reads"
+  }
+ ]
+}

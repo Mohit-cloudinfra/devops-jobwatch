@@ -1,0 +1,182 @@
+company_id,name,category,tags,hq_country,india_cities,website,careers_url,ats,ats_slug,ats_endpoint,detect_status,detected_at,sources
+c00370,Carousell,GCC,,,,,,,,,no_endpoint_found,2026-12-26,https://ansr.com/wp-content/uploads/2025/11/Emerging-Enterprises-GCC-Landscape-Report-November-2025.pdf
+c01495,Pivotree,GCC,,,,pivotree.com,https://www.pivotree.com/careers/,html,,https://www.pivotree.com/careers/,careers_page_html,2026-12-26,https://gccexplorer.com/gcc-companies-a-z
+c00757,Ferring Pharmaceuticals,GCC,,Switzerland,,ferring.com,https://www.ferring.com/join-us/,workday,ferring,https://ferring.wd3.myworkdayjobs.com/wday/cxs/ferring/Ferring/jobs,detected_from_website,2026-12-26,https://www.dnb.co.in/files/reports/Rethinking-the-Future-of-Global-Capability-Center-NCR-2025.pdf
+c00578,DenuoSource,GCC,,,,denuosource.com,https://denuosource.com/current-openings.html,html,,https://denuosource.com/current-openings.html,careers_page_html,2026-12-26,https://gccexplorer.com/gcc-companies-a-z
+c00953,Hitachi Energy,GCC,,Switzerland,Chennai;Hyderabad,hitachienergy.com,https://www.hitachienergy.com/search?q=jobs,html,,https://www.hitachienergy.com/search?q=jobs,careers_page_html,2026-12-26,https://flexiple.com/global-capability-centers/list-of-global-capability-centers-in-chennai
+c00419,CIMB,GCC,,,,cimbclicks.com.my,,,,,no_endpoint_found,2026-12-26,https://gccexplorer.com/gcc-companies-a-z
+c01351,Nestle Business Services,GCC,,Switzerland,Hyderabad;Mumbai;Gurugram,,,,,,no_endpoint_found,2026-12-26,https://flexiple.com/gcc/hyderabad
+c00334,Bruker,GCC,,,,bruker.com,,icims,englishcareers-bruker,https://englishcareers-bruker.icims.com/jobs/search?ss=1&searchKeyword=devops&in_iframe=1,detected_from_website,2026-12-26,https://gccexplorer.com/gcc-companies-a-z
+c02018,WTW,GCC,,UK,Delhi NCR;Mumbai;Gurugram;Kolkata,,,,,,no_endpoint_found,2026-12-26,https://flexiple.com/gcc/delhi
+c00862,Gigamon,GCC,,USA,,gigamon.com,https://www.gigamon.com/company/careers.html,html,,https://www.gigamon.com/company/careers.html,careers_page_html,2026-12-26,https://www.dnb.co.in/files/reports/Rethinking-the-Future-of-Global-Capability-Center-NCR-2025.pdf
+c01126,Khoros,GCC,,,,khoros.com,https://khoros.com/careers,html,,https://khoros.com/careers,careers_page_html,2026-12-26,https://ansr.com/wp-content/uploads/2025/11/Emerging-Enterprises-GCC-Landscape-Report-November-2025.pdf
+c00823,FULL Creative Technology,GCC,,USA,Chennai,fullcreative.com,,recruitee,fullcreative,https://fullcreative.recruitee.com/api/offers/,detected_from_website,2026-12-26,https://flexiple.com/global-capability-centers/list-of-global-capability-centers-in-chennai
+c01838,The Hartford,GCC,,USA,,,,,,,no_endpoint_found,2026-12-26,https://gccexplorer.com/gcc-companies-a-z
+c01691,Sinch,GCC,,Sweden,Chennai;Bengaluru;Delhi NCR;Noida,sinch.com,https://group.sinch.com/careers/,html,,https://group.sinch.com/careers/,careers_page_html,2026-12-26,https://flexiple.com/global-capability-centers/list-of-global-capability-centers-in-chennai
+c01765,Suez,GCC,,,,,,,,,no_endpoint_found,2026-12-26,https://gccexplorer.com/gcc-companies-a-z
+c01225,Marriott International,GCC,,USA,Bengaluru;Hyderabad;Delhi NCR,marriottinternational.com,https://careers.marriott.com/,oracle,CX,https://ejwl.fa.us2.oraclecloud.com/hcmRestApi|CX,detected_from_website,2026-12-26,https://flexiple.com/gcc/bengaluru
+c00554,DaVinci Commerce,GCC,,,,davincicommerce.ai,https://davincicommerce.ai/careers/,html,,https://davincicommerce.ai/careers/,careers_page_html,2026-12-26,https://gccexplorer.com/gcc-companies-a-z
+c01766,Suffolk,GCC,,USA,Bengaluru,sunysuffolk.edu,https://www.sunysuffolk.edu/careers/index.jsp,html,,https://www.sunysuffolk.edu/careers/index.jsp,careers_page_html,2026-12-26,https://www.peoplematters.in/article/business/gccs-that-launched-in-india-in-2026-the-complete-list-of-new-entrants-53802
+c01754,Staubli,GCC,,Switzerland,Bengaluru,staubli.in,https://staubli.in/careers,html,,https://staubli.in/careers,careers_page_html,2026-12-26,https://www.dnb.co.in/files/reports/DNB-Rethinking-the-Future-of-Global-Capability-Centers-2025.pdf
+c01651,Schneider Electric,GCC,,France,Chennai;Bengaluru;Hyderabad,se.com,https://www.se.com/ww/en/about-us/careers/overview/,html,,https://www.se.com/ww/en/about-us/careers/overview/,careers_page_html,2026-12-26,https://flexiple.com/global-capability-centers/list-of-global-capability-centers-in-chennai
+c00191,AstraZeneca,GCC,,UK,Hyderabad;Chennai;Bengaluru;Delhi NCR,,,,,,no_endpoint_found,2026-12-26,https://gccjournal.in/insights/list-of-global-capability-centers-gcc-in-india/
+c01339,Navis,GCC,,,,navis.in,https://www.navishr.com/careers,html,,https://www.navishr.com/careers,careers_page_html,2026-12-26,https://ansr.com/wp-content/uploads/2025/11/Emerging-Enterprises-GCC-Landscape-Report-November-2025.pdf
+c01349,Neo Group,GCC,,,,,,,,,no_endpoint_found,2026-12-26,https://ansr.com/wp-content/uploads/2025/11/Emerging-Enterprises-GCC-Landscape-Report-November-2025.pdf
+c00706,Equiniti,GCC,,,,,,,,,no_endpoint_found,2026-12-26,https://gccexplorer.com/gcc-companies-a-z
+c01310,Moog,GCC,,,,moog.com,https://www.moog.com/careers.html,workday,moog,https://moog.wd5.myworkdayjobs.com/wday/cxs/moog/MOOG_External_Career_Site/jobs,detected_from_website,2026-12-26,https://gccexplorer.com/gcc-companies-a-z
+c01094,John Deere,GCC,,USA,Bengaluru;Hyderabad;Pune,deere.com,https://jobs.deere.com/,successfactors,career8.successfactors.com/career?site=&amp;company=1161975P&amp;lang=en%5FUS&amp;login_ns=register&amp;career_ns=home&amp;navBarLevel=MY_PROFILE,https://career8.successfactors.com/career?site=&amp;company=1161975P&amp;lang=en%5FUS&amp;login_ns=register&amp;career_ns=home&amp;navBarLevel=MY_PROFILE,detected_from_website,2026-12-26,https://flexiple.com/gcc/bengaluru
+c00091,Amada,GCC,,,,amadaseniorcare.com,https://www.amadaseniorcare.com/job-opportunities/,html,,https://www.amadaseniorcare.com/job-opportunities/,careers_page_html,2026-12-26,https://gccexplorer.com/gcc-companies-a-z
+c00684,Enghouse Networks,GCC,,,,enghousenetworks.com,https://www.enghouse.com/careers/,html,,https://www.enghouse.com/careers/,careers_page_html,2026-12-26,https://gccexplorer.com/gcc-companies-a-z
+c01213,Magna,GCC,,,,magnaflow.com,https://www.magnaflow.com/pages/careers,html,,https://www.magnaflow.com/pages/careers,careers_page_html,2026-12-26,https://gccexplorer.com/gcc-companies-a-z
+c01158,Lam Research,GCC,,,,,,,,,no_endpoint_found,2026-12-26,https://gccexplorer.com/gcc-companies-a-z
+c00371,Carraro Group,GCC,,Italy,Pune,carraro.com,https://www.carraro.com/en/who-we-are/carraro-people/careers,html,,https://www.carraro.com/en/who-we-are/carraro-people/careers,careers_page_html,2026-12-26,https://www.dnb.co.in/files/reports/Rethinking-the-Future-of-Global-Capability-Center-NCR-2025.pdf
+c00268,BHS Corrugated,GCC,,Germany,,bhs-world.com,https://www.bhs-world.com/karriere/karriere-ausbildung-praktikum/career-captain,html,,https://www.bhs-world.com/karriere/karriere-ausbildung-praktikum/career-captain,careers_page_html,2026-12-26,https://www.dnb.co.in/files/reports/Rethinking-the-Future-of-Global-Capability-Center-NCR-2025.pdf
+c00750,Fareportal,GCC,,USA,Pune;Delhi NCR;Gurugram;Delhi,fareportal.com,https://fareportal.com/careers,html,,https://fareportal.com/careers,careers_page_html,2026-12-26,https://flexiple.com/gcc/pune
+c01520,Proximus,GCC,,,,proximus.be,https://www.proximus.com/jobs,phenom,jobs.proximus.com,https://jobs.proximus.com/widgets#be/en_be,detected_from_website,2026-12-26,https://gccexplorer.com/gcc-companies-a-z
+c01689,SimCorp,GCC,,Denmark,,simcorp.com,https://www.simcorp.com/about-us/career,workday,simcorp,https://simcorp.wd3.myworkdayjobs.com/wday/cxs/simcorp/SimCorp_Jobs/jobs,detected_from_website,2026-12-26,https://gccexplorer.com/gcc-companies-a-z
+c01290,Mistral AI,GCC,,,,mistralai.co.in,,,,,no_endpoint_found,2026-12-26,https://gccexplorer.com/gcc-companies-a-z
+c01046,International SOS,GCC,,Singapore,,internationalsos.com,https://www.internationalsos.com/careers,smartrecruiters,Iqarus,https://api.smartrecruiters.com/v1/companies/Iqarus/postings?country=in&limit=100,detected_from_website,2026-12-26,https://www.dnb.co.in/files/reports/Rethinking-the-Future-of-Global-Capability-Center-NCR-2025.pdf
+c00373,Casepoint,GCC,,USA,,casepoint.com,https://www.casepoint.com/careers/,keka,casepoint,https://casepoint.keka.com/careers/,detected_from_website,2026-12-26,https://www.dnb.co.in/files/reports/Rethinking-the-Future-of-Global-Capability-Center-NCR-2025.pdf
+c00956,HM.CLAUSE,GCC,,France,,hmclause.com,https://www.hmclause.com/cultivate-your-career,html,,https://www.hmclause.com/cultivate-your-career,careers_page_html,2026-12-26,https://www.dnb.co.in/files/reports/Rethinking-the-Future-of-Global-Capability-Center-NCR-2025.pdf
+c01020,Infinite Electronics,GCC,,USA,Pune,infiniteelectronics.com,https://jobs.dayforcehcm.com/infinite2026/CANDIDATEPORTAL,html,,https://jobs.dayforcehcm.com/infinite2026/CANDIDATEPORTAL,careers_page_html,2026-12-26,https://www.peoplematters.in/article/business/gccs-that-launched-in-india-in-2026-the-complete-list-of-new-entrants-53802
+c01930,Vectra AI,GCC,,,,vectra.ai,https://www.vectra.ai/about/careers,greenhouse,vectranetworks,https://boards-api.greenhouse.io/v1/boards/vectranetworks/jobs,detected_from_website,2026-12-26,https://gccexplorer.com/gcc-companies-a-z
+c01422,Onfido,GCC,,,,,,,,,no_endpoint_found,2026-12-26,https://gccexplorer.com/gcc-companies-a-z
+c00740,Exterro,GCC,,USA,,exterro.com,https://www.exterro.com/about/careers,html,,https://www.exterro.com/about/careers,careers_page_html,2026-12-26,https://www.dnb.co.in/files/reports/Rethinking-the-Future-of-Global-Capability-Center-NCR-2025.pdf
+c01141,Kone,GCC,,Finland,Pune,konecranes.com,https://konecranes.careers,html,,https://konecranes.careers,careers_page_html,2026-12-26,https://gccexplorer.com/gcc-companies-a-z
+c01587,Rippling,GCC,,USA,Bengaluru;Hyderabad;Delhi NCR,rippling.com,https://www.rippling.com/products/global/global-payroll-and-hiring,html,,https://www.rippling.com/products/global/global-payroll-and-hiring,careers_page_html,2026-12-26,https://flexiple.com/gcc/bengaluru | https://github.com/developer-ronnie/beyondfaangm
+c00992,ICE,GCC,,USA,Bengaluru;Hyderabad;Pune,,,,,,no_endpoint_found,2026-12-26,https://flexiple.com/gcc/bengaluru
+c00446,Coca-Cola,GCC,,USA,Bengaluru,coca-cola.com,https://www.coca-colacompany.com/careers,html,,https://www.coca-colacompany.com/careers,careers_page_html,2026-12-26,https://gccexplorer.com/gcc-companies-a-z
+c00347,CaaStle,GCC,,,,caastle.in,,,,,no_endpoint_found,2026-12-26,https://ansr.com/wp-content/uploads/2025/11/Emerging-Enterprises-GCC-Landscape-Report-November-2025.pdf
+c01328,Napier Healthcare,GCC,,,,,,,,,no_endpoint_found,2026-12-26,https://gccexplorer.com/gcc-companies-a-z
+c00910,H&R Block,GCC,,USA,Thiruvananthapuram,,,,,,no_endpoint_found,2026-12-26,https://www.dnb.co.in/files/reports/Rethinking-the-Future-of-Global-Capability-Center-NCR-2025.pdf
+c01174,Levi Strauss & Co.,GCC,,,,levistrauss.com,https://www.levistrauss.com/work-with-us,workday,levistraussandco,https://levistraussandco.wd5.myworkdayjobs.com/wday/cxs/levistraussandco/External/jobs,detected_from_website,2026-12-26,https://gccexplorer.com/gcc-companies-a-z
+c00864,Gilead Sciences,GCC,,USA,Bengaluru,gilead.com,,workday,gilead,https://gilead.wd1.myworkdayjobs.com/wday/cxs/gilead/gileadcareers/jobs,detected_from_website,2026-12-26,https://analyticsindiamag.com/gcc/gccs-that-opened-in-india-2026
+c01867,TORM,GCC,,,,tormach.com,https://tormach.com/careers,html,,https://tormach.com/careers,careers_page_html,2026-12-26,https://gccexplorer.com/gcc-companies-a-z
+c01792,Synopsys,GCC,,USA,Bengaluru;Hyderabad;Pune;Delhi NCR;Noida,,,,,,no_endpoint_found,2026-12-26,https://flexiple.com/gcc/bengaluru
+c01050,Inteva Products,GCC,,USA,,intevaproducts.com,https://www.intevaproducts.com/careers/,html,,https://www.intevaproducts.com/careers/,careers_page_html,2026-12-26,https://www.dnb.co.in/files/reports/Rethinking-the-Future-of-Global-Capability-Center-NCR-2025.pdf
+c00899,Greystar,GCC,,USA,,greystar.com,https://jobs.greystar.com,workday,greystar,https://greystar.wd1.myworkdayjobs.com/wday/cxs/greystar/External/jobs,detected_from_website,2026-12-26,https://www.dnb.co.in/files/reports/Rethinking-the-Future-of-Global-Capability-Center-NCR-2025.pdf
+c01950,Victoria's Secret & Co,GCC,,,,victoriassecret.com,https://careers.victoriassecret.com/,html,,https://careers.victoriassecret.com/,careers_page_html,2026-12-26,https://gccexplorer.com/gcc-companies-a-z
+c01448,Otto Group,GCC,,,,ottogroup.com,https://www.ottogroup.com/de/karriere/jobs/,html,,https://www.ottogroup.com/de/karriere/jobs/,careers_page_html,2026-12-26,https://gccexplorer.com/gcc-companies-a-z
+c00790,Flutter Entertainment,GCC,,USA,,flutter.com,https://flutter.com/careers/,html,,https://flutter.com/careers/,careers_page_html,2026-12-26,https://www.dnb.co.in/files/reports/Rethinking-the-Future-of-Global-Capability-Center-NCR-2025.pdf
+c00922,Hapag-Lloyd,GCC,,Germany,,,,,,,no_endpoint_found,2026-12-26,https://www.dnb.co.in/files/reports/Rethinking-the-Future-of-Global-Capability-Center-NCR-2025.pdf
+c07541,Ancrew Global Services Pvt. Ltd.,aws_partner,aws_partner,India,,,,,,,no_endpoint_found,2026-12-26,https://partners.amazonaws.com/partners/0018W00002PlWCBQA3
+c07535,Ajax Network Solutions Pvt. Ltd,aws_partner,aws_partner,India,,,,,,,no_endpoint_found,2026-12-26,https://partners.amazonaws.com/partners/0010h00001dpeDzAAI
+c07545,Flentas Technologies,aws_partner,aws_partner;aws_shortlist,India,Pune,flentas.com,,,,,no_endpoint_found,2026-12-26,https://partners.amazonaws.com/partners/0010L00001kW3kkQAC
+c07596,Whizzy Geeks Internet Services Pvt Ltd,aws_partner,aws_partner,India,,,,,,,no_endpoint_found,2026-12-26,https://partners.amazonaws.com/partners/0010L00001kXV9LQAW
+c07614,Arterius Solutions,aws_partner,aws_partner,India,,arteriussolutions.com,,,,,no_endpoint_found,2026-12-26,https://partners.amazonaws.com/partners/0018W00002EKE06QAH
+c07580,Saints and Masters Pvt Ltd,aws_partner,aws_partner,India,,,,,,,no_endpoint_found,2026-12-26,https://partners.amazonaws.com/partners/0018W00002bUhI1QAK
+c07617,Humantech Solutions India Pvt Ltd,aws_partner,aws_partner,India,,humantech.tech,,,,,no_endpoint_found,2026-12-26,https://partners.amazonaws.com/partners/0018W00002FcT5CQAV
+c07571,PC Solutions,aws_partner,aws_partner,India,,,,,,,no_endpoint_found,2026-12-26,https://partners.amazonaws.com/partners/001E0000014pOEhIAM
+c05390,Ladera Technology,services,aws_partner,,,ladera.com,,,,,no_endpoint_found,2026-12-26,https://cutshort.io/company?page=7 | https://partners.amazonaws.com/partners/0018W00002aLYB5QAO
+c07532,Rebizo Cloud Tech LLP,aws_partner,aws_partner,India,,,,,,,no_endpoint_found,2026-12-26,https://partners.amazonaws.com/partners/001aq00000AoO1NAAV
+c07620,Mekhline Infotech Pvt. Ltd.,aws_partner,aws_partner,India,,,,,,,no_endpoint_found,2026-12-26,https://partners.amazonaws.com/partners/0010h00001jDoDLAA0
+c07550,Frontier Business Systems Pvt Ltd,aws_partner,aws_partner,India,,,,,,,no_endpoint_found,2026-12-26,https://partners.amazonaws.com/partners/001E000000UfacaIAB
+c07572,Precision Infomatic (M) Pvt Ltd,aws_partner,aws_partner,India,,precisioninfomatic.co.in,,,,,no_endpoint_found,2026-12-26,https://partners.amazonaws.com/partners/001E000001AnmMPIAZ
+c07586,Stovl Consulting,aws_partner,aws_partner,India,,,,,,,no_endpoint_found,2026-12-26,https://partners.amazonaws.com/partners/0010L00001nGMeIQAW
+c07522,Workmates Core2Cloud Solution Limited,aws_partner,aws_partner;aws_shortlist,India,Kolkata; Hyderabad; Bhubaneswar,,,,,,no_endpoint_found,2026-12-26,https://partners.amazonaws.com/partners/0010L00001v20EbQAI
+c07560,Sapphire Infotech Ventures Pvt Ltd,aws_partner,aws_partner,India,,,,,,,no_endpoint_found,2026-12-26,https://partners.amazonaws.com/partners/0010L00001qGpkMQAS
+c07533,Silicon Power Solutions,aws_partner,aws_partner,India,,siliconpower.in,,,,,no_endpoint_found,2026-12-26,https://partners.amazonaws.com/partners/0018a00001qmeM4AAI
+c07544,Velocis Systems Pvt Ltd,aws_partner,aws_partner,India,,velocis.com,,,,,no_endpoint_found,2026-12-26,https://partners.amazonaws.com/partners/001E000001ErBvYIAV
+c07602,MoreYeahs IT Technologies Pvt Ltd,aws_partner,aws_partner,India,,,,,,,no_endpoint_found,2026-12-26,https://partners.amazonaws.com/partners/0018W00001wtWhSQAU
+c07575,Batif Services (Va2pt),aws_partner,aws_partner;aws_shortlist,India,New Delhi,va2pt.com,,,,,no_endpoint_found,2026-12-26,https://partners.amazonaws.com/partners/0018W00002XmiZnQAJ
+c07562,Progressive Infotech (Zarthi),aws_partner,aws_partner,India,,progressiveinfotech.com,,,,,no_endpoint_found,2026-12-26,https://partners.amazonaws.com/partners/001E000000UfZzdIAF
+c07610,Arolit Global Services Pvt Ltd,aws_partner,aws_partner,India,,arolit.com,,,,,no_endpoint_found,2026-12-26,https://partners.amazonaws.com/partners/001aq00000BLvMkAAL
+c07594,JIT Global Infosystems Pvt Ltd,aws_partner,aws_partner,India,,,,,,,no_endpoint_found,2026-12-26,https://partners.amazonaws.com/partners/0018W00002IlYdpQAF
+c07565,Whistlemind Technologies LLP,aws_partner,aws_partner,India,,,,,,,no_endpoint_found,2026-12-26,https://partners.amazonaws.com/partners/0010h00001jDeuEAAS
+c07591,Preview Technologies Pvt Ltd,aws_partner,aws_partner,India,,preview.io,,,,,no_endpoint_found,2026-12-26,https://partners.amazonaws.com/partners/0018W0000209kycQAA
+c02591,Hike,product,,India,New Delhi,,,,,,no_endpoint_found,2026-12-26,https://workat.tech/general/article/top-product-based-companies-in-india-7xgxclagorak/index.html
+c03309,Vymo,product,,India,Bengaluru,getvymo.com,,,,,no_endpoint_found,2026-12-26,https://builtin.com/articles/saas-companies-in-india
+c02107,Alphagrep,product,,India,Mumbai,alpha-grep.com,https://alpha-grep.com/career/,html,,https://alpha-grep.com/career/,careers_page_html,2026-12-26,https://github.com/developer-ronnie/beyondfaangm
+c02765,MAQ Software,product,,USA,Hyderabad,,,,,,no_endpoint_found,2026-12-26,https://github.com/developer-ronnie/beyondfaangm | https://cutshort.io/company
+c02655,IRIS RegTech Solutions,product,,India,Mumbai,irisregtech.com,https://irisregtech.com/about-us/careers/,keka,irsl,https://irsl.keka.com/careers/,detected_from_website,2026-12-26,https://www.screener.in/market/IN08/IN0801/IN080101/IN080101002/
+c02281,CodeParva Technologies,product,,India,,,,,,,no_endpoint_found,2026-12-26,https://github.com/developer-ronnie/beyondfaangm
+c02176,Bellatrix Aerospace,product,,India,Bengaluru,bellatrix.aero,,,,,no_endpoint_found,2026-12-26,https://uithub.com/code1511/companies-to-apply
+c03013,Ramco Systems,product,,India,Chennai,ramco.com,https://www.ramco.com/careers,html,,https://www.ramco.com/careers,careers_page_html,2026-12-26,https://www.screener.in/market/IN08/IN0801/IN080101/IN080101002/
+c02156,Avail Finance,product,,India,Bengaluru,,,,,,no_endpoint_found,2026-12-26,https://github.com/developer-ronnie/beyondfaangm
+c03294,Virtual Galaxy Infotech,product,,India,Nagpur,,,,,,no_endpoint_found,2026-12-26,https://www.screener.in/market/IN08/IN0801/IN080101/IN080101002/
+c02279,Codenation (Trilogy Innovations),product,,India,Bengaluru,codenation.io,,,,,no_endpoint_found,2026-12-26,https://uithub.com/code1511/companies-to-apply
+c02898,Oracle Financial Services Software,product,,India,Mumbai,oracle.com,https://oracle.com/careers,oracle,jobsearch,https://eeho.fa.us2.oraclecloud.com/hcmRestApi|jobsearch,detected_from_website,2026-12-26,https://www.screener.in/market/IN08/IN0801/IN080101/IN080101002/
+c03172,Subex,product,,India,Bengaluru,subex.com,https://subex.com/careers,darwinbox,subex,https://subex.darwinbox.in/ms/candidate/careers,detected_from_website,2026-12-26,https://www.screener.in/market/IN08/IN0801/IN080101/IN080101002/
+c02980,Privado.ai,product,,India,Bengaluru,privado.ai,https://www.privado.ai/bridge-2027?utm_source=website&utm_medium=referral&utm_campaign=banner,html,,https://www.privado.ai/bridge-2027?utm_source=website&utm_medium=referral&utm_campaign=banner,careers_page_html,2026-12-26,https://uithub.com/code1511/companies-to-apply
+c03202,TATA nexarc,product,,India,Mumbai,,,,,,no_endpoint_found,2026-12-26,https://github.com/developer-ronnie/beyondfaangm
+c03305,VTION,product,,India,Gurugram,vtion.com,,,,,no_endpoint_found,2026-12-26,https://www.techjockey.com/blog/top-saas-companies
+c03197,Talview,product,,USA,Bengaluru,talview.com,https://www.talview.com/en/touchless-hiring,html,,https://www.talview.com/en/touchless-hiring,careers_page_html,2026-12-26,https://www.techjockey.com/blog/top-saas-companies | https://cutshort.io/company?page=2
+c03073,SalaryBox,product,,India,Bengaluru,salarybox.in,https://salarybox.in/careers/,html,,https://salarybox.in/careers/,careers_page_html,2026-12-26,https://github.com/developer-ronnie/beyondfaangm | https://cutshort.io/company?page=6
+c02377,Dukaan,product,,India,Bengaluru,mydukaan.io,,,,,no_endpoint_found,2026-12-26,https://uithub.com/code1511/companies-to-apply | https://cutshort.io/company?page=21
+c03230,Treebo Hotels,product,,India,Bengaluru,,,,,,no_endpoint_found,2026-12-26,https://uithub.com/code1511/companies-to-apply
+c02577,Heads Up For Tails,startup,,India,New Delhi,,,,,,no_endpoint_found,2026-12-26,https://failory.com/startups/delhi
+c07495,Zolvit (formerly Vakilsearch),startup,,,,zolvit.com,,,,,no_endpoint_found,2026-12-26,https://cutshort.io/company?page=5
+c03970,Card91,startup,,,,card91.io,https://card91.io/careers,html,,https://card91.io/careers,careers_page_html,2026-12-26,https://cutshort.io/company?page=11
+c02538,Goals101,startup,,India,New Delhi,goals101.ai,,,,,no_endpoint_found,2026-12-26,https://beststartup.in/101-india-based-saas-companies-the-most-innovative-saas-companies/
+c03023,Reclaim Protocol,startup,,India,Bengaluru,reclaimprotocol.io,https://reclaimprotocol.io/careers,html,,https://reclaimprotocol.io/careers,careers_page_html,2026-12-26,https://www.roundfunded.com/en/yc-startups/country/india
+c02158,Avenues AI,startup,,India,Gandhinagar,avenuesai.com,https://avenuesai.com/career-opportunities,html,,https://avenuesai.com/career-opportunities,careers_page_html,2026-12-26,https://inc42.com/features/indian-soonicorn-tracker-list-of-indias-unicorns-of-tomorrow/
+c02694,Kily.ai,startup,,India,Bengaluru,,,,,,no_endpoint_found,2026-12-26,https://inc42.com/lists/top-30-funded-ai-startups-in-bengaluru-2026/
+c02191,Bike Bazaar,startup,,India,Chennai,,,,,,no_endpoint_found,2026-12-26,https://inc42.com/lists/top-30-funded-saas-startups-in-pune-2026/
+c03371,ZFunds,startup,,India,Gurugram,zfunds.in,,,,,no_endpoint_found,2026-12-26,https://seedtable.com/g/india
+c03360,Zamp,startup,,India,Gurugram,zamplia.com,https://zamplia.com/careers/,html,,https://zamplia.com/careers/,careers_page_html,2026-12-26,https://failory.com/startups/gurgaon
+c05250,JoVE,startup,,,,jovemnerd.com.br,,,,,no_endpoint_found,2026-12-26,https://cutshort.io/company?page=10
+c02152,Autodukan,startup,,India,Pune,autodukan.com,https://autodukan.com/careers,html,,https://autodukan.com/careers,careers_page_html,2026-12-26,https://inc42.com/lists/top-30-funded-saas-startups-in-pune-2026/
+c03728,Avaamo (www.avaamo.com),startup,,,,avaamo.com,https://avaamo.ai/career,html,,https://avaamo.ai/career,careers_page_html,2026-12-26,https://cutshort.io/company?page=23
+c04234,Cult Fitness,startup,,,,cult.fitness,https://cult.fitness/careers,html,,https://cult.fitness/careers,careers_page_html,2026-12-26,https://cutshort.io/company?page=21
+c06667,Spotsure Biz,startup,,,Remote (India),spotsurebiz.com,,,,,no_endpoint_found,2026-12-26,https://wellfound.com/role/l/devops-engineer/india
+c04980,House AI,startup,,,,houseai.ai,,,,,no_endpoint_found,2026-12-26,https://cutshort.io/company
+c02601,Hound,startup,,India,,hound.vet,https://hound.vet/careers,html,,https://hound.vet/careers,careers_page_html,2026-12-26,https://inc42.com/?p=525316
+c05890,ONE47,startup,,,,,,,,,no_endpoint_found,2026-12-26,https://cutshort.io/company?page=29
+c04503,eMandi,startup,,,,emandilaw.com,,,,,no_endpoint_found,2026-12-26,https://cutshort.io/company?page=24
+c07454,Zava AI,startup,,,,zavaai.com,,,,,no_endpoint_found,2026-12-26,https://cutshort.io/company?page=5
+c02323,CultureAlley,startup,,India,Jaipur,,,,,,no_endpoint_found,2026-12-26,https://inc42.com/lists/top-30-funded-startups-in-chennai-2026/
+c05893,OneDigitalTrust,startup,,,,onedigitaltrust.com,https://onedigitaltrust.com/careers,html,,https://onedigitaltrust.com/careers,careers_page_html,2026-12-26,https://cutshort.io/company?page=11
+c02597,HomeLane,startup,,India,Bengaluru,homelane.com,,darwinbox,homelane,https://homelane.darwinbox.in/ms/candidate/careers,detected_from_website,2026-12-26,https://inc42.com/features/indian-soonicorn-tracker-list-of-indias-unicorns-of-tomorrow/
+c03591,ANS Commerce,startup,,,,,,,,,no_endpoint_found,2026-12-26,https://cutshort.io/company?page=23
+c03488,AGI Ready,startup,,,,agiready.com,,,,,no_endpoint_found,2026-12-26,https://cutshort.io/company?page=4
+c03950,ByteWeb IT Solution Pvt Ltd,services,,,,,,,,,no_endpoint_found,2026-12-26,https://cutshort.io/company?page=13
+c05808,Nineleaps,services,,,,nineleaps.io,https://www.nineleaps.com/careers/,html,,https://www.nineleaps.com/careers/,careers_page_html,2026-12-26,https://cutshort.io/company?page=3
+c05642,Mobisign Services Pvt Ltd,services,,,,mobisign.com,https://mobisign.com/careers,html,,https://mobisign.com/careers,careers_page_html,2026-12-26,https://cutshort.io/company?page=23
+c07177,Vedika Web Solutions,services,,,,vws.co.in,,,,,no_endpoint_found,2026-12-26,https://cutshort.io/company?page=3
+c04528,eNFLUENCE IT Services,services,,,,enfluenceit.com,https://www.enfluenceit.com/careers/,html,,https://www.enfluenceit.com/careers/,careers_page_html,2026-12-26,https://cutshort.io/company?page=9
+c03924,Brospro IT Solutions,services,,,,,,,,,no_endpoint_found,2026-12-26,https://cutshort.io/company?page=4
+c06904,TechPranee,services,,,,,,,,,no_endpoint_found,2026-12-26,https://cutshort.io/company?page=25
+c07061,Tritech Solutions,services,,,,tritechsolutions.com.au,https://careers.tritechsolutions.com.au/,html,,https://careers.tritechsolutions.com.au/,careers_page_html,2026-12-26,https://cutshort.io/company?page=25
+c07089,U-TO Solutions (I) Pvt. Ltd.,services,,,,,,,,,no_endpoint_found,2026-12-26,https://cutshort.io/company?page=22
+c06496,SharePoint Designs,services,,,,sharepointdesigns.com,https://www.sharepointdesigns.com/careers,html,,https://www.sharepointdesigns.com/careers,careers_page_html,2026-12-26,https://cutshort.io/company
+c04492,Eliteevince technologies,services,,,,eliteevince.com,https://www.eliteevince.com/company/careers,html,,https://www.eliteevince.com/company/careers,careers_page_html,2026-12-26,https://cutshort.io/company?page=9
+c04371,Digital Kindle Technolgies,services,,,,,,,,,no_endpoint_found,2026-12-26,https://cutshort.io/company?page=5
+c04601,Exponentia DataLabs,services,,,,,,,,,no_endpoint_found,2026-12-26,https://cutshort.io/company?page=27
+c06067,POWER BRIDGE SYSTEMS PVT LTD,services,,,,powerbridge.com,https://powerbridge.com/careers,html,,https://powerbridge.com/careers,careers_page_html,2026-12-26,https://cutshort.io/company?page=23
+c06131,Propellex Solutions,services,,,,propellex.in,https://propellex.in/careers.php,html,,https://propellex.in/careers.php,careers_page_html,2026-12-26,https://cutshort.io/company?page=26
+c06934,Telcovas Solutions & Services Pvt Ltd,services,,,,,,,,,no_endpoint_found,2026-12-26,https://cutshort.io/company?page=11
+c07466,Zensark Technologies,services,,,,zensark.com,https://www.zensark.com/our-culture,html,,https://www.zensark.com/our-culture,careers_page_html,2026-12-26,https://cutshort.io/company?page=27
+c04473,Eilisys Technologies,services,,,,eilisys.com,https://www.eilisys.com/careers,html,,https://www.eilisys.com/careers,careers_page_html,2026-12-26,https://cutshort.io/company?page=25
+c06601,Sobhri Technologies,services,,,,sobhri.com,https://careers.sobhri.com/,html,,https://careers.sobhri.com/,careers_page_html,2026-12-26,https://cutshort.io/company?page=4
+c05637,Mobile Programming LLC,services,,,,mobileprogramming.com,https://www.mobileprogramming.com/careers,html,,https://www.mobileprogramming.com/careers,careers_page_html,2026-12-26,https://cutshort.io/company?page=2 | https://cutshort.io/company?page=11
+c02871,NxtWave,startup,,India,Hyderabad,,https://www.nxtwave.tech/careers,freshteam,nxtwave,https://nxtwave.freshteam.com/hire/widgets/jobs.json,detected_from_careers_page,2026-12-26,https://inc42.com/lists/list-of-startups-in-hyderabad/ | https://cutshort.io/company?page=9
+c02919,Paxcom,startup,,India,Gurugram,pax.com,https://paxcom.ai/careers,greenhouse,paxlabs,https://boards-api.greenhouse.io/v1/boards/paxlabs/jobs,detected_from_website,2026-12-26,https://www.lets-code.co.in/blogs/top-startups-in-hyderabad-hiring-freshers-in-2026/ | https://cutshort.io/company?page=27
+c07556,CloudifyOps Private Limited,aws_partner,aws_partner;aws_shortlist,India,Bengaluru; Chennai,cloudifyops.com,,zoho,cloudifyops,https://cloudifyops.zohorecruit.in/jobs/Careers,detected_from_website,2026-12-26,https://partners.amazonaws.com/partners/0010L00001kYBVoQAO
+c02139,Asteria Aerospace,product,,India,,,https://asteria.co.in/careers/,keka,asteria,https://asteria.keka.com/careers/,detected_from_careers_page,2026-12-26,https://uithub.com/code1511/companies-to-apply
+c07552,Oneture Technologies Private Limited,aws_partner,aws_partner,India,,oneture.com,https://oneture.com/careers,keka,oneture,https://oneture.keka.com/careers/,detected_from_careers_page,2026-12-26,https://partners.amazonaws.com/partners/0010L00001nEXjyQAG
+c02689,Keka,startup,,India,Hyderabad,keka.com,https://www.keka.com/careers,html,,https://www.keka.com/careers,careers_page_html,2026-12-26,https://inc42.com/features/indian-soonicorn-tracker-list-of-indias-unicorns-of-tomorrow/ | https://cutshort.io/company?page=12
+c02519,GeeksforGeeks,product,,India,Noida,,https://www.geeksforgeeks.org/careers/,zoho,geeksforgeeks,https://geeksforgeeks.zohorecruit.in/jobs/Careers,detected_from_careers_page,2026-12-26,https://uithub.com/code1511/companies-to-apply | https://cutshort.io/company?page=26
+c04071,CloudThat,services,aws_partner,,,cloudthat.com,https://www.cloudthat.com/careers/,keka,cloudthat,https://cloudthat.keka.com/careers/,detected_from_careers_page,2026-12-26,https://cutshort.io/company?page=5 | https://partners.amazonaws.com/partners/001E000000UfaSAIAZ
+c04156,comprinno,startup,aws_partner;aws_shortlist,,,comprinno.net,https://comprinno.keka.com/careers,keka,comprinno,https://comprinno.keka.com/careers/,detected_from_careers_page,2026-12-26,https://cutshort.io/company | https://partners.amazonaws.com/partners/001E000000fdzeRIAQ
+c02578,HealthAsyst,product,,India,Bengaluru,,https://www.healthasyst.com/careers/,keka,healthasyst,https://healthasyst.keka.com/careers/,detected_from_careers_page,2026-12-26,https://uithub.com/code1511/companies-to-apply | https://cutshort.io/company?page=5
+c02751,Lumiq,startup,aws_partner,India,Noida,lumiq.ai,https://lumiq.ai/careers/,zoho,lumiq,https://lumiq.zohorecruit.in/jobs/Careers,detected_from_careers_page,2026-12-26,https://inc42.com/lists/list-of-saas-startups-in-noida/ | https://partners.amazonaws.com/partners/0010L00001odt9BQAQ
+c02161,Awiros,startup,,India,Gurugram,,https://awiros.com/careers,keka,awiros,https://awiros.keka.com/careers/,detected_from_careers_page,2026-12-26,https://inc42.com/lists/top-10-funded-ai-startups-in-gurugram-2026
+c07622,Minfy Technologies,aws_partner,aws_partner;aws_shortlist,India,Hyderabad; Hubli,minfytech.com,https://minfytech.com/careers,keka,minfy,https://minfy.keka.com/careers/,detected_from_careers_page,2026-12-26,"Web research (news, company site), 2026-12-19"
+c06707,Statusneo,services,aws_partner,,,statusneo.com,,zoho,statusneo,https://statusneo.zohorecruit.in/jobs/Careers,detected_from_website,2026-12-26,https://cutshort.io/company?page=4 | https://partners.amazonaws.com/partners/0018W000025r6gCQAQ
+c03125,Skit.ai,startup,,India,,,https://skit.ai/careers,keka,skit,https://skit.keka.com/careers/,detected_from_careers_page,2026-12-26,https://www.lets-code.co.in/blogs/top-startups-in-hyderabad-hiring-freshers-in-2026/
+c02183,Bhanzu,startup,,India,Hyderabad,,https://bhanzu.com/careers,keka,exploringinfinities,https://exploringinfinities.keka.com/careers/,detected_from_careers_page,2026-12-26,https://www.lets-code.co.in/blogs/top-startups-in-hyderabad-hiring-freshers-in-2026/ | https://cutshort.io/company?page=7
+c07559,Team Computers Pvt. Ltd.,aws_partner,aws_partner,India,,teamcomputers.com,https://teamcomputers.com/career-work/,html,,https://teamcomputers.com/career-work/,careers_page_html,2026-12-26,https://partners.amazonaws.com/partners/001E000000VpFQzIAN
+c02487,Frappe Technologies,product,,India,Mumbai,frappe.io,https://frappe.io/careers,html,,https://frappe.io/careers,careers_page_html,2026-12-26,https://uithub.com/code1511/companies-to-apply
+c00993,Icertis,GCC,,USA,Bengaluru;Pune,,https://www.icertis.com/company/careers/,oracle,Jobs,https://iaaviz.fa.ocs.oraclecloud.com/hcmRestApi|Jobs,detected_from_careers_page,2026-12-26,https://flexiple.com/gcc/bengaluru | https://officechai.com/startups/list-of-133-indian-startup-unicorns/
+c02536,Go Digit Insurance,product,,India,Bengaluru,,https://www.godigit.com/careers,html,,https://www.godigit.com/careers,careers_page_html,2026-12-26,https://workat.tech/general/article/top-product-based-companies-in-india-7xgxclagorak/index.html
+c03098,Setu,product,,India,Bengaluru,setupad.com,https://setu.co/careers,html,,https://setu.co/careers,careers_page_html,2026-12-26,https://lets-code.co.in/articles/top-companies-career-portals
+c03368,Zepto,product,,India,Mumbai,,https://www.zepto.team/careers,html,,https://www.zepto.team/careers,careers_page_html,2026-12-26,https://www.guvi.in/blog/?p=30493
+c07613,MOURI Tech,aws_partner,aws_partner,India,,mouritech.com,https://www.mouritech.com/careers/,html,,https://www.mouritech.com/careers/,careers_page_html,2026-12-26,https://partners.amazonaws.com/partners/001E000000teBxbIAE
+c07517,Tech Mahindra,aws_partner,aws_partner,India,,techmahindra.com,https://techmahindra.com/careers/,html,,https://techmahindra.com/careers/,careers_page_html,2026-12-26,https://partners.amazonaws.com/partners/001E000000UfYsqIAF
+c07519,Hitachi Systems India Pvt Ltd,aws_partner,aws_partner,India,,hitachi.co.in,https://www.hitachi.com/en-in/careers/,html,,https://www.hitachi.com/en-in/careers/,careers_page_html,2026-12-26,https://partners.amazonaws.com/partners/001E000001Fh27vIAB
+c03821,BigStep Technologies Pvt Ltd,services,aws_partner,,,bigsteptech.com,https://bigsteptech.com/company/careers,html,,https://bigsteptech.com/company/careers,careers_page_html,2026-12-26,https://cutshort.io/company?page=22 | https://partners.amazonaws.com/partners/001E000000klqavIAA
+c07608,CloudMinister Technologies Pvt Ltd,aws_partner,aws_partner,India,,cloudminister.com,https://cloudminister.com/career/,html,,https://cloudminister.com/career/,careers_page_html,2026-12-26,https://partners.amazonaws.com/partners/0018a00001qnCMOAA2
+c07569,CloudStok Technologies Private Limited,aws_partner,aws_partner,India,,cloudstok.com,https://cloudstok.com/about#careers,html,,https://cloudstok.com/about#careers,careers_page_html,2026-12-26,https://partners.amazonaws.com/partners/0010h00001hdBr6AAE
+c02736,Livspace,startup,,India,Bengaluru,livspace.com,https://www.livspace.com/in/careers,html,,https://www.livspace.com/in/careers,careers_page_html,2026-12-26,https://officechai.com/startups/list-of-133-indian-startup-unicorns/ | https://cutshort.io/company?page=6
+c03188,Swipe (getswipe),startup,,India,Hyderabad,swipe.com,https://www.getswipe.in/careers,html,,https://www.getswipe.in/careers,careers_page_html,2026-12-26,https://www.roundfunded.com/en/yc-startups/country/india
+c00911,HackerEarth,GCC,,USA,Bengaluru,hackerearth.com,https://www.hackerearth.com/careers/,html,,https://www.hackerearth.com/careers/,careers_page_html,2026-12-26,https://www.dnb.co.in/files/reports/Rethinking-the-Future-of-Global-Capability-Center-NCR-2025.pdf | https://www.guvi.in/blog/?p=30493 | https://cutshort.io/company?page=29
