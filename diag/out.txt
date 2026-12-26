@@ -1,19 +1,56 @@
-### keka embed js 200 len=100634
-urls: ['#kh-embed-jobs-filters', 'api/embedjobs/${portalName}/active/', 'api/embedjobs/${portalName}/colorcode/', 'api/embedjobs/${portalName}/sociallinks', 'api/embedjobs/businessunits/', 'api/embedjobs/departments/', 'api/embedjobs/globalfiltergroups/', 'api/embedjobs/grouplinkstatus/', 'api/organization/${portalName}/careerportalinfo', 'kh-embed-jobs-filters']
-  ctx[fetch(]: alInfoPromise = null;     function getCareerPortalInfo() {         var portalName = khConfig.portalName ?? "default";         if (!careerPortalInfoPromise) {             careerPortalInfoPromise = fetch(khConfig.domain + `api/organization/${portalName}/careerportalinfo`).then((response) => response.json());         }         return careerPortalInfoPromise;     }      function khSetStyles() {         getCareerPortalInfo().then((data) => {             applyStyles = data.applyStyles;    
-  ctx[fetch(]:           function JobWidget() {             var portalName = khConfig.portalName ?? "default";              // Step 1: fetch group link status, then branch fetches based on result.             fetch(khConfig.domain + "api/embedjobs/grouplinkstatus/" + khConfig.identifier)                 .then(function(r) { return r.json(); })                 .then(function(groupLinkStatus) {                     var isGroupLinked = groupLinkStatus && groupLinkStatus.isGroupLinked;                    
-  ctx[fetch(]:      .then(function(groupLinkStatus) {                     var isGroupLinked = groupLinkStatus && groupLinkStatus.isGroupLinked;                      var commonFetches = [                         fetch(khConfig.domain + `api/embedjobs/${portalName}/active/` + khConfig.identifier).then(function(r) { return r.json(); }),                         fetch(khConfig.domain + `api/embedjobs/${portalName}/colorcode/` + khConfig.identifier).then(function(r) { return r.json(); }),                      
-  ctx[fetch(]:    var commonFetches = [                         fetch(khConfig.domain + `api/embedjobs/${portalName}/active/` + khConfig.identifier).then(function(r) { return r.json(); }),                         fetch(khConfig.domain + `api/embedjobs/${portalName}/colorcode/` + khConfig.identifier).then(function(r) { return r.json(); }),                         fetch(khConfig.domain + `api/embedjobs/${portalName}/sociallinks`).then(function(r) { return r.json(); }),                         getCareerPortal
-  ctx[.get(]: meUrl = (typeof khConfig.portalName !== 'undefined') ? khConfig.portalName + "/" : "";             const urlParams = new URLSearchParams(window.location.search);             const source = urlParams.get('source');             Object.keys(orderedJobs).forEach((departmentIndex) => {                 jobListTemplate += '<div class="kh-mb-3 kh-row kh-no-gutters kh-w-100"><h1 class="kh-font-weight-600 kh-col-sm-12 kh-mb-16 kh-mt-0 kh-d-flex ' + (applyStyles ? 'kch-heading-color' : '') + ' kh-align
-### keka try /careers/api/embedjobs/default/active/0f81f802-65fe-44de-96af-5e42436d1e3c -> 200 [{"id":151074,"title":"Executive – Social Media Marketing","description":"<h2 style=\"margin-top: 0px; margin-bottom: 0px;\">Executive – Social Media Marketing</h2><div><br></div><div><strong>Company:</strong> CloudThat Technologies</div><div> <strong>Department:</strong> Marketing</div><div> <strong>Experience:</strong> 2–4 Years</div><div> <strong>Qualification:</strong> Bachelor's degree in Marketing, Communications, Journalism, or a related field.</div><h3 style=\"margin-top: 0px; margin-bottom: 0px;\"><br></h3><h3 style=\"margin-top: 0px; margin-bottom: 0px;\">Job Description</h3><div><br
-### keka try /careers/api/embedjobs/active/0f81f802-65fe-44de-96af-5e42436d1e3c -> 404 
-### keka try /careers/api/embedjobs/0f81f802-65fe-44de-96af-5e42436d1e3c -> 200 <!DOCTYPE html>
+### keka n=93 keys=['departmentIdentifier', 'departmentName', 'description', 'excerpt', 'experience', 'id', 'jobLocations', 'jobNumber', 'jobType', 'publishedOn', 'publishedSinceDays', 'salaryRange', 'salaryRangeFormat', 'skillNames', 'title']
+{"id": 151074, "title": "Executive \u2013 Social Media Marketing", "description": "<h2 style=\"margin-top: 0px; margin-bottom: 0px;\">Executive \u2013", "departmentIdentifier": "b5051192-e491-4e88-806b-b6c2a7f62bf1", "departmentName": "Social Media Marketing", "excerpt": "Executive \u2013 Social Media MarketingCompany: CloudThat Technologies Department: Marketing Experience: 2\u20134 Years Qualification: Bachelor's degree in Marketing, Communications, Journalism, or a related field.Job DescriptionWe are looking for a creative and enthusiastic Social Media Marketing Executive to manage our social media presence, create engaging content, and support digital marketing campaigns across multiple platforms.Key ResponsibilitiesCreate, schedule, and publish content across LinkedIn, Instagram, Facebook, YouTube, and X (Twitter).Plan and manage monthly social media content calendars.Write engaging captions, posts, and promotional content.Monitor and respond to social media comments, messages, and queries.Support social media campaigns and influencer collaborations.Coordinate with internal teams for content creation, video shoots, and promotions.Track social media performance, engagement, and follower growth.Research industry trends, competitor activities, and new content ideas.Required Skills2\u20134 years of experience in social media or digital marketing.Strong content writing and communication skills.Hands-on experience managing multiple social media platforms.Knowledge of social media analytics and scheduling tools.Experience coordinating video shoots and content production.Creative thinking and good coordination skills.Good to HaveExperience with Canva and other design tools.Knowledge of paid social media campaigns.Experience with influencer marketing.Hands-on video content creation experience.Key SkillsSocial Media Marketing, Content Creation, Content Writing, Digital Marketing, LinkedIn Marketing, Instagram Marketing, Social Media Analytics, Content Calendar Management, Community Management, Canva, Influencer Marketing.", "jobLocations": [{"id": 18665, "name": "Bangalore - Head Office", "city": "Bengaluru", "state": "KA", "countryCode": "IN", "countryName": "India"}], "jobType": 2, "experience": "2-4 Yrs", "jobNumber": "Job ID-486", "salaryRange": {"currency": "INR", "salaryPeriod": 0, "cultureInfo": "en-IN"}, "salaryRangeFormat": "", "publishedOn": "2026-12-24T10:51:40.5Z", "publishedSinceDays": 2, "skillNames": []}
+clearbit AstraZeneca -> 200 [{"name":"AstraZeneca","domain":"astrazeneca.com","logo":null},{"name":"한국아스트라제네카","domain":"astrazeneca.co.kr","logo":null},{"name":"AstraZeneca Kft.","domain":"astrazeneca.hu","logo":null}]
+clearbit Synopsys -> 200 [{"name":"Synopsys","domain":"synopsys.com","logo":null},{"name":"Synopsys","domain":"synopsys.ma","logo":null},{"name":"Synopsys","domain":"synopseys.com","logo":null},{"name":"Synop-Sys Organisation
+clearbit Lam Research -> 200 [{"name":"Lam Research","domain":"lamresearch.com","logo":null},{"name":"Kevin Lam","domain":"lamresearchgroup.com","logo":null},{"name":"Lam Research","domain":"nwlammasfestival.org","logo":null}]
+clearbit The Hartford -> 200 [{"name":"The Hartford","domain":"thehartford.com","logo":null},{"name":"The Hartford","domain":"juniorfiremarshal.com","logo":null},{"name":"The Hartford","domain":"sportsupdatenews.com","logo":null}
+clearbit H&R Block -> 200 [{"name":"H\u0026R Block","domain":"hrblock.com","logo":null},{"name":"H\u0026R Block Australia","domain":"hrblock.com.au","logo":null},{"name":"H\u0026R Block Canada","domain":"hrblock.ca","logo":nul
+clearbit Hapag-Lloyd -> 200 [{"name":"Hapag-Lloyd","domain":"hapag-lloyd.com","logo":null},{"name":"Hapag-Lloyd","domain":"hapaglloydglobal.com","logo":null},{"name":"Hapag-Lloyd","domain":"lines-coscoshipping.com","logo":null},
+clearbit Onfido -> 200 [{"name":"Onfido","domain":"onfido.com","logo":null},{"name":"Onfido","domain":"plutolib.com","logo":null},{"name":"Onfido","domain":"onfido.world","logo":null},{"name":"Onfido","domain":"shianlingeri
+clearbit Equiniti -> 200 [{"name":"Equiniti","domain":"shareview.co.uk","logo":null},{"name":"Equiniti","domain":"equiniti.com","logo":null},{"name":"Equiniti","domain":"equiniticonnect.com","logo":null},{"name":"Equiniti","d
+site https://www.astrazeneca.com -> 403 len=919 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd"> <HTML><HEAD><META HTTP-EQUIV="Content-Type" CON
+site https://www.synopsys.com -> 200 len=232251 <!DOCTYPE HTML>        <html lang="en">           <head>     <meta name="client-type" content="external"> 	<meta charset="UTF-8"/>  	<meta name="conte
+site https://careers.synopsys.com/ -> 200 len=64625  <!DOCTYPE html> <html lang="en" class="no-js" data-theme-name="GST" data-category-id="" data-location-id="" data-facet-id=""> <head> 	<meta chars
+site https://careers.astrazeneca.com/ -> 200 len=37121 <!DOCTYPE html> <html lang="en" class="no-js"> <head> 	<meta charset="utf-8"/> 	<meta name="viewport" content="width=device-width, initial-scale=1
+workday moog -> 429 <!DOCTYPE html>
 <html>
+
 <head>
-    <base href="/" id="baseHref"/>
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-    <link href="https://cdn.keka.com/shared/icons/1.0.16/keka-icons.css" rel="stylesheet" />
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://cdn.keka.com/shared/fonts/proximanova/proximanova.css" />
-    <link rel="preconnect"
-### oracle req {"Id": "352221", "Title": "Operations Manager, Distributed Cloud \u2014 UAE & Middle East", "PostedDate": "2026-12-25", "Language": "US", "PrimaryLocationCountry": "AE", "GeographyId": 300002021467875, "BusinessUnitId": 300001096230519, "LegalEmployerId": 300007814982526, "OrganizationId": 300001902541887, "MediaThumbURL": "https://img.youtube.com/vi/BV0GMCITXg4/hqdefault.jpg", "ShortDescriptionStr": "Distributed Cloud is rapidly expanding its site footprint and power capacity across the UAE and Middle East. We are looking for a UAE-based Operations Manager to support this growth and maintain consistent operations across the region.", "PrimaryLocation": "DUBAI, United Arab Emirates", "Distance": 1798156800000.0, "TrendingFlag": true, "Relevancy": 37.71050262451172}
+    <style>
+        body {
+            text-align: center;
+            margin: 0;
+            height: 100%;
+            width: 100%;
+            font-family: 'Roboto', sans-serif;
+            color: #333333;
+        }
+
+        .graphicsContainer {
+            background-color: #0b77e3;
+        }
+
+        .wdayLogo,
+        .signOutGraphic {
+            display: block
+workday levis -> 429 <!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        body {
+            text-align: center;
+            margin: 0;
+            height: 100%;
+            width: 100%;
+            font-family: 'Roboto', sans-serif;
+            color: #333333;
+        }
+
+        .graphicsContainer {
+            background-color: #0b77e3;
+        }
+
+        .wdayLogo,
+        .signOutGraphic {
+            display: block
