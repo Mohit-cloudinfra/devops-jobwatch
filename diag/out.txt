@@ -1,0 +1,155 @@
+
+### darwinbox 403 body:  Attention Required! | Cloudflare body{margin:0;padding:0} if (!navigator.cookieEnabled) { window.addEventListener('DOMContentLoaded', function () { var cookieEl = document.getElementById('cookie-alert'); cookieEl.style.display = 'block'; }) } Please enable cookies. Sorry, you have been blocked You are unable to access darwinbox.in Why have I been blocked? This website is using a security service to protect itself from online attacks. The action you just performed triggered the security solution. There are several actions that could trigger this block including submitting a certain word or phr
+
+### keka shell
+    <!DOCTYPE html>
+    <html>
+    <head><link rel="preconnect" href="https://cdn.keka.com/careers/v/2026/" />
+        <meta charset="utf-8" />
+        	<meta name="robots" content="noindex">
+
+        
+
+
+        <script>
+            window.isCareersPage = true;
+        </script>
+    </head>
+    <body>
+        <div id="content-container"></div>
+        <script>
+            fetch('/ats/documents/0f81f802-65fe-44de-96af-5e42436d1e3c/careerportal/de2d67755def4a1c9f9e720f72265e29.html')
+                .then(response => response.text())
+                .then(data => {
+                    var parser = new DOMParser();
+                    var htmlDoc = parser.parseFromString(data, 'text/html');
+                    var bodyContent = htmlDoc.body.innerHTML;
+                    document.getElementById('content-container').innerHTML = bodyContent;
+
+                    htmlDoc.head.childNodes.forEach(node => {
+                        if (node.tagName === 'SCRIPT') {
+                            var script = document.createElement('script');
+                            script.innerHTML = node.innerHTML; // Set the script content
+
+                            for (var i = 0; i < node.attributes.length; i++) {
+                                script.setAttribute(node.attributes[i].name, node.attributes[i].value);
+                            }
+
+                            document.head.appendChild(script);
+                        } else {
+                            document.head.appendChild(node.cloneNode(true));
+                        }
+                    });
+                });
+        </script>
+    </body>
+    </html>
+
+
+### keka /careers/api/organization/jobs
+GET https://cloudthat.keka.com/careers/api/organization/jobs
+-> 404 final=https://cloudthat.keka.com/careers/api/organization/jobs len=0
+
+
+### keka /careers/api/jobs
+GET https://cloudthat.keka.com/careers/api/jobs
+-> 404 final=https://cloudthat.keka.com/careers/api/jobs len=0
+
+
+### keka /careers/api/organization/alljobs?status=1
+GET https://cloudthat.keka.com/careers/api/organization/alljobs?status=1
+-> 404 final=https://cloudthat.keka.com/careers/api/organization/alljobs?status=1 len=0
+
+
+### keka /careers/api/embedjobs/default/active
+GET https://cloudthat.keka.com/careers/api/embedjobs/default/active
+-> 404 final=https://cloudthat.keka.com/careers/api/embedjobs/default/active len=0
+
+
+### keka /careers/api/organization/careerpage
+GET https://cloudthat.keka.com/careers/api/organization/careerpage
+-> 404 final=https://cloudthat.keka.com/careers/api/organization/careerpage len=0
+
+
+### zoho jobs: 10; keys=['City', 'Country', 'Date_Opened', 'Industry', 'Is_Locked', 'Job_Description', 'Job_Opening_Name', 'Job_Type', 'Keep_on_Career_Site', 'Posting_Title', 'Publish', 'State', 'Work_Experience', 'id']
+[{"Posting_Title": "Solutions Engineer - DevOps", "Is_Locked": false, "City": "Bangalore", "Industry": "IT Services", "Job_Description": "Culture at CloudifyOps : Working at CloudifyOps is a rewarding experience. We're built around five values - Ownership, Transparency, Learning, One Team, and Performance - and you'll feel them in how work actually gets done here, not just in a poster on the wall. Great people, a work environment that thrives on creativity, a career path designed around feedback and progress - as well as the opportunity to take on roles beyond a defined job description are just some of the reasons you should work with us. Devops Engineer : You will be a crucial part of our organization. You need to expert your skills & influence on the team members to increase the overall productivity & effectiveness by sharing your in-depth knowledge on Cloud & DevOps.You will be leading and contributing to the defining the industry standard best practices of Cloud & DevOps to the team to follow. This would be an outstanding opportunity for you to apply and enhance your both technical and people management skills thereby adding value to the business and operations of CloudifyOps What will you do : Own the quality of Cloud and DevOps architecture, design, and delivery of the client engagement You would be designing the automation of the Cloud & DevOps operations/process with proper tools. Advice on implementing Cloud & DevOps best practices and provide architectural and design support to the team. Functionally split the complex issues or problems into much simpler and straight-forward solutions for the engineers in the team to execute. To assist in the technical and design meetings with clients to help them in adoption of Cloud & DevOps tools and technologies practice. Take ownership of the end-to-end development & implementation quality of the team by managing dependencies and focusing on technology best practices. What we are looking for : 5+ years of hands-on experience as a DevOps & Cloud. A person who has experience in assisting/helping to design and develop Cloud & DevOps practices on one or more cloud platforms (AWS, Azure, GCP) Must be an expert in implementing CI & CD pipeline with various DevOps tool sets. Should be able to evaluate, implement, and streamline the DevOps practices for the clients thereby speeding up the software development and deployment process. Hands-on experience with CI & CD tools(like Jenkins, SonarQube, Artifactory/Nexus), 
+
+### freshteam keys=['jobs', 'branches', 'job_roles'] job keys=['branch_id', 'closing_date', 'created_at', 'ctc_details', 'custom_field_attributes', 'deleted', 'description', 'id', 'job_role_id', 'job_type', 'jt_job_id', 'no_of_openings', 'position_level', 'preferred_remote_job_locations', 'remote', 'show_ctc_in_portal', 'show_position_in_portal', 'skip_assign_requisition_for_applicants', 'status', 'title', 'unique_id', 'url']
+{"id": 5000150203, "title": "Associate Instructor - Aptitude", "description": "<p style=\"font-family: Satoshi, \"><strong style=\"font-family: Satoshi, \">As a</s", "no_of_openings": null, "job_type": 2, "status": 2, "position_level": null, "ctc_details": null, "deleted": false, "closing_date": null, "created_at": "2025-06-18T08:24:31.000Z", "show_position_in_portal": null, "url": "https://nxtwave.freshteam.com/jobs/Lu5H-cvudU2P/associate-instructor-aptitude", "unique_id": "Lu5H-cvudU2P", "show_ctc_in_portal": null, "remote": false, "skip_assign_requisition_for_applicants": null, "branch_id": 5000046637, "jt_job_id": null, "custom_field_attributes": {}, "preferred_remote_job_locations": "", "job_role_id": 5000242025}
+branches=[{"id": 5000046637, "account_id": 107785, "name": "Default - Head office", "street": "", "city": "Hyderabad", "state": "Telangana", "country_code": "IN", "zip": "500032", "time_zone": "Asia/Calcutta", "contact_info": {}, "currency": "USD", "main_office": true, "deleted": false, "language": "en", "holiday_list": [], "location": "Hyderabad, India", "date_format": "MonthFirst"}, {"id": 5000047280, "account_id": 107785, "name": "Hyderabad, Telangana, India", "street": null, "city": "Hyderabad", "state": "Telangana", "country_code": "IN", "zip": null, "time_zone": "Asia/Calcutta", "contact_info": {
+
+### phenom search page adobe
+GET https://careers.adobe.com/us/en/search-results?keywords=devops
+-> 200 final=https://careers.adobe.com/us/en/search-results?keywords=devops len=198283
+<!doctype html> 
+<!--[if lt IE 7]>      <html class="lt-ie7" lang="en"> <![endif]--> 
+<!--[if IE 7]>         <html class="ie7" lang="en"> <![endif]--> 
+<!--[if IE 8]>         <html class="ie8" lang="e
+  eagerLoad ctx: eagerLoadRefineSearch":{"status":200,"hits":10,"totalHits":37,"data":{"jobs":[{"jobPostingEndDate":"","ml_skills":["java development","cloud apis","devops","aws","azure","gcp","api development","microservices","docker","kubernetes","agile methodologies","mentoring","problem solving","python development","chef","performance optimization","security standards","deployment methods","monitoring methods","ai-first development","collaboration","front-end development","adobe aem"],"type":"Full time","descriptionTeaser":"We are recruiting a Senior Backend Engineer \u2013 Cloud Platform to develop and maintain backend systems for Adobe\u2019s cloud-based solutions. Lead Agile development, collaborate with a global team, and mentor junior engineers. Ideal for experienced Java developers with strong cloud and DevOps expertise.","state":"California","siteType":"external","multi_category":["Design","Engineering and Product"],"reqId":"R168509","city":"San Jose","latitude":"37.33939","multi_location":["San Jose, California, United States of America"],"experienceLevel":"Experienced","address":"San Jose, San Jose, CA 95110, United States of America","applyUrl":"https://adobe.wd5.myworkdayjobs.com/external_experienced/job/San-Jose/Senior-Backend-Engineer---Cloud-Platform_R168509/apply","ml_job_parser":{"descriptionTeaser":"We are recruiting a Senior Backend Engineer \u2013 Cloud Platform to develop and maintain backend systems for Adobe\u2019s cloud-based solutions. Lead Agile development, collaborate with a global team, and mentor junior engineers. Ideal for experienced Java developers with strong cloud and DevOps expertise.","descriptionTeaser_first200":"As one of the world\u2019s most innovative software companies whose products touch billions of people around the world, Adobe empowers everyone, everywhere to imagine, create, and bring any digital expe...","descriptionTeaser_keyword":"As one of the world\u2019s most innovative software companies whose products touch billions of people around the world, Adobe empowers everyone, everywhere to imagine, create, and bring any digital experie...","descriptionTeaser_ats":"As one of the world\u2019s most innovative software companies whose products touch billions of people around the world, Adobe empowers everyone, everywhere to imagine, create, and bring any digital experie"},"externalApply":false,"cityState":"San Jose, California","country":"United States of America","visibilityType":"External","longitude":"-121.89496","jobId":
+  phApp.ddo ctx: phApp.ddo = {"siteConfig":{"status":"success","errorCode":null,"errorMsg":null,"data":{"settingsIdentifiersFileUrl":"https://cdn.phenompeople.com/CareerConnectResources/pcs/common/1776358841827-classForCms.js","phwPxScrVerionUrl_old":"pcs/common/1749810627131-phw-px-hadlr.js","thirdPartyLibraries":{
+  refNum: ['ADOBUS', 'ADOBUS'] pageId/locale: ['us', 'en_us', 'external', 'Country', 'Search in Country', 'en_us']
+
+### phenom widgets adobe
+POST https://careers.adobe.com/widgets
+-> 200 final=https://careers.adobe.com/widgets len=32923
+{"refineSearch":{"status":200,"hits":10,"totalHits":18,"data":{"jobs":[{"jobPostingEndDate":"","ml_skills":["adobe firefly","genai applications","technical leadership","team management","cloud deployments","ci/cd","people mentoring","kubernetes","enterprise integration","technical delivery","code review","architecture design","model governance","rag pipelines","diffusion models","vector databases","agent frameworks","langchain","llamaindex","autogen","creative cloud sdks","genstudio","aws","azure","production-grade handoffs","iterative feedback","rapid prototyping","mentoring","coaching","customer engagement","thought leadership"],"type":"Full time","descriptionTeaser":"We are looking for a Manager, Firefly FDE to lead and mentor a team of Forward Deployed AI Engineers, driving the development and delivery of GenAI-powered solutions for global brands. This role requires strong technical leadership and hands-on experience in AI, cloud, and enterprise integration, ideal for candidates with significant expertise in software engineering and people management.","state":"Karnātaka","siteType":"external","multi_category":["Sales"],"reqId":"R173028","city":"Bangalore","latitude":"12.97194","multi_location":["Bangalore, Karnātaka, India"],"experienceLevel":"Experienced","address":"Bangalore, Bangalore- 560 029, Karnātaka, India","applyUrl":"https://adobe.wd5.myworkdayjobs.com/external_experienced/job/Bangalore/Manager--Firefly-FDE_R173028/apply","ml_job_parser":{"descriptionTeaser":"We are looking for a Manager, Firefly FDE to lead and mentor a team of Forward Deployed AI Engineers, driving the development and delivery of GenAI-powered solutions for global brands. This role requires strong technical leadership and hands-on experience in AI, cloud, and enterprise integration, ideal for candidates with significant expertise in software engineering and people management.","descriptionTeaser_first200":"The Opportunity. Join our “DevOps for Content” revolution, where we partner with global brands and agencies to transform their end-to-end creative workflows—from ideation through activation—to unlo...","descriptionTeaser_keyword":"The Opportunity. Join our “DevOps for Content” revolution, where we partner with global brands and agencies to transform their end-to-end creative workflows—from ideation through activation—to unlock...","descriptionTeaser_ats":"The OpportunityJoin our DevOps for Content revolution, where we partner with global brands and agencies to transform 
+
+### eightfold qualcomm
+GET https://careers.qualcomm.com/api/apply/v2/jobs?domain=qualcomm.com&start=0&num=10&query=devops&location=India&sort_by=timestamp
+-> 403 final=https://careers.qualcomm.com/api/apply/v2/jobs?domain=qualcomm.com&start=0&num=10&query=devops&location=India&sort_by=timestamp len=39
+{"message": "Not authorized for PCSX"}
+
+
+### eightfold amgen
+GET https://amgen.eightfold.ai/api/apply/v2/jobs?domain=amgen.com&start=0&num=5&query=cloud&location=India&sort_by=timestamp
+-> 403 final=https://amgen.eightfold.ai/api/apply/v2/jobs?domain=amgen.com&start=0&num=5&query=cloud&location=India&sort_by=timestamp len=39
+{"message": "Not authorized for PCSX"}
+
+
+### radancy https://careers.3m.com/en/search-jobs/devops/India -> 200 len=259091 joblinks=[('/en/job/maplewood/global-product-manager/49341/103823136992', 'Global Product Manager'), ('/en/job/shanghai/sr-account-manager/49341/105032801344', 'Sr. Account Manager'), ('/en/job/bengaluru/esc-project-leader/49341/101087944208', 'ESC Project Leader'), ('/en/job/jakarta/c-and-gs-graphic-sales-rep/49341/104992534736', 'C&amp;GS Graphic Sales Rep'), ('/en/job/maplewood/job-description-senior-program-manager-bpo-strategy-and-operations/49341/104982927360', 'Job Description Senior Program Manager, BPO Strategy and Operations'), ('/en/job/austin/global-procurement-senior-specialist-laboratory-electrical-and-process-equipment/49341/104982921360', 'Global Procurement - Senior Specialist, Laboratory, Electrical &amp; Process Equ'), ('/en/job/salem/senior-specialist-application-engineer/49341/104975162688', 'Senior Specialist Application Engineer'), ('/en/job/sumare/analista-de-transportes-pleno-sumare-sp/49341/104302528048', 'Analista de Transportes Pleno, Sumar&#xE9;/SP')]
+
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+    <head>
+        <title>Search our Job Opportunities at 3M Company</title>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="Search our Job Opp
+
+### radancy https://careers.3m.com/en/search-jobs?k=devops&l=India -> 200 len=82336 joblinks=[('/en/job/maplewood/global-r-and-d-accelerator-director-connected-safety-products/49341/104888337984', 'Global R&amp;D Accelerator Director - Connected Safety Products'), ('/en/job/maplewood/senior-data-engineer-enterprise-data-products/49341/104605416416', 'Senior Data Engineer - Enterprise Data Products'), ('/en/job/maplewood/lead-kubernetes-platform-engineer/49341/103469408336', 'Lead Kubernetes Platform Engineer'), ('/en/job/maplewood/lead-data-engineer/49341/103469412400', 'Lead Data Engineer'), ('/en/job/austin/sr-application-security-testing-engineer/49341/103469405680', 'Sr. Application Security Testing Engineer'), ('/en/job/maplewood/connected-worker-project-manager/49341/104605416144', 'Connected Worker Project Manager'), ('/en/job/sumare/full-stack-developer-sumare-brasil/49341/103469415472', 'Full-Stack Developer - Sumare, Brasil.'), ('/en/job/maplewood/global-product-manager/49341/103823136992', '\r\n                                            Global Product Manager\r\n          ')]
+
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+    <head>
+        <title>Search our Job Opportunities at 3M Company</title>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="Search for availab
+
+### radancy https://careers.3m.com/en/search-jobs/results?ActiveFacetID=0&CurrentPage=1&RecordsPerPage=15&Keywords=engineer&Location=India&SearchResultsModuleName=Search+Results&SearchFiltersModuleName=Search+Filters&SortCriteria=0&SortDirection=0&SearchType=5 -> 200 len=98219 joblinks=[]
+{"filters":"\r\n\r\n\r\n    <section id=\"search-filters\" data-admin-expand=\"true\" data-search-filters-module-name=\"Search Filters\" data-selector-name=\"searchfilters\" data-radius-unit-type=\"0\" data-filtered-categories=\"\" data-filtered-locations=\"\" data-filtered-custom-facet=\"\" data-fi
+
+### oracle jpmc
+GET https://jpmc.fa.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList.secondaryLocations&finder=findReqs;siteNumber=CX_1001,limit=5,keyword=%22devops%22,sortBy=POSTING_DATES_DESC
+-> 302 final=https://jpmc.fa.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList.secondaryLocations&finder=findReqs;siteNumber=CX_1001,limit=5,keyword=%22devops%22,sortBy=POSTING_DATES_DESC len=831
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=windows-1252"><meta name="description" content="____This_pod_is_enabled_currently____"><title>Unplanned Outage</title></head><body><div style="margin: 60px 0px; padding: 50px 50px; border: 1px solid #d6dfe6; background: #fff; font-family: Helvetica Neue, Helvetica, Arial, sans-serif; font-size: 14px; line-height: 22px; min-height: 100px; display: flex; flex-direction: row; align-items: center;"><div><img alt="" src="https://www.oracle.com/splash/cloud-issue-92.png" style="width: 92px; height: 92px"></div> <div style="margin-left: 50px;">The Oracle Cloud Fusion Applications service you are trying to access is temporarily unavailable. Rest assured, we are working to restore the service, and we apologize for the inconvenience.</div></div></body></html>
+
+### jobs.adp.com sigs []
+clearbit Rapyder Cloud Solutions -> 200 []
+clearbit CloudJournee -> 200 [{"name":"CloudJournee","domain":"cloudjournee.com","logo":null}]
+clearbit Ampity Infotech -> 200 [{"name":"Ampity Infotech","domain":"ampityinfotech.com","logo":null}]
+clearbit Workmates Core2Cloud -> 200 [{"name":"Workmates Core2Cloud","domain":"cloudworkmates.com","logo":null}]
+clearbit Signiance Technologies -> 200 [{"name":"Signiance Technologies","domain":"signiance.com","logo":null}]
+clearbit Wrkyai -> 200 [{"name":"Wrky.ai","domain":"wrky.ai","logo":null}]
+clearbit Microfinanceai -> 200 [{"name":"microfinance.ai","domain":"microfinance.ai","logo":null}]
+clearbit Simplismart -> 200 [{"name":"SimpliSmarter","domain":"simplismarter.com","logo":null},{"name":"Simpli Smart Cleanup and Repair of Clearwater Fl","domain":"simpli-smart.com","logo":null},{"name":"Simpli Smart Homes","domain":"simpliautomate
+clearbit AidenAI -> 200 [{"name":"Aiden Aizumi","domain":"aidenaizumi.com","logo":null},{"name":"aiden.ai","domain":"aiden.ai","logo":null}]
+clearbit Accelya Group -> 200 []
+clearbit Alepo -> 200 [{"name":"Alepo","domain":"alepo.com","logo":null},{"name":"Alepoudaki","domain":"alepoudaki.gr","logo":null},{"name":"Ale Portfolio","domain":"alessiophotographer.com","logo":null},{"name":"Ale Portillo","domain":"djpro
+clearbit ABC Fitness -> 200 [{"name":"ABC Fitness","domain":"abcfitness.com","logo":null},{"name":"ABC Fitness","domain":"abcfitnessco.com","logo":null},{"name":"ABC Fitness","domain":"abcfitness.ch","logo":null},{"name":"ABC Fitness","domain":"tri
+clearbit Adeptia -> 200 [{"name":"Adeptia","domain":"adeptia.com","logo":null},{"name":"Adepti Ads","domain":"adeptiads.com","logo":null}]
+wikidata Amadeus -> 200 {"searchinfo":{"search":"Amadeus"},"search":[{"id":"Q685963","title":"Q685963","pageid":646307,"concepturi":"http://www.wikidata.org/entity/Q685963","repository":"wikidata","url":"//www.wikidata.org/wiki/Q685963","display":{"label":{"value":"Amadeus","language":"en"},"description":{"value":"male giv
+wikidata ABB -> 200 {"searchinfo":{"search":"ABB"},"search":[{"id":"Q18233","title":"Q18233","pageid":21220,"concepturi":"http://www.wikidata.org/entity/Q18233","repository":"wikidata","url":"//www.wikidata.org/wiki/Q18233","display":{"label":{"value":"ABBA","language":"en"},"description":{"value":"Swedish pop quartet"
+wikidata Accelya Group -> 200 {"searchinfo":{"search":"Accelya Group"},"search":[],"success":1}
+wikidata Alepo -> 200 {"searchinfo":{"search":"Alepo"},"search":[{"id":"Q629628","title":"Q629628","pageid":592188,"concepturi":"http://www.wikidata.org/entity/Q629628","repository":"wikidata","url":"//www.wikidata.org/wiki/Q629628","display":{"label":{"value":"Alepocephalidae","language":"en"},"description":{"value":"fa
+wikidata Adeptia -> 200 {"searchinfo":{"search":"Adeptia"},"search":[{"id":"Q4682337","title":"Q4682337","pageid":4473776,"concepturi":"http://www.wikidata.org/entity/Q4682337","repository":"wikidata","url":"//www.wikidata.org/wiki/Q4682337","display":{"label":{"value":"Adeptia","language":"en"},"description":{"value":"Ame
