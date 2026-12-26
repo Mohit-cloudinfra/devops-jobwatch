@@ -1,0 +1,133 @@
+
+### keka doc https://cloudthat.keka.com/ats/documents/0f81f802-65fe-44de-96af-5e42436d1e3c/careerportal/de2d67755def4a1c9f9e720f72265e29.html -> 200 len=12763
+  apis: ['https://cloudthat.keka.com/careers/api/embedjobs/js/0f81f802-65fe-44de-96af-5e42436d1e3c']
+  scripts: ['https://cloudthat.keka.com/careers/api/embedjobs/js/0f81f802-65fe-44de-96af-5e42436d1e3c', '/ats/documents/0f81f802-65fe-44de-96af-5e42436d1e3c/careerportal/7a8312043a464f0d833cc6136dc33e4c.png', 'https://stkekastaticdev.blob.core.windows.net/shared/branding/logo/V2/keka-full-36.svg']
+  doc sample: <!DOCTYPE html> <html> <head> <meta name="viewport" content="width=device-width, initial-scale=1"> <link href="https://cdn.keka.com/shared/icons/1.0.16/keka-icons.css" rel="stylesheet"> <link href="https://cdn.keka.com/shared/careers-ui/0.0.8/dist/css/careers-ui.min.css" rel="stylesheet"> <link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""> <link href="https://fonts.googleapis.com/css2?family=Lato:wght@100;300;400;700&family=Montserrat:wght@100;200;300;400;500;600;700&family=Open+Sans:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet"> <script> window.khConfig = { identifier: '0f81f802-65fe-44de-96af-5e42436d1e3c',domain: 'https://cloudthat.keka.com/careers/',targetContainer: '#khembedjobs'}</script> <script src="https://cloudthat.keka.com/careers/api/embedjobs/js/0f81f802-65fe-44de-96af-5e42436d1e3c" defer=""></script> <script> const imageContainers = document.querySelectorAll('.js-closed-slider'); imageContainers.forEach(imageContainer => { for (let i = 0; i < 2; i++) { const images = imageContainer.querySelectorAll('.js-closed-slider-wrapper'); images.forEach(image => { const clone = image.cloneNode(true); imageContainer.appendChild(clone); }); } }); const imgElements = document.querySelectorAll(".js-image-content"); const lastImgElement = imgElements[imgElements.length - 1]; imgElements.forEach(imgElement => { imgElement.addEventListener("mouseover", function () { if (imgElement !== lastImgElement) { imgElement.classList.add("kch-on-hover-image"); lastImgElement.classList.remove("kch-on-hover-image"); } }); imgElement.addEventListener("mouseleave", function () { if (imgElement !== lastImgElement) { lastImgElement.classList.add("kch-on-hover-image"); imgElement.classList.remove("kch-on-hover-image"); } }); }) const menuToggle = document.querySelector('.kch-menu-toggle'); const menu = document.querySelector('.kch-nav-list'); menuToggle?.addEventListener('click', () => { menu?.classList.toggle('active'); }); const navbarNavigation = document.querySelector('.kch-navbar'); navbarNavigation?.addEventListener('click', function(event) { if(event.target.tagName === 'A') { event.preventDe
+
+### phenom keys ['address', 'applyUrl', 'badge', 'category', 'city', 'cityState', 'cityStateCountry', 'country', 'dateCreated', 'descriptionTeaser', 'experienceLevel', 'externalApply', 'isMultiCategory', 'isMultiLocation', 'jobId', 'jobPostingEndDate', 'jobSeqNo', 'jobVisibility', 'latitude', 'locale', 'location', 'longitude', 'ml_job_parser', 'ml_skills', 'multi_category', 'multi_category_array', 'multi_location', 'multi_location_array', 'postedDate', 'reqId', 'siteType', 'state', 'title', 'type', 'visibilityType']
+{"title": "Manager, Firefly FDE", "jobId": "R173028", "jobSeqNo": "ADOBUSR173028EXTERNALENUS", "postedDate": "2026-10-27T00:00:00.000+0000", "dateCreated": "2026-10-23T08:30:38.448+0000", "city": "Bangalore", "country": "India", "location": "Bangalore, Karn\u0101taka, India", "applyUrl": "https://adobe.wd5.myworkdayjobs.com/external_experienced/job/Bangalore/Manager--Firefly-FDE_R173028/apply", "reqId": "R173028", "category": "Sales", "cityCountry": null}
+
+### phenom lowes
+POST https://talent.lowes.com/widgets
+-> 200 final=https://talent.lowes.com/widgets len=410
+{"refineSearch":{"status":200,"hits":0,"totalHits":0,"data":{"jobs":[],"SEARCH_CONFIG":{"contextualSearch":false,"isSuggestionsEnabled":true},"suggestions":{},"ui_skills_selection":null,"ui_selections":{"country":["India"]}},"eid":{"trialIndex":-1,"eid":"6b2f7074db7aec029abf905d","searchType":"keyword","isMultiLingualVectorApplied":false,"query":"engineer","variant":0,"banditId":"","keywordLanguage":"en"}}}
+
+### eightfold page https://careers.qualcomm.com/careers?query=devops&location=India -> 200 len=300324 positions_ctx=none
+  apis: []
+
+### eightfold page https://amgen.eightfold.ai/careers?query=cloud&location=India -> 404 len=8997 positions_ctx=none
+  apis: []
+
+### eightfold pcsx search
+GET https://careers.qualcomm.com/api/pcsx/search?domain=qualcomm.com&query=devops&location=India&start=0
+-> 429 final=https://careers.qualcomm.com/api/pcsx/search?domain=qualcomm.com&query=devops&location=India&start=0 len=22
+Please try again later
+
+### workable widget
+GET https://apply.workable.com/api/v1/widget/accounts/workable
+-> 404 final=https://apply.workable.com/api/v1/widget/accounts/workable len=9
+Not Found
+
+### recruitee
+GET https://recruitee.recruitee.com/api/offers/
+-> 404 final=https://recruitee.recruitee.com/api/offers/ len=21
+{"error":"Not Found"}
+
+### breezy
+GET https://breezy.breezy.hr/json
+-> 200 final=https://breezy.breezy.hr/json len=1892
+[{"id":"98323abf2296","friendly_id":"98323abf2296-employee-12","name":"Employee #12","url":"https://breezy.breezy.hr/p/98323abf2296-employee-12","published_date":"2024-02-15T14:37:22.684Z","type":{"id":"other","name":"Other"},"location":{"country":{"name":"United States","id":"US"},"state":{"id":"FL","name":"Florida"},"city":"Chaos","primary":true,"is_remote":false,"name":"Chaos, FL"},"department":"Does Not Matter","salary":"$0.05 – $0.06 / hour","company":{"name":"MS Breezy Trial","logo_url":null,"friendly_id":"breezy","isMultipleLocationsEnabled":false},"locations":[{"country":{"name":"United States","id":"US"},"state":{"id":"FL","name":"Florida"},"city":"Chaos","primary":true,"is_remote":false,"name":"Chaos, FL","id":"2007f9c3168b"}]},{"id":"088ac6d52139","friendly_id":"088ac6d52139-ope
+
+### bamboohr
+GET https://bamboohr.bamboohr.com/careers/list
+-> 200 final=https://www.bamboohr.com/ len=695926
+<!DOCTYPE html><html lang="en-US" class="jvigiW_variable GUVZrq_variable _vUN8a_variable _3-4Oya_variable" data-scroll-behavior="smooth"><head><script>(function(w,i,g){w[g]=w[g]||[];if(typeof w[g].push=='function')w[g].push(i)})
+(window,'GTM-ZLCX','google_tags_first_party');</script><script>(function(w,d,s,l){w[l]=w[l]||[];(function(){w[l].push(arguments);})('set', 'developer_id.dY2E1Nz', true);
+		var f=d.getElementsByTagName(s)[0],
+		j=d.createElement(s);j.async=true;j.src='/metrics/';
+		f.parentNode.insertBefore(j,f);
+		})(window,document,'script','dataLayer');</script><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="preload" href="/_next/static/media/Fields_Bold-s.p.0jcw43upezqt0.woff2" as="font" crossorigin="" type="font/woff2"/><li
+
+### oracle eeho
+GET https://eeho.fa.us2.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList.secondaryLocations&finder=findReqs;siteNumber=CX_45001,limit=3,keyword=%22cloud%22,sortBy=POSTING_DATES_DESC
+-> 200 final=https://eeho.fa.us2.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&expand=requisitionList.secondaryLocations&finder=findReqs;siteNumber=CX_45001,limit=3,keyword=%22cloud%22,sortBy=POSTING_DATES_DESC len=14347
+{
+  "items" : [ {
+    "SearchId" : 1,
+    "Keyword" : "cloud",
+    "CorrectedKeyword" : null,
+    "UseExactKeywordFlag" : false,
+    "SuggestedKeyword" : null,
+    "ExecuteSpellCheckFlag" : true,
+    "Location" : null,
+    "LocationId" : null,
+    "Radius" : 0,
+    "RadiusUnit" : "MI",
+    "SelectedTitlesFacet" : null,
+    "SelectedCategoriesFacet" : null,
+    "SelectedPostingDatesFacet" : null,
+    "SelectedLocationsFacet" : null,
+    "LastSelectedFacet" : null,
+    "Facets" : "TITLES;LOCATIONS;LOCATION_LEVEL1;LOCATION_LEVEL2;LOCATION_LEVEL3;CATEGORIES;POSTING_DATES;WORK_LOCATIONS;FLEX_FIELDS;ORGANIZATIONS;WORKPLACE_TYPES",
+    "Offset" : 0,
+    "Limit" : 3,
+    "SortBy" : "POSTING_DATES_DESC",
+    "TotalJobsCount" : 2161,
+    "Latitude" : null,
+    "Longitude" : null,
+    "SiteNumber" : "CX_45001",
+    "JobFamilyId" : null,
+    "PostingStartDate" : null,
+    "PostingEndDate" : null,
+    "SelectedWorkLocationsFacet" : null,
+    "RequisitionId" : null,
+    "CandidateNumber" : null,
+    "WorkLocationZipCode" : null,
+    "WorkLocationCountryCode" : null,
+    "SelectedFlexFieldsFacets" : null,
+    "OrganizationId" : null,
+    "SelectedOrganizationsFacet" : null,
+    "UserTargetFacetName" : null,
+    "UserTargetFacetInputTerm" : null,
+    "HotJobFlag" : null,
+    "WorkplaceType" : null,
+    "SelectedWorkplaceTypesFacet" : null,
+    "BotQRShortCode" : null,
+    "requisitionList" : [ {
+      "Id" : "352221",
+      "Title" : "Operations Manager, Distributed Cloud — UAE & Middle East",
+      "PostedDate" : "2026-12-25",
+      "PostingEndDate" : null,
+      "Language" : "US",
+      "PrimaryLocationCountry" : "AE",
+      "GeographyId" : 300002021467875,
+      "HotJobFlag" : false,
+      "WorkplaceTypeCode" : null,
+      "JobFamily" : null,
+      "JobFunction" : null,
+      "WorkerType" : null,
+      "ContractType" : null,
+      "ManagerLevel" : null,
+      "JobSchedule" : null,
+      "JobShift" : null,
+      "JobType" : null,
+      "StudyLevel" : null,
+      "DomesticTravelRequired" : null,
+      "InternationalTravelRequired" : null,
+      "WorkDurationYears" : null,
+      "WorkDurationMonths" : null,
+      "WorkHours" : null,
+      "WorkDays" : null,
+      "LegalEmployer" : null,
+      "BusinessUnit" : null,
+      "Department" : null,
+      "Organization" : null,
+      "BusinessUnitId" : 300001096230519,
+      "LegalEmployerId" : 300007814982526,
+      "OrganizationId" : 300001902541887,
+      "MediaThumbURL" : "https://img.youtube.com/vi/BV0GMCITXg4/hqdefault.jpg"
+
+### smartrecruiters list
+GET https://api.smartrecruiters.com/v1/companies/Visa/postings?country=in&limit=2
+-> 200 final=https://api.smartrecruiters.com/v1/companies/Visa/postings?country=in&limit=2 len=50
+{"offset":0,"limit":2,"totalFound":0,"content":[]}
