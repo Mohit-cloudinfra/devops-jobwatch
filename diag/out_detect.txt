@@ -1,5 +1,5 @@
 detect[pending]: 181 companies to check, 9568 directory names loaded
-  100/181  157s  requests=1056
-detect done in 172s, 181 checked, 1064 requests
-  status: {'no_endpoint_found': 78, 'careers_page_html': 69, 'detected_from_website': 21, 'detected_from_careers_page': 13}
-  ats: {'-': 78, 'html': 69, 'workday': 6, 'icims': 1, 'recruitee': 1, 'oracle': 3, 'successfactors': 1, 'phenom': 1, 'smartrecruiters': 1, 'keka': 11, 'greenhouse': 2, 'darwinbox': 2, 'freshteam': 1, 'zoho': 4}
+  100/181  138s  requests=1037
+detect done in 224s, 181 checked, 1047 requests
+  status: {'no_endpoint_found': 75, 'careers_page_html': 69, 'detected_from_website': 24, 'detected_from_careers_page': 13}
+  ats: {'-': 75, 'html': 69, 'workday': 7, 'icims': 1, 'recruitee': 1, 'oracle': 3, 'successfactors': 1, 'phenom': 1, 'ashby': 1, 'smartrecruiters': 1, 'keka': 12, 'greenhouse': 1, 'radancy': 1, 'darwinbox': 2, 'freshteam': 1, 'zoho': 4}

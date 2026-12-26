@@ -1,13 +1,13 @@
 {
- "run_at_utc": "2026-12-26T07:52:06.950391+00:00",
+ "run_at_utc": "2026-12-26T07:58:59.985218+00:00",
  "status": "partial",
  "alarms": [],
  "totals": {
   "companies_in_list": 181,
-  "with_job_endpoint": 101,
-  "checked": 101,
-  "ok": 90,
-  "failed": 11,
+  "with_job_endpoint": 104,
+  "checked": 104,
+  "ok": 91,
+  "failed": 13,
   "broken": 0,
   "newly_broken": 0,
   "recovered": 0,
@@ -15,23 +15,25 @@
  },
  "coverage": {
   "by_detect_status": {
-   "no_endpoint_found": 78,
+   "no_endpoint_found": 75,
    "careers_page_html": 69,
-   "detected_from_website": 21,
+   "detected_from_website": 24,
    "detected_from_careers_page": 13
   },
   "by_ats": {
-   "-": 78,
+   "-": 75,
    "html": 69,
-   "workday": 6,
+   "workday": 7,
    "icims": 1,
    "recruitee": 1,
    "oracle": 3,
    "successfactors": 1,
    "phenom": 1,
+   "ashby": 1,
    "smartrecruiters": 1,
-   "keka": 11,
-   "greenhouse": 2,
+   "keka": 12,
+   "greenhouse": 1,
+   "radancy": 1,
    "darwinbox": 2,
    "freshteam": 1,
    "zoho": 4
@@ -41,8 +43,9 @@
  },
  "failures_by_ats": {
   "html": 4,
-  "workday": 6,
-  "icims": 1
+  "icims": 1,
+  "workday": 7,
+  "keka": 1
  },
  "newly_broken": [],
  "recovered": [],
@@ -54,14 +57,14 @@
    "error": "no_data"
   },
   {
-   "company": "Moog",
-   "ats": "workday",
-   "error": "bad_json"
-  },
-  {
    "company": "Bruker",
    "ats": "icims",
    "error": "URLError"
+  },
+  {
+   "company": "Moog",
+   "ats": "workday",
+   "error": "bad_json"
   },
   {
    "company": "Levi Strauss & Co.",
@@ -69,9 +72,29 @@
    "error": "bad_json"
   },
   {
+   "company": "Gilead Sciences",
+   "ats": "workday",
+   "error": "bad_json"
+  },
+  {
+   "company": "Greystar",
+   "ats": "workday",
+   "error": "bad_json"
+  },
+  {
    "company": "Go Digit Insurance",
    "ats": "html",
    "error": "http_403"
+  },
+  {
+   "company": "HealthAsyst",
+   "ats": "keka",
+   "error": "no_data"
+  },
+  {
+   "company": "Ferring Pharmaceuticals",
+   "ats": "workday",
+   "error": "http_429"
   },
   {
    "company": "Swipe (getswipe)",
@@ -84,22 +107,12 @@
    "error": "URLError"
   },
   {
-   "company": "Ferring Pharmaceuticals",
-   "ats": "workday",
-   "error": "http_429"
-  },
-  {
-   "company": "Greystar",
+   "company": "Kone",
    "ats": "workday",
    "error": "http_429"
   },
   {
    "company": "SimCorp",
-   "ats": "workday",
-   "error": "http_429"
-  },
-  {
-   "company": "Gilead Sciences",
    "ats": "workday",
    "error": "http_429"
   }

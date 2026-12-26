@@ -1,19 +1,19 @@
 {
  "meta": {
   "version": "2.1",
-  "run_at_utc": "2026-12-26T07:52:06.950391+00:00",
-  "run_finished_utc": "2026-12-26T07:52:19.309383+00:00",
-  "duration_seconds": 12,
+  "run_at_utc": "2026-12-26T07:58:59.985218+00:00",
+  "run_finished_utc": "2026-12-26T07:59:13.354334+00:00",
+  "duration_seconds": 13,
   "window_hours": 720,
   "companies_in_list": 181,
-  "companies_with_endpoint": 101,
-  "companies_checked": 101,
-  "successes": 90,
-  "failures": 11,
+  "companies_with_endpoint": 104,
+  "companies_checked": 104,
+  "successes": 91,
+  "failures": 13,
   "skipped_time_limit": 0,
-  "requests": 135,
-  "matches": 12,
-  "dropped_for_experience": 1,
+  "requests": 153,
+  "matches": 13,
+  "dropped_for_experience": 2,
   "status": "partial",
   "error": ""
  },
@@ -23,6 +23,28 @@
   "alarms": []
  },
  "jobs": [
+  {
+   "company": "Minfy Technologies",
+   "category": "aws_partner",
+   "tags": "aws_partner;aws_shortlist",
+   "title": "Cloud Engineer",
+   "location": "Gurugram, India",
+   "url": "https://minfy.keka.com/careers/jobdetails/173270",
+   "ats": "keka",
+   "posted_at": "2026-12-08T10:54:47.640000+00:00",
+   "reason": "posted_in_window",
+   "senior_flag": "",
+   "fit_score": 63,
+   "skills_matched": "terraform;aws;linux;grafana",
+   "description_read": "yes",
+   "exp_min": "",
+   "exp_max": "",
+   "experience_fit": "unknown",
+   "salary_text": "",
+   "salary_lpa_min": "",
+   "salary_lpa_max": "",
+   "salary_10lpa_plus": "unknown"
+  },
   {
    "company": "Oracle Financial Services Software",
    "category": "product",
@@ -290,15 +312,17 @@
  ],
  "failed_companies": [
   "Tech Mahindra",
-  "Moog",
   "Bruker",
+  "Moog",
   "Levi Strauss & Co.",
+  "Gilead Sciences",
+  "Greystar",
   "Go Digit Insurance",
+  "HealthAsyst",
+  "Ferring Pharmaceuticals",
   "Swipe (getswipe)",
   "Zepto",
-  "Ferring Pharmaceuticals",
-  "Greystar",
-  "SimCorp",
-  "Gilead Sciences"
+  "Kone",
+  "SimCorp"
  ]
 }
