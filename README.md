@@ -12,14 +12,18 @@ connection. Nothing is applied to and nobody is contacted; it only reads public 
 
 | Workflow | When (IST) | What it does | Usual time |
 |---|---|---|---|
-| `detect-job-systems` | 01:00 nightly | First pass: finds each company's job system (resumable, stops after 170 min, continues the next night). After that: exits in seconds, except **Sundays**, when it spends up to 40 min re-checking broken companies and companies with no job page found in the last 4 weeks. | 2–3 h once, then ~1 min (Sun ~40 min) |
-| `daily-devops-jobs` | 04:30 daily | Checks every company with a known job endpoint (AWS shortlist first), writes jobs and health. Stops starting new companies after 45 min. | 10–20 min |
+| `detect-job-systems` | 01:00 nightly | Works through companies waiting for detection (most valuable first: AWS shortlist, AWS partners, GCCs, product, startups, services; resumable, stops after 170 min, continues the next night). With none waiting it exits in seconds, except **Sundays**, when it spends up to 40 min re-checking broken companies and companies with no job page found in the last 4 weeks. | 2–3 h when a pass is queued, then ~1 min (Sun ~40 min) |
+| `daily-devops-jobs` | 04:30 daily | Checks every company with a known job endpoint (AWS shortlist first), writes jobs and health. Stops starting new companies after 45 min. | 5–25 min |
 | `tests` | on code changes | Offline test with fake job boards on localhost. | ~1 min |
 
 Both main workflows share a concurrency group, so the daily run waits if detection is still going.
 GitHub can start scheduled runs 5–30 min late; 04:30 leaves room before 05:30.
 
-### GitHub Actions minutes (private repo, free plan includes 2,000 min/month)
+### GitHub Actions minutes
+
+The repository is public, and GitHub does not count Actions minutes for public repositories on
+its standard runners. The figures below only matter if it is made private again (the free plan
+then includes 2,000 min/month):
 
 | | per month |
 |---|---|
@@ -29,6 +33,7 @@ GitHub can start scheduled runs 5–30 min late; 04:30 leaves room before 05:30.
 | tests on code changes | ~5 |
 | **steady state** | **~650** |
 | first pass of detection (one time, Dec 2026) | +~340 |
+| second pass with website lookup (one time, Dec 2026) | +~350 |
 
 Check real usage at GitHub > Settings > Billing and plans > Usage (Actions minutes).
 
@@ -78,6 +83,12 @@ broke; whatever was collected is still saved and the workflow turns red).
 - Salary: Lever's salary range, Ashby's compensation summary, or text such as "8-12 LPA",
   "₹8,00,000 - ₹12,00,000", "₹1.2M – ₹2M". `salary_lpa_*` are filled only for INR yearly
   figures; `salary_10lpa_plus` is `yes`, `no` or `unknown`.
+- Titles kept: DevOps, DevSecOps, SRE / site reliability, platform, cloud (engineer, ops,
+  admin, …), infrastructure (engineer, specialist, administrator, …), Kubernetes / OpenShift /
+  EKS / AKS, Linux / Unix / system administrator, build and release, observability, MLOps.
+  Titles with sales, account manager, recruiter, marketing, intern, trainer, instructor or
+  faculty are left out. Location must be in India; "Remote" with no country counts only for
+  companies based in India (startups, services firms, AWS partners, or HQ India).
 - `senior_flag`: `yes` for Senior / Lead / Architect titles. Principal, Staff, Director, Head,
   VP and Manager titles are left out (`--allow-senior` keeps them).
 - `tags`: `aws_partner` for AWS consulting partners, `aws_shortlist` for the 23 picked for
@@ -93,6 +104,8 @@ A company is **broken** when:
 - `went_empty`: it showed 0 jobs for 3 runs in a row after earlier showing at least 3.
 
 `results/health.json` has:
+- `cannot_read`: companies whose job site refuses automated reads (Darwinbox), with their
+  careers link, to check by hand; `totals.cannot_read` counts them
 - `alarms`: plain sentences for things that need a look, e.g. "31 of 40 workday companies
   failed today: the workday reader may need a fix", "every company failed", "time limit
   reached", "run crashed".
@@ -154,19 +167,29 @@ Python 3.9+, standard library only. Options: `--workers` (default 16),
 
 ## How companies are matched to a job system
 
+Version 2.1 (Dec 2026) added a website lookup, more job systems and a second detection pass for
+every company that had no job system (`detect_status=rediscover`).
+
 `companies.csv` columns: `company_id, name, category, tags, hq_country, india_cities, website,
 careers_url, ats, ats_slug, ats_endpoint, detect_status, detected_at, sources`.
 
 `detect` tries, in order, and keeps only what it can confirm live:
 
-1. **careers page** from a source list: looks for links to Greenhouse, Lever, Ashby,
-   SmartRecruiters, Workday, Darwinbox, Keka, Zoho Recruit, Freshteam, iCIMS, SuccessFactors
-   or Workable (`detected_from_careers_page`);
-2. **company website**: reads the homepage, follows its Careers / Jobs / Join us link and looks
-   for a job system there (`detected_from_website`). AWS partners with no known website get
-   their likely domains tried (`name.com`, `.in`, `.co.in`, `.io`, `.ai`, `.cloud`, `.tech`);
-   a guessed site is accepted only if its title or opening text names the company and it is
-   not a parked domain;
+1. **careers page** from a source list or an earlier pass: looks for links to Greenhouse, Lever,
+   Ashby, SmartRecruiters, Freshteam, Zoho Recruit, Keka, Breezy, Recruitee, Oracle Recruiting
+   Cloud, Workday, Darwinbox, iCIMS, SuccessFactors or Workable, or recognises a Phenom or
+   Radancy career site from the page itself. If the page has none, it follows up to 3
+   "search jobs / open positions / current openings" links one click further
+   (`detected_from_careers_page`);
+2. **company website**: reads the homepage, follows its Careers / Jobs / Join us links, and also
+   tries `careers.<domain>`, `jobs.<domain>` and `<domain>/careers` (`detected_from_website`).
+   Companies with no website on file get one looked up by name:
+   - Clearbit's public company-name autocomplete, used only when the returned name is exactly
+     the company's name, and only if the site (when it loads) names the company;
+   - Wikidata's "official website" for GCCs and product companies, used only when the entry is
+     described as a company and its label matches;
+   - plain guesses (`name.com`, `.in`, `.co.in`, `.io`, `.ai`), accepted only if the page names
+     the company and is not a parked domain;
 3. **public ATS directory** (LastRound AI ATS Company Directory, CC BY 4.0, ~10k
    Greenhouse/Lever/Ashby boards) matched by name and checked live (`directory_match_verified`);
 4. **slug probes** on Greenhouse, Lever, Ashby and SmartRecruiters using the company name;
@@ -184,15 +207,27 @@ Daily endpoints used:
 | Ashby | `api.ashbyhq.com/posting-api/job-board/<slug>?includeCompensation=true` | `publishedAt` | in list; compensation |
 | SmartRecruiters | `api.smartrecruiters.com/v1/companies/<id>/postings?country=in` | `releasedDate` | detail call for matches |
 | Workday | `POST <tenant>.wdN.myworkdayjobs.com/wday/cxs/<tenant>/<site>/jobs` (searches devops, SRE, cloud, …) | "Posted Today/Yesterday" | detail call for matches |
-| Keka, Darwinbox, Zoho Recruit, Freshteam, iCIMS, Workable, SuccessFactors, plain pages | the page HTML (JSON-LD JobPosting + link texts) | none → seen-jobs file | JSON-LD only |
+| Phenom | `POST <careers host>/widgets` (site search, country = India; devops, SRE, cloud, …) | `postedDate` | teaser in list |
+| Oracle Recruiting Cloud | `<pod>.fa.<dc>.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions` (keyword searches) | `PostedDate` | short description |
+| Keka | `<slug>.keka.com/careers/api/embedjobs/default/active/<portal id>` | `publishedOn` | in list; experience |
+| Zoho Recruit | the careers page's embedded job list (`<input id="jobs">`) | `Date_Opened` | in list; experience |
+| Freshteam | `<slug>.freshteam.com/hire/widgets/jobs.json` | `created_at` | in list |
+| Breezy | `<slug>.breezy.hr/json` | `published_date` | salary |
+| Recruitee | `<slug>.recruitee.com/api/offers/` | `published_at` | in list |
+| Radancy (TalentBrew) | `<careers host>/<lang>/search-jobs?k=<keyword>` (job links) | none → seen-jobs file | none |
+| iCIMS, Workable, SuccessFactors, plain pages | the page HTML (JSON-LD JobPosting + link texts) | none → seen-jobs file | JSON-LD only |
+| Darwinbox | **not read**: Darwinbox's Cloudflare firewall answers 403 to every automated client. These companies are listed in `results/health.json` under `cannot_read` for a manual check. | | |
 
 ## Known limits
 
 - Many Indian companies post only on Naukri, LinkedIn or Instahyre. Those stay
   `no_endpoint_found` here and are covered by the daily job-board search instead.
-- Darwinbox, Keka, Zoho Recruit and similar pages are often built with JavaScript; the plain
-  page reader may see no jobs there. They show in health with a job count of 0 but are not
-  flagged unless they earlier showed jobs.
+- Darwinbox career sites block automated reads (see above). Eightfold career sites (e.g.
+  Qualcomm, Amgen) keep their job API closed ("Not authorized"), so they stay as plain pages.
+- Workday sometimes answers 429 (too many requests) to GitHub's runners; all Workday tenants
+  share one request queue (one request per 0.35 s) and 429s are retried with backoff.
+- Plain-page companies (`html`) only show jobs whose title appears as a link on the page;
+  pages built with JavaScript may show none.
 - Experience and salary come from free text and can be missed or misread; check the posting.
 - GitHub can switch off a schedule on a repository it sees as idle for 60 days. If the daily
   run ever stops appearing, re-enable it in the Actions tab.
