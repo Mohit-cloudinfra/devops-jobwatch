@@ -2,19 +2,28 @@ name: diag
 on:
   push:
     branches: ['claude/project-thread-7ft4mp']
-    paths: ['diag/*.py', '.github/workflows/diag.yml']
+    paths: ['diag/*.py', 'diag/*.csv', '.github/workflows/diag.yml']
 permissions:
   contents: write
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
-      - run: python3 diag/probe.py || true
+      - name: detect + run on a sample with the new code
+        run: |
+          mkdir -p diag/state diag/res
+          cp state/ats_directory.csv diag/state/ || true
+          timeout 1500 python3 jobwatch.py --companies diag/sample.csv --state-dir diag/state --out-dir diag/res detect --auto > diag/out_detect.txt 2>&1 || true
+          timeout 600 python3 jobwatch.py --companies diag/sample.csv --state-dir diag/state --out-dir diag/res run --hours 720 > diag/out_run.txt 2>&1 || true
+          cp diag/sample.csv diag/out_sample.csv
+          cp diag/res/latest.json diag/out_latest.json || true
+          cp diag/res/health.json diag/out_health.json || true
+          git checkout diag/sample.csv
       - run: |
           git config user.name "jobwatch-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f diag/out.txt && git commit -q -m "diag output" && git push -q || true
+          git add -f diag/out*.txt diag/out*.json diag/out*.csv && git commit -q -m "diag output" && git push -q || true

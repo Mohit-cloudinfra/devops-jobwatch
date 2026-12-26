@@ -43,7 +43,12 @@ def routes():
         # guessed domain for an AWS partner with no website: zetacloud.in names the company
         '/zetacloud.com/': '<html><title>Domain for sale</title>Buy this domain</html>',
         '/zetacloud.in/': '<html><title>Zeta Cloud | AWS Partner</title><a href="https://zeta.keka.com/careers">Join us</a></html>',
-        '/zeta.keka.com/careers/': '<html><a href="/careers/jobdetails/77">Junior DevOps Engineer - Pune</a></html>',
+        '/zeta.keka.com/careers/': "<html><script>fetch('/ats/documents/0f81f802-65fe-44de-96af-5e42436d1e3c/careerportal/x.html')</script></html>",
+        '/zeta.keka.com/careers/api/embedjobs/default/active/0f81f802-65fe-44de-96af-5e42436d1e3c': [
+            {"id": 77, "title": "Junior DevOps Engineer", "jobLocations": [{"city": "Pune", "countryName": "India"}],
+             "publishedOn": iso(30), "experience": "1-2 Yrs", "excerpt": "Jenkins, Docker"},
+            {"id": 78, "title": "Cloud Engineer", "jobLocations": [{"city": "Pune", "countryName": "India"}],
+             "publishedOn": iso(3), "experience": "0-2 Yrs", "excerpt": "AWS, Terraform"}],
         # probe path: lever board with India jobs
         '/api.lever.co/v0/postings/beta': lever,
         # no website on file: found through the name lookup, then careers -> 'open positions' -> Zoho
@@ -141,7 +146,7 @@ def main():
     assert p['salary_lpa_min'] == 9.0 and p['salary_lpa_max'] == 14.0, p
     assert set(p['skills_matched'].split(';')) >= {'terraform', 'kubernetes', 'docker', 'prometheus', 'grafana', 'linux'}
     assert ('Beta', 'DevOps Engineer') not in titles and res['meta']['dropped_for_experience'] == 1  # 7+ years
-    assert not any(k[0] == 'Zeta Cloud Pvt Ltd' for k in titles)    # html page: first sight only records ids
+    assert ('Zeta Cloud Pvt Ltd', 'Cloud Engineer') in titles and ('Zeta Cloud Pvt Ltd', 'Junior DevOps Engineer') not in titles  # keka, dated
     assert ('Gamma Infra Pvt Ltd', 'DevOps Engineer') in titles
     assert titles[('Gamma Infra Pvt Ltd', 'DevOps Engineer')]['exp_min'] == 1.0
     assert ('Gamma Infra Pvt Ltd', 'Linux Administrator') in titles          # remote, India-based company

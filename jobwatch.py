@@ -28,7 +28,10 @@ PENDING = ('', 'pending_detect', 'seed_from_source', 'rediscover')
 # under cannot_read so they can be checked by hand.
 BLOCKED_ATS = ('darwinbox',)
 # Slower pacing for shared public lookup services used to find company websites.
-HOST_INTERVAL = {'www.wikidata.org': 1.5, 'autocomplete.clearbit.com': 0.5}
+HOST_INTERVAL = {'www.wikidata.org': 1.5, 'autocomplete.clearbit.com': 0.6, 'myworkdayjobs.com': 0.35}
+# Platforms that rate-limit one client across all of their tenants (Workday answered 429 when many
+# tenants were read in parallel): their tenants share one request queue.
+SHARED_HOSTS = [('.myworkdayjobs.com', 'myworkdayjobs.com')]
 
 # Public ATS directory used to map company names to board slugs (CC BY 4.0, LastRound AI).
 ATS_DIRECTORY_URL = ("https://datahub.io/lastroundai-hiring-data/lastroundai-hiring-data/_r/-/"
@@ -90,6 +93,8 @@ class Http:
         self.local = threading.local()   # last status/error seen by this thread
 
     def _wait(self, host):
+        for suffix, key in SHARED_HOSTS:          # one queue for all tenants of a shared platform
+            if host.endswith(suffix): host = key; break
         gap = max(self.interval, HOST_INTERVAL.get(host, 0)) if self.interval else 0
         with self.lock:
             now = time.monotonic()
@@ -104,6 +109,8 @@ class Http:
         if retry_after:
             try: delay = min(60.0, max(delay, float(retry_after)))
             except ValueError: pass
+        for suffix, key in SHARED_HOSTS:
+            if host.endswith(suffix): host = key; break
         with self.lock:   # also slow every other request to this host
             self.next_ok[host] = max(self.next_ok.get(host, 0), time.monotonic() + delay)
         time.sleep(delay)
@@ -303,7 +310,7 @@ def fetch_smartrecruiters(http, ep):
         offset += 100
         if offset >= d.get('totalFound', 0) or offset > 1000: return out
 
-WD_SEARCHES = ["devops", "site reliability", "SRE", "platform engineer", "cloud", "kubernetes", "infrastructure"]
+WD_SEARCHES = ["devops", "site reliability", "cloud", "kubernetes", "platform engineer", "linux"]
 def fetch_workday(http, ep):
     # ep = https://{tenant}.wd{n}.myworkdayjobs.com/wday/cxs/{tenant}/{site}/jobs
     host = urllib.parse.urlsplit(ep)
@@ -490,6 +497,30 @@ def fetch_radancy(http, ep):
                             url=urllib.parse.urljoin(ep, html.unescape(href)), posted_at=None))
     return out
 
+def fetch_keka(http, ep):
+    """Keka careers: the page shell names a portal id; its job list is
+    https://{slug}.keka.com/careers/api/embedjobs/default/active/{id}"""
+    base = ep.split('/careers')[0]
+    st, txt = http.get(base + '/careers/', accept="text/html,application/xhtml+xml")
+    if st != 200 or not txt: return None
+    m = re.search(r'/ats/documents/([0-9a-f-]{36})/careerportal', txt) or re.search(r"identifier:\s*'([0-9a-f-]{36})'", txt)
+    if not m: return None
+    st, d = http.json(f"{base}/careers/api/embedjobs/default/active/{m.group(1)}")
+    if not isinstance(d, list): return None
+    out = []
+    for j in d:
+        locs = []
+        for l in j.get('jobLocations') or []:
+            if isinstance(l, dict):
+                locs.append(', '.join(x for x in (l.get('city') or l.get('name'), l.get('countryName')) if x))
+        sr = j.get('salaryRange') or {}
+        sal = (f"{sr.get('currency', '')} {sr.get('min')}-{sr.get('max')}" if isinstance(sr, dict) and sr.get('min') else '')
+        out.append(dict(id=str(j.get('id', '')), title=j.get('title', ''), location='; '.join(x for x in locs if x),
+                        url=f"{base}/careers/jobdetails/{j.get('id', '')}", posted_at=parse_iso(j.get('publishedOn')),
+                        desc=f"Experience: {j.get('experience') or ''}. {j.get('excerpt') or strip_html(j.get('description', ''))}",
+                        salary=sal))
+    return out
+
 def fetch_breezy(http, ep):
     """Breezy HR public feed: https://{slug}.breezy.hr/json"""
     st, d = http.json(ep)
@@ -519,12 +550,12 @@ def fetch_recruitee(http, ep):
 FETCHERS = {'greenhouse': fetch_greenhouse, 'lever': fetch_lever, 'lever_eu': fetch_lever,
             'ashby': fetch_ashby, 'smartrecruiters': fetch_smartrecruiters,
             'workday': fetch_workday, 'html': fetch_html, 'zoho': fetch_zoho, 'freshteam': fetch_freshteam,
-            'phenom': fetch_phenom, 'oracle': fetch_oracle, 'radancy': fetch_radancy, 'breezy': fetch_breezy,
+            'phenom': fetch_phenom, 'oracle': fetch_oracle, 'keka': fetch_keka, 'radancy': fetch_radancy, 'breezy': fetch_breezy,
             'recruitee': fetch_recruitee}
 # Hosted job pages with no reader of their own (iCIMS, Workable, SuccessFactors) are read as plain pages.
 def fetcher_for(ats): return FETCHERS.get(ats, fetch_html)
 DATED_ATS = ('greenhouse', 'lever', 'lever_eu', 'ashby', 'smartrecruiters', 'workday', 'phenom', 'oracle',
-             'freshteam', 'breezy', 'recruitee')
+             'freshteam', 'breezy', 'recruitee', 'keka')
 
 def detail_text(http, ats, ep, job):
     """Job description for the few jobs that already matched (to read experience and salary)."""
@@ -647,7 +678,7 @@ def endpoint_from_detection(ats, m):
     if ats == 'oracle':
         host, site = m.group(1).lower(), m.group(2)
         return site, f"https://{host}/hcmRestApi|{site}"
-    slug = m.group(1)
+    slug = html.unescape(m.group(1))
     if slug.lower() in BAD_SLUGS: return None
     if ep_for(ats, slug):
         return slug, ep_for(ats, slug)
@@ -729,9 +760,11 @@ def detect_from_website(http, website, company, guessed):
     Returns (result|None, careers_url|''); result is (ats, slug, endpoint)."""
     url = website if website.startswith('http') else 'https://' + website
     st, txt = http.get(url, accept="text/html,application/xhtml+xml",
-                       timeout=10 if guessed else TIMEOUT, tries=1 if guessed else 2)
-    if guessed and (st != 200 or not txt or PARKED_RE.search(txt[:20000]) or not name_on_page(txt, company)):
+                       timeout=10 if guessed is True else TIMEOUT, tries=1 if guessed is True else 2)
+    if guessed is True and (st != 200 or not txt or PARKED_RE.search(txt[:20000]) or not name_on_page(txt, company)):
         return None, ''
+    if guessed == 'lookup' and st == 200 and txt and not name_on_page(txt, company):
+        return None, None     # the looked-up domain belongs to someone else
     links = []
     if st == 200 and txt:
         final = http.final_url(url)
@@ -774,8 +807,9 @@ def discover_sites(http, row):
     out = []
     st, d = http.json('https://autocomplete.clearbit.com/v1/companies/suggest?query=' + urllib.parse.quote(name), tries=2)
     for h in d if isinstance(d, list) else []:
-        if isinstance(h, dict) and h.get('domain') and name_matches(h.get('name', ''), name):
-            out.append((h['domain'].lower(), True)); break
+        dom = (h.get('domain') or '').lower() if isinstance(h, dict) else ''
+        if dom and norm(h.get('name', '')) == norm(name) and not re.search(r'\.(edu|gov|ac|mil)(\.[a-z]{2})?$', dom):
+            out.append((dom, 'lookup')); break
     if not out and row.get('category') in ('GCC', 'product'):
         st, d = http.json('https://www.wikidata.org/w/api.php?action=wbsearchentities&format=json&language=en'
                           '&type=item&limit=4&search=' + urllib.parse.quote(name), tries=2)
@@ -790,11 +824,12 @@ def discover_sites(http, row):
                 for c in (ents.get(h['id'], {}).get('claims', {}).get('P856') or []):
                     v = ((c.get('mainsnak') or {}).get('datavalue') or {}).get('value')
                     if isinstance(v, str) and v.startswith('http'):
-                        out.append((bare_domain(v), False)); break
+                        out.append((bare_domain(v), 'wikidata')); break
                 if out: break
     guesses = guessed_sites(name, ['.com', '.in', '.co.in', '.io', '.ai'], 1)
     out += [(g, True) for g in guesses if g not in {o[0] for o in out}]
-    return out
+    return out   # (domain, how): True = plain guess (page must name the company), 'lookup' = name
+                 # lookup (page must name the company if it loads), 'wikidata' / False = trusted
 
 def verify_probe(http, ats, slug, company):
     """Probe a candidate slug. Accept only when the board answers AND either its own
@@ -848,6 +883,7 @@ def detect_one(http, row, directory, probe):
         sites = discover_sites(http, row)
     for site, guessed in sites:
         r, page = detect_from_website(http, site, name, guessed)
+        if page is None: continue
         if r:
             return dict(ats=r[0], ats_slug=r[1], ats_endpoint=r[2], website=site,
                         careers_url=careers or page, detect_status='detected_from_website')
@@ -855,6 +891,9 @@ def detect_one(http, row, directory, probe):
             extra['website'] = site
             if not careers and page.rstrip('/') != ('https://' + site).rstrip('/'):
                 careers = page
+            break
+        if guessed in ('lookup', 'wikidata'):    # known site that refused us: keep it for the record
+            extra['website'] = site
             break
     if not again:
         # 3) public ATS directory match by name, verified live
