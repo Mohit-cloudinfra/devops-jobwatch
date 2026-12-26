@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Offline test: a local fake web server stands in for job boards and company sites.
 Run: python3 tests/test_offline.py   (no network needed)"""
-import csv, datetime as dt, http.server, json, os, subprocess, sys, tempfile, threading
+import csv, datetime as dt, html, http.server, json, os, subprocess, sys, tempfile, threading
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCRIPT = os.path.join(HERE, '..', 'jobwatch.py')
 NOW = dt.datetime.now(dt.timezone.utc)
+TODAY = NOW.strftime('%Y-%m-%d')
 iso = lambda h: (NOW - dt.timedelta(hours=h)).isoformat().replace('+00:00', 'Z')
 STATE = {'gh_fail': False, 'lever_empty': False}
 
@@ -45,6 +46,36 @@ def routes():
         '/zeta.keka.com/careers/': '<html><a href="/careers/jobdetails/77">Junior DevOps Engineer - Pune</a></html>',
         # probe path: lever board with India jobs
         '/api.lever.co/v0/postings/beta': lever,
+        # no website on file: found through the name lookup, then careers -> 'open positions' -> Zoho
+        '/autocomplete.clearbit.com/v1/companies/suggest': [{"name": "Gamma Infra", "domain": "gammainfra.example"}],
+        '/gammainfra.example/': '<html><title>Gamma Infra</title><a href="/careers">Careers</a></html>',
+        '/gammainfra.example/careers': '<html><h1>Life at Gamma</h1><a href="/openings">View open positions</a></html>',
+        '/gammainfra.example/openings': '<html><a href="https://gamma.zohorecruit.in/jobs/Careers">All jobs</a></html>',
+        '/gamma.zohorecruit.in/jobs/Careers': '<html><input type="hidden" id="jobs" value="' + html.escape(json.dumps([
+            {"id": "101", "Posting_Title": "DevOps Engineer", "City": "Hyderabad", "State": "Telangana", "Country": "India",
+             "Date_Opened": TODAY, "Work_Experience": "1-3 years", "Job_Description": "Terraform, Kubernetes, AWS", "Publish": True},
+            {"id": "102", "Posting_Title": "Linux Administrator", "City": "", "Country": "", "Remote_Job": True,
+             "Date_Opened": TODAY, "Job_Description": "RHEL, bash, 2+ years of experience", "Publish": True},
+            {"id": "103", "Posting_Title": "DevOps Instructor", "City": "Pune", "Country": "India", "Date_Opened": TODAY}]),
+            quote=True) + '"></html>',
+        # Phenom career site (India filter through its own search API)
+        '/delta.example/': '<html><title>Delta Bank</title><a href="https://careers.delta.example/us/en">Careers</a></html>',
+        '/careers.delta.example/us/en': '<html><link href="https://cdn.phenompeople.com/x.css"><a href="https://delta.wd5.myworkdayjobs.com/External/job/x">x</a></html>',
+        '/careers.delta.example/widgets': {"refineSearch": {"status": 200, "data": {"jobs": [
+            {"title": "Site Reliability Engineer", "jobId": "R1", "jobSeqNo": "DLTR1", "postedDate": iso(2).replace('Z', '+0000'),
+             "multi_location": ["Bengaluru, Karnataka, India"], "descriptionTeaser": "Kubernetes and Prometheus"},
+            {"title": "DevOps Engineer", "jobId": "R2", "jobSeqNo": "DLTR2", "postedDate": iso(2),
+             "multi_location": ["Austin, Texas, United States"]}]}}},
+        # Freshteam widget feed and Oracle Recruiting Cloud
+        '/epsilon.example/': '<html><title>Epsilon</title><a href="https://epsilon.freshteam.com/jobs">Jobs</a></html>',
+        '/epsilon.freshteam.com/hire/widgets/jobs.json': {"jobs": [
+            {"id": 9, "title": "Cloud Engineer", "branch_id": 1, "created_at": iso(4), "url": "https://epsilon.freshteam.com/jobs/a/cloud",
+             "description": "<p>0-2 years of experience with Docker</p>"}],
+            "branches": [{"id": 1, "location": "Chennai, India"}]},
+        '/omega.example/': '<html><title>Omega</title><a href="https://omx.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/">Jobs</a></html>',
+        '/omx.fa.us2.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions': {"items": [{"requisitionList": [
+            {"Id": "55", "Title": "Platform Engineer", "PostedDate": TODAY, "PrimaryLocation": "Pune, Maharashtra, India",
+             "PrimaryLocationCountry": "IN"}]}]},
     }
 
 class H(http.server.BaseHTTPRequestHandler):
@@ -72,6 +103,12 @@ def main():
         w.writerow(dict(company_id='c2', name='Zeta Cloud Pvt Ltd', category='aws_partner', tags='aws_partner;aws_shortlist', detect_status='pending_detect'))
         w.writerow(dict(company_id='c3', name='Beta', category='startup', detect_status='pending_detect'))
         w.writerow(dict(company_id='c4', name='Nowhere Systems', category='startup', detect_status='pending_detect'))
+        w.writerow(dict(company_id='c5', name='Gamma Infra Pvt Ltd', category='startup', detect_status='rediscover'))
+        w.writerow(dict(company_id='c6', name='Delta Bank', category='GCC', hq_country='USA', website='delta.example', detect_status='pending_detect'))
+        w.writerow(dict(company_id='c7', name='Epsilon', category='product', website='epsilon.example', detect_status='pending_detect'))
+        w.writerow(dict(company_id='c8', name='Omega', category='GCC', website='omega.example', detect_status='pending_detect'))
+        w.writerow(dict(company_id='c9', name='Blocked Co', category='startup', ats='darwinbox',
+                        ats_endpoint='https://blocked.darwinbox.in/ms/candidate/careers', detect_status='detected_from_careers_page'))
     env = dict(os.environ, JOBWATCH_URL_REWRITE=f'http://127.0.0.1:{srv.server_port}')
     base = [sys.executable, SCRIPT, '--companies', comp, '--state-dir', os.path.join(tmp, 'state'),
             '--out-dir', os.path.join(tmp, 'results'), '--interval', '0']
@@ -85,6 +122,10 @@ def main():
     assert rows['c2']['ats'] == 'keka' and 'keka' in rows['c2']['ats_endpoint'] and rows['c2']['website'] == 'zetacloud.in', rows['c2']
     assert rows['c3']['ats'] == 'lever' and rows['c3']['detect_status'] == 'probe_verified', rows['c3']
     assert rows['c4']['detect_status'] == 'no_endpoint_found', rows['c4']
+    assert rows['c5']['ats'] == 'zoho' and rows['c5']['website'] == 'gammainfra.example', rows['c5']
+    assert rows['c6']['ats'] == 'phenom' and rows['c6']['ats_endpoint'].endswith('/widgets#us/en_us'), rows['c6']
+    assert rows['c7']['ats'] == 'freshteam' and rows['c7']['ats_endpoint'].endswith('/hire/widgets/jobs.json'), rows['c7']
+    assert rows['c8']['ats'] == 'oracle' and rows['c8']['ats_endpoint'].endswith('|CX_1'), rows['c8']
     assert 'nothing to do' in run('detect', '--auto') or True   # idle unless Sunday
 
     out = run('run')
@@ -101,7 +142,15 @@ def main():
     assert set(p['skills_matched'].split(';')) >= {'terraform', 'kubernetes', 'docker', 'prometheus', 'grafana', 'linux'}
     assert ('Beta', 'DevOps Engineer') not in titles and res['meta']['dropped_for_experience'] == 1  # 7+ years
     assert not any(k[0] == 'Zeta Cloud Pvt Ltd' for k in titles)    # html page: first sight only records ids
-    assert res['meta']['status'] == 'ok' and res['meta']['successes'] == 3, res['meta']
+    assert ('Gamma Infra Pvt Ltd', 'DevOps Engineer') in titles
+    assert titles[('Gamma Infra Pvt Ltd', 'DevOps Engineer')]['exp_min'] == 1.0
+    assert ('Gamma Infra Pvt Ltd', 'Linux Administrator') in titles          # remote, India-based company
+    assert ('Gamma Infra Pvt Ltd', 'DevOps Instructor') not in titles        # not an infra role
+    assert ('Delta Bank', 'Site Reliability Engineer') in titles and ('Delta Bank', 'DevOps Engineer') not in titles
+    assert ('Epsilon', 'Cloud Engineer') in titles and ('Omega', 'Platform Engineer') in titles
+    assert res['meta']['status'] == 'ok' and res['meta']['successes'] == 7, res['meta']
+    h0 = json.load(open(os.path.join(tmp, 'results', 'health.json')))
+    assert [c['company'] for c in h0['cannot_read']] == ['Blocked Co'] and h0['totals']['cannot_read'] == 1, h0['cannot_read']
     assert res['jobs'][0]['fit_score'] >= res['jobs'][-1]['fit_score']
 
     # failures: greenhouse down 3 runs -> broken 'failing'; lever empty 3 runs after 2 full -> 'went_empty'
