@@ -1,0 +1,6 @@
+company,category,tags,title,location,url,ats,posted_at,reason,senior_flag,fit_score,skills_matched,description_read,exp_min,exp_max,experience_fit,salary_text,salary_lpa_min,salary_lpa_max,salary_10lpa_plus
+SquareOps Technologies,aws_partner,aws_partner;aws_shortlist,Karpenter & EKS Cost,see posting,https://squareops.com/karpenter-eks-autoscaling-cost/,html,,new_since_last_run,,15,kubernetes,no,,,unknown,,,,unknown
+Lumiq,startup,aws_partner,Senior DevOps Engineer,"Noida, India",https://lumiq.zohorecruit.in/jobs/Careers/98449000004157001/Senior-DevOps-Engineer?source=CareerSite,zoho,,new_since_last_run,yes,15,,yes,,,unknown,,,,unknown
+Lumiq,startup,aws_partner,Lead DevOps Engineer,"Noida, India",https://lumiq.zohorecruit.in/jobs/Careers/98449000004157031/Lead-DevOps-Engineer?source=CareerSite,zoho,,new_since_last_run,yes,15,,yes,,,unknown,,,,unknown
+AppInventiv Technologies,services,aws_partner,Transforming Private ROSA Deployments with Automated Tekton CI/CD,see posting,https://appinventiv.com/blog/automating-rosa-deployments-with-tekton/,html,,new_since_last_run,,0,,no,,,unknown,,,,unknown
+SquareOps Technologies,aws_partner,aws_partner;aws_shortlist,GitOps Consulting,see posting,https://squareops.com/gitops-consulting/,html,,new_since_last_run,,0,,no,,,unknown,,,,unknown
