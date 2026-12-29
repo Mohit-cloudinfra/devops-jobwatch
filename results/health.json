@@ -1,18 +1,18 @@
 {
- "run_at_utc": "2026-12-28T02:40:25.119033+00:00",
+ "run_at_utc": "2026-12-29T04:33:39.875565+00:00",
  "status": "partial",
  "alarms": [
   "25 of 25 icims companies failed today: the icims reader may need a fix",
-  "125 of 248 workday companies failed today: the workday reader may need a fix"
+  "130 of 248 workday companies failed today: the workday reader may need a fix"
  ],
  "totals": {
   "companies_in_list": 7622,
   "with_job_endpoint": 3884,
   "checked": 3884,
-  "ok": 3537,
-  "failed": 347,
-  "broken": 60,
-  "newly_broken": 4,
+  "ok": 3521,
+  "failed": 363,
+  "broken": 255,
+  "newly_broken": 195,
   "recovered": 0,
   "cannot_read": 40
  },
@@ -51,9 +51,9 @@
   "aws_partners_total": 129
  },
  "failures_by_ats": {
-  "html": 77,
+  "html": 89,
   "successfactors": 51,
-  "workday": 125,
+  "workday": 130,
   "icims": 25,
   "greenhouse": 4,
   "breezy": 1,
@@ -61,40 +61,1683 @@
   "keka": 27,
   "ashby": 1,
   "workable": 2,
-  "oracle": 2,
+  "phenom": 1,
   "zoho": 22,
   "lever": 1,
   "freshteam": 5
  },
  "newly_broken": [
   {
-   "company": "Clueso",
-   "company_id": "c02277",
-   "ats": "ashby",
-   "host": "api.ashbyhq.com",
-   "reason": "went_empty",
-   "consecutive_failures": 0,
-   "last_error": "",
-   "last_success_utc": "2026-12-28T02:40:25.119033+00:00",
-   "broken_since": "2026-12-28T02:40:25.119033+00:00",
+   "company": "adidas",
+   "company_id": "c00031",
+   "ats": "successfactors",
+   "host": "career5.successfactors.eu",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Advanced Energy",
+   "company_id": "c00038",
+   "ats": "successfactors",
+   "host": "career4.successfactors.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Alcatel Lucent Enterprise",
+   "company_id": "c00063",
+   "ats": "successfactors",
+   "host": "career5.successfactors.eu",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "American Airlines",
+   "company_id": "c00096",
+   "ats": "successfactors",
+   "host": "career4.successfactors.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Ametek",
+   "company_id": "c00100",
+   "ats": "successfactors",
+   "host": "career4.successfactors.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "AML Rightsource",
+   "company_id": "c00104",
+   "ats": "workday",
+   "host": "amlrightsource.wd1.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Amway",
+   "company_id": "c00110",
+   "ats": "successfactors",
+   "host": "career4.successfactors.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "ApplyBoard",
+   "company_id": "c00144",
+   "ats": "workday",
+   "host": "applyboard.wd3.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "ArisGlobal",
+   "company_id": "c00168",
+   "ats": "successfactors",
+   "host": "career10.successfactors.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Aristocrat",
+   "company_id": "c00170",
+   "ats": "workday",
+   "host": "aristocrat.wd3.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Atlas Copco",
+   "company_id": "c00197",
+   "ats": "successfactors",
+   "host": "career5.successfactors.eu",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Atlassian",
+   "company_id": "c00198",
+   "ats": "icims",
+   "host": "statuspage.icims.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Avaya",
+   "company_id": "c00216",
+   "ats": "successfactors",
+   "host": "career5.successfactors.eu",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Axalta",
+   "company_id": "c00224",
+   "ats": "workday",
+   "host": "axalta.wd1.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Ball Corporation",
+   "company_id": "c00237",
+   "ats": "successfactors",
+   "host": "career4.successfactors.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Barco",
+   "company_id": "c00242",
+   "ats": "successfactors",
+   "host": "career5.successfactors.eu",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Barry Callebaut",
+   "company_id": "c00244",
+   "ats": "successfactors",
+   "host": "career5.successfactors.eu",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "BASF",
+   "company_id": "c00246",
+   "ats": "successfactors",
+   "host": "career5.successfactors.eu",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Belden",
+   "company_id": "c00261",
+   "ats": "successfactors",
+   "host": "career4.successfactors.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Berkadia",
+   "company_id": "c00263",
+   "ats": "greenhouse",
+   "host": "boards-api.greenhouse.io",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Brambles",
+   "company_id": "c00317",
+   "ats": "workday",
+   "host": "brambles.wd5.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Bruker",
+   "company_id": "c00334",
+   "ats": "icims",
+   "host": "englishcareers-bruker.icims.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "URLError",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Burckhardt Compression",
+   "company_id": "c00339",
+   "ats": "successfactors",
+   "host": "career2.successfactors.eu",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "BURNDY (Hubbell)",
+   "company_id": "c00340",
+   "ats": "successfactors",
+   "host": "career4.successfactors.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "C.H. Robinson",
+   "company_id": "c00345",
+   "ats": "workday",
+   "host": "chrobinson.wd5.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Cardlytics",
+   "company_id": "c00361",
+   "ats": "workday",
+   "host": "cardlytics.wd5.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Carrier",
+   "company_id": "c00372",
+   "ats": "workday",
+   "host": "carrier.wd5.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Catalyst Brands",
+   "company_id": "c00377",
+   "ats": "icims",
+   "host": "careers-catalystbrand.icims.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "URLError",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "CIBC",
+   "company_id": "c00417",
+   "ats": "workday",
+   "host": "cibc.wd3.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Claas",
+   "company_id": "c00430",
+   "ats": "successfactors",
+   "host": "career2.successfactors.eu",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Clariant",
+   "company_id": "c00432",
+   "ats": "successfactors",
+   "host": "career2.successfactors.eu",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Colgate-Palmolive",
+   "company_id": "c00454",
+   "ats": "successfactors",
+   "host": "career4.successfactors.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Columbia Sportswear Company",
+   "company_id": "c00460",
+   "ats": "workday",
+   "host": "columbiasportswearcompany.wd5.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Corpay",
+   "company_id": "c00487",
+   "ats": "workday",
+   "host": "corpay.wd103.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "CSG International",
+   "company_id": "c00514",
+   "ats": "workday",
+   "host": "csgi.wd5.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Dalet",
+   "company_id": "c00533",
+   "ats": "breezy",
+   "host": "assets-cdn.breezy.hr",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "bad_json",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Danfoss",
+   "company_id": "c00537",
+   "ats": "successfactors",
+   "host": "career2.successfactors.eu",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "DFE Pharma",
+   "company_id": "c00587",
+   "ats": "successfactors",
+   "host": "career2.successfactors.eu",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Diageo",
+   "company_id": "c00589",
+   "ats": "workday",
+   "host": "diageo.wd3.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Dick's Sporting Goods",
+   "company_id": "c00593",
+   "ats": "workday",
+   "host": "dickssportinggoods.wd1.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Eastman",
+   "company_id": "c00634",
+   "ats": "successfactors",
+   "host": "career4.successfactors.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Edrington",
+   "company_id": "c00645",
+   "ats": "successfactors",
+   "host": "career5.successfactors.eu",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Epicor",
+   "company_id": "c00697",
+   "ats": "workday",
+   "host": "epicorsoftware.wd5.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Eurobank",
+   "company_id": "c00720",
+   "ats": "successfactors",
+   "host": "career2.successfactors.eu",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "FedEx",
+   "company_id": "c00755",
+   "ats": "workday",
+   "host": "fedex.wd1.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Ferguson",
+   "company_id": "c00756",
+   "ats": "workday",
+   "host": "ferguson.wd1.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Festo",
+   "company_id": "c00758",
+   "ats": "successfactors",
+   "host": "career5.successfactors.eu",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Fidelity National Financial",
+   "company_id": "c00767",
+   "ats": "workday",
+   "host": "fntg.wd5.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Fisker",
+   "company_id": "c00780",
+   "ats": "workday",
+   "host": "fisker.wd1.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_422",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Flexera",
+   "company_id": "c00784",
+   "ats": "workday",
+   "host": "flexerasoftware.wd1.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "FlexTrade",
+   "company_id": "c00785",
+   "ats": "recruitee",
+   "host": "careers-analytics.recruitee.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_403",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Gates Corporation",
+   "company_id": "c00835",
+   "ats": "successfactors",
+   "host": "career8.successfactors.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Geberit",
+   "company_id": "c00840",
+   "ats": "successfactors",
+   "host": "career2.successfactors.eu",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Genesys",
+   "company_id": "c00848",
+   "ats": "workday",
+   "host": "genesys.wd1.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Giesecke+Devrient",
+   "company_id": "c00861",
+   "ats": "successfactors",
+   "host": "career5.successfactors.eu",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "GitHub",
+   "company_id": "c00865",
+   "ats": "icims",
+   "host": "statuspage.icims.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "GKN Aerospace",
+   "company_id": "c00868",
+   "ats": "successfactors",
+   "host": "career2.successfactors.eu",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Granicus",
+   "company_id": "c00888",
+   "ats": "icims",
+   "host": "careers-granicus.icims.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "URLError",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Harvard Business Publishing",
+   "company_id": "c00926",
+   "ats": "workday",
+   "host": "hbpublishing.wd1.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "HealthEdge",
+   "company_id": "c00933",
+   "ats": "icims",
+   "host": "careers-healthedge.icims.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "URLError",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Hillenbrand",
+   "company_id": "c00950",
+   "ats": "workday",
+   "host": "hillenbrand.wd3.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Hollister Incorporated",
+   "company_id": "c00961",
+   "ats": "successfactors",
+   "host": "career4.successfactors.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Hyland",
+   "company_id": "c00983",
+   "ats": "icims",
+   "host": "careers-hyland.icims.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "URLError",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "iBase-t",
+   "company_id": "c00990",
+   "ats": "keka",
+   "host": "ibaset.keka.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "iCIMS",
+   "company_id": "c00995",
+   "ats": "icims",
+   "host": "cdn31.icims.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "URLError",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "IDEMIA",
+   "company_id": "c00999",
+   "ats": "icims",
+   "host": "uscareers-idemia.icims.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "URLError",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Innovaccer",
+   "company_id": "c01029",
+   "ats": "workable",
+   "host": "apply.workable.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_400",
+   "last_success_utc": "2026-12-26T02:46:05.604508+00:00",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
    "recent_job_counts": [
-    3,
-    3,
+    0,
+    0,
     0,
     0,
     0
    ]
   },
   {
-   "company": "magicpin",
-   "company_id": "c02757",
-   "ats": "html",
-   "host": "magicpin.darwinbox.in",
+   "company": "Intact Financial Corporation",
+   "company_id": "c01037",
+   "ats": "workday",
+   "host": "intactfc.wd3.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Intel",
+   "company_id": "c01040",
+   "ats": "workday",
+   "host": "intel.wd1.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Kellanova",
+   "company_id": "c01116",
+   "ats": "successfactors",
+   "host": "career4.successfactors.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Kemin Industries",
+   "company_id": "c01117",
+   "ats": "icims",
+   "host": "careers-kemin.icims.com",
    "reason": "failing",
    "consecutive_failures": 3,
    "last_error": "URLError",
-   "last_success_utc": "2026-12-25T02:54:18.327074+00:00",
-   "broken_since": "2026-12-28T02:40:25.119033+00:00",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Knorr-Bremse",
+   "company_id": "c01135",
+   "ats": "successfactors",
+   "host": "career5.successfactors.eu",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Kone",
+   "company_id": "c01141",
+   "ats": "workday",
+   "host": "kone.wd3.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Landis+Gyr",
+   "company_id": "c01160",
+   "ats": "successfactors",
+   "host": "career5.successfactors.eu",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Lennox",
+   "company_id": "c01172",
+   "ats": "icims",
+   "host": "globalcareers-lennox.icims.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "URLError",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Liberty Mutual",
+   "company_id": "c01177",
+   "ats": "icims",
+   "host": "internal-libertymutual.icims.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "URLError",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Lloyds Banking Group",
+   "company_id": "c01192",
+   "ats": "workday",
+   "host": "lbg.wd3.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Logitech",
+   "company_id": "c01194",
+   "ats": "workday",
+   "host": "logitech.wd5.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Lubrizol",
+   "company_id": "c01203",
+   "ats": "successfactors",
+   "host": "career4.successfactors.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Mahle",
+   "company_id": "c01215",
+   "ats": "successfactors",
+   "host": "career5.successfactors.eu",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "MaxLinear",
+   "company_id": "c01239",
+   "ats": "icims",
+   "host": "careersus-maxlinear.icims.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "URLError",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Mediaocean",
+   "company_id": "c01251",
+   "ats": "successfactors",
+   "host": "career8.successfactors.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Methode Electronics",
+   "company_id": "c01268",
+   "ats": "workday",
+   "host": "methode.wd5.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "MULTIVAC Group",
+   "company_id": "c01322",
+   "ats": "successfactors",
+   "host": "career5.successfactors.eu",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "NCR Atleos",
+   "company_id": "c01341",
+   "ats": "workday",
+   "host": "ncratleos.wd1.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Nike",
+   "company_id": "c01374",
+   "ats": "workday",
+   "host": "nike.wd1.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Nomura",
+   "company_id": "c01379",
+   "ats": "successfactors",
+   "host": "career4.successfactors.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "NVIDIA",
+   "company_id": "c01396",
+   "ats": "workday",
+   "host": "nvidia.wd5.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Olam",
+   "company_id": "c01412",
+   "ats": "successfactors",
+   "host": "career10.successfactors.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Orica",
+   "company_id": "c01441",
+   "ats": "successfactors",
+   "host": "career4.successfactors.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "PACCAR",
+   "company_id": "c01452",
+   "ats": "successfactors",
+   "host": "career5.successfactors.eu",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Pernod Ricard",
+   "company_id": "c01481",
+   "ats": "workday",
+   "host": "pernodricard.wd3.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Pinkerton",
+   "company_id": "c01493",
+   "ats": "icims",
+   "host": "uscareers-pinkerton.icims.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "URLError",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "PowerSchool",
+   "company_id": "c01509",
+   "ats": "icims",
+   "host": "careers-powerschool.icims.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "URLError",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Rambus",
+   "company_id": "c01555",
+   "ats": "icims",
+   "host": "careers-rambus.icims.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "URLError",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "RealPage",
+   "company_id": "c01558",
+   "ats": "icims",
+   "host": "careers-realpagepms.icims.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "URLError",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Riverbed Technology",
+   "company_id": "c01589",
+   "ats": "icims",
+   "host": "careers-riverbed.icims.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "URLError",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "SafeSend",
+   "company_id": "c01619",
+   "ats": "greenhouse",
+   "host": "boards-api.greenhouse.io",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Sandvik",
+   "company_id": "c01635",
+   "ats": "workday",
+   "host": "sandvik.wd3.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Schaeffler",
+   "company_id": "c01648",
+   "ats": "successfactors",
+   "host": "career5.successfactors.eu",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Schindler",
+   "company_id": "c01649",
+   "ats": "successfactors",
+   "host": "career5.successfactors.eu",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Scholastic",
+   "company_id": "c01652",
+   "ats": "workday",
+   "host": "scholastic.wd5.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "SiFive",
+   "company_id": "c01682",
+   "ats": "workday",
+   "host": "sifive.wd1.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "SmartDrive Systems",
+   "company_id": "c01706",
+   "ats": "workday",
+   "host": "solera.wd5.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Soroco",
+   "company_id": "c01731",
+   "ats": "zoho",
+   "host": "soroco.zohorecruit.in",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "SOTI",
+   "company_id": "c01732",
+   "ats": "workday",
+   "host": "soti.wd3.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Stryker",
+   "company_id": "c01763",
+   "ats": "workday",
+   "host": "stryker.wd1.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "symplr",
+   "company_id": "c01781",
+   "ats": "icims",
+   "host": "careers-symplr.icims.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "URLError",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Synchronoss",
+   "company_id": "c01787",
+   "ats": "icims",
+   "host": "careers-synchronoss.icims.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "URLError",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "TE Connectivity",
+   "company_id": "c01805",
+   "ats": "successfactors",
+   "host": "career8.successfactors.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Telstra",
+   "company_id": "c01819",
+   "ats": "workday",
+   "host": "telstra.wd3.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Tenerity",
+   "company_id": "c01821",
+   "ats": "icims",
+   "host": "uscareers-tenerity.icims.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "URLError",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Terumo Medical Corporation",
+   "company_id": "c01829",
+   "ats": "successfactors",
+   "host": "career4.successfactors.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "The Standard",
+   "company_id": "c01841",
+   "ats": "workday",
+   "host": "standard.wd1.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Thyssenkrupp",
+   "company_id": "c01852",
+   "ats": "workday",
+   "host": "steeleurope.wd3.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Timken",
+   "company_id": "c01857",
+   "ats": "successfactors",
+   "host": "career8.successfactors.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Trellix",
+   "company_id": "c01886",
+   "ats": "workday",
+   "host": "trellix.wd1.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Tyson Foods",
+   "company_id": "c01900",
+   "ats": "workday",
+   "host": "tysonfoods.wd5.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Unisys",
+   "company_id": "c01912",
+   "ats": "workday",
+   "host": "unisys.wd5.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Vestas",
+   "company_id": "c01945",
+   "ats": "successfactors",
+   "host": "career5.successfactors.eu",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "VistaPrint",
+   "company_id": "c01956",
+   "ats": "successfactors",
+   "host": "career4.successfactors.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Visualfabriq",
+   "company_id": "c01958",
+   "ats": "recruitee",
+   "host": "careers-analytics.recruitee.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_403",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Waters",
+   "company_id": "c01977",
+   "ats": "icims",
+   "host": "uscareers-waters.icims.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "URLError",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "WCG Clinical",
+   "company_id": "c01981",
+   "ats": "icims",
+   "host": "careers-wcgclinical.icims.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "URLError",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Webasto",
+   "company_id": "c01983",
+   "ats": "successfactors",
+   "host": "career5.successfactors.eu",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Wolters Kluwer",
+   "company_id": "c02007",
+   "ats": "workday",
+   "host": "wk.wd3.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Woodside Global Solutions (WGS)",
+   "company_id": "c02008",
+   "ats": "successfactors",
+   "host": "career10.successfactors.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Yamaha Motor",
+   "company_id": "c02033",
+   "ats": "successfactors",
+   "host": "career5.successfactors.eu",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Zendesk",
+   "company_id": "c02049",
+   "ats": "workday",
+   "host": "zendesk.wd1.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Awfis",
+   "company_id": "c02159",
+   "ats": "keka",
+   "host": "awfis.keka.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "BRNDME",
+   "company_id": "c02222",
+   "ats": "keka",
+   "host": "mensa.keka.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "CallHealth",
+   "company_id": "c02233",
+   "ats": "html",
+   "host": "www.callhealth.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_405",
+   "last_success_utc": "2026-12-26T02:46:05.604508+00:00",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": [
+    0
+   ]
+  },
+  {
+   "company": "Cliqq AI",
+   "company_id": "c02272",
+   "ats": "html",
+   "host": "cliqqai.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Donatekart",
+   "company_id": "c02365",
+   "ats": "html",
+   "host": "www.donatekart.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_403",
+   "last_success_utc": "2026-12-26T02:46:05.604508+00:00",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "company": "FirstCry",
+   "company_id": "c02468",
+   "ats": "html",
+   "host": "www.firstcry.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "TimeoutError",
+   "last_success_utc": "2026-12-26T02:46:05.604508+00:00",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": [
+    0,
+    0
+   ]
+  },
+  {
+   "company": "GroMo",
+   "company_id": "c02552",
+   "ats": "zoho",
+   "host": "gromo.zohorecruit.in",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "HashedIn",
+   "company_id": "c02572",
+   "ats": "html",
+   "host": "hashedin.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_403",
+   "last_success_utc": "2026-12-26T02:46:05.604508+00:00",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": [
+    0
+   ]
+  },
+  {
+   "company": "HealthAsyst",
+   "company_id": "c02578",
+   "ats": "keka",
+   "host": "healthasyst.keka.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "2026-12-26T02:46:05.604508+00:00",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
    "recent_job_counts": [
     0,
     0,
@@ -104,51 +1747,1481 @@
    ]
   },
   {
-   "company": "Netmeds",
-   "company_id": "c02842",
-   "ats": "html",
-   "host": "netmeds.darwinbox.in",
+   "company": "Increff",
+   "company_id": "c02618",
+   "ats": "zoho",
+   "host": "increff.zohorecruit.in",
    "reason": "failing",
    "consecutive_failures": 3,
-   "last_error": "URLError",
-   "last_success_utc": "2026-12-25T02:54:18.327074+00:00",
-   "broken_since": "2026-12-28T02:40:25.119033+00:00",
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Infilect",
+   "company_id": "c02630",
+   "ats": "keka",
+   "host": "infilect.keka.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Inshorts",
+   "company_id": "c02642",
+   "ats": "zoho",
+   "host": "inshorts.zohorecruit.in",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Intangles",
+   "company_id": "c02646",
+   "ats": "keka",
+   "host": "intangles.keka.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "MiHup",
+   "company_id": "c02790",
+   "ats": "keka",
+   "host": "mihup.keka.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "RENEE Cosmetics",
+   "company_id": "c03038",
+   "ats": "keka",
+   "host": "reneecosmetics.keka.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Ripik.AI",
+   "company_id": "c03051",
+   "ats": "keka",
+   "host": "ripiktechnologyprivatelimited.keka.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Tricog Health",
+   "company_id": "c03233",
+   "ats": "zoho",
+   "host": "tricog.zohorecruit.in",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Uni Cards",
+   "company_id": "c03255",
+   "ats": "keka",
+   "host": "unirewards.keka.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Vecmocon Technologies",
+   "company_id": "c03282",
+   "ats": "keka",
+   "host": "vecmocon.keka.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "WebEngage",
+   "company_id": "c03319",
+   "ats": "html",
+   "host": "webengage.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_403",
+   "last_success_utc": "2026-12-26T02:46:05.604508+00:00",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
    "recent_job_counts": [
-    0,
-    0,
-    0,
-    0,
     0
    ]
   },
   {
-   "company": "Rebel Foods",
-   "company_id": "c03021",
-   "ats": "html",
-   "host": "rebelfoods.darwinbox.in",
+   "company": "22by7 Solutions",
+   "company_id": "c03403",
+   "ats": "zoho",
+   "host": "22by7.zohorecruit.in",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "AgNext",
+   "company_id": "c03492",
+   "ats": "keka",
+   "host": "agnext.keka.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Andersen Inc.",
+   "company_id": "c03580",
+   "ats": "icims",
+   "host": "careersexp-andersentax.icims.com",
    "reason": "failing",
    "consecutive_failures": 3,
    "last_error": "URLError",
-   "last_success_utc": "2026-12-25T02:54:18.327074+00:00",
-   "broken_since": "2026-12-28T02:40:25.119033+00:00",
-   "recent_job_counts": [
-    0,
-    0,
-    0,
-    0,
-    0
-   ]
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "AppTweak",
+   "company_id": "c03644",
+   "ats": "recruitee",
+   "host": "careers-analytics.recruitee.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_403",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Aurum Analytica",
+   "company_id": "c03718",
+   "ats": "keka",
+   "host": "aurumanalytica.keka.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Botsync",
+   "company_id": "c03901",
+   "ats": "workable",
+   "host": "apply.workable.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_400",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "ByteAlly",
+   "company_id": "c03943",
+   "ats": "zoho",
+   "host": "byteally.zohorecruit.in",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Cateina Technologies Pvt Ltd",
+   "company_id": "c03982",
+   "ats": "keka",
+   "host": "cateina.keka.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Clirnet Services Pvt Ltd",
+   "company_id": "c04053",
+   "ats": "keka",
+   "host": "clirnet.keka.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Cloudnow Technologies",
+   "company_id": "c04066",
+   "ats": "zoho",
+   "host": "cloudnowtech.zohorecruit.in",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Codewinglet Private Limited",
+   "company_id": "c04117",
+   "ats": "keka",
+   "host": "codewinglet.keka.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Codvoai",
+   "company_id": "c04131",
+   "ats": "freshteam",
+   "host": "codvo-team.freshteam.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "bad_json",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "ConnectedH",
+   "company_id": "c04167",
+   "ats": "html",
+   "host": "connectedh.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Discover Dollar Technologies Private Limited",
+   "company_id": "c04388",
+   "ats": "keka",
+   "host": "discoverdollar.keka.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Ecosmob Technologies Pvt. Ltd.",
+   "company_id": "c04456",
+   "ats": "keka",
+   "host": "ecosmob.keka.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Faclon Labs",
+   "company_id": "c04625",
+   "ats": "keka",
+   "host": "flpl.keka.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "FieldAssist",
+   "company_id": "c04653",
+   "ats": "freshteam",
+   "host": "flick2know.freshteam.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "bad_json",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Foxberry Technologies Pvt Ltd",
+   "company_id": "c04727",
+   "ats": "icims",
+   "host": "ukcareers-msci.icims.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "URLError",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Infosec Ventures",
+   "company_id": "c05092",
+   "ats": "zoho",
+   "host": "infosecventures.zohorecruit.in",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Inspirelabs Pvt Ltd (GrabOn)",
+   "company_id": "c05131",
+   "ats": "keka",
+   "host": "infinitemode.keka.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Insurity Solutions India Private Limited",
+   "company_id": "c05141",
+   "ats": "greenhouse",
+   "host": "boards-api.greenhouse.io",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Jeavio India Pvt Ltd",
+   "company_id": "c05229",
+   "ats": "zoho",
+   "host": "jeavio.zohorecruit.in",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "KDK Softwares",
+   "company_id": "c05296",
+   "ats": "zoho",
+   "host": "kdksoftware.zohorecruit.in",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Koantek",
+   "company_id": "c05344",
+   "ats": "zoho",
+   "host": "koantek.zohorecruit.in",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Konverge AI",
+   "company_id": "c05354",
+   "ats": "keka",
+   "host": "konvergeai.keka.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Kriyadocs",
+   "company_id": "c05372",
+   "ats": "keka",
+   "host": "kriyadocs.keka.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "LenDenClub",
+   "company_id": "c05420",
+   "ats": "keka",
+   "host": "lendenclub.keka.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Matellio Inc",
+   "company_id": "c05531",
+   "ats": "keka",
+   "host": "matellio.keka.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "mavQ",
+   "company_id": "c05539",
+   "ats": "zoho",
+   "host": "mavq.zohorecruit.in",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Mobolutions",
+   "company_id": "c05644",
+   "ats": "zoho",
+   "host": "mobolutions.zohorecruit.in",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "MyOperator",
+   "company_id": "c05694",
+   "ats": "zoho",
+   "host": "voicetree.zohorecruit.in",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "NicheSoft",
+   "company_id": "c05800",
+   "ats": "zoho",
+   "host": "nichesoft.zohorecruit.in",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Nomiso",
+   "company_id": "c05825",
+   "ats": "greenhouse",
+   "host": "boards-api.greenhouse.io",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "raw engineering",
+   "company_id": "c06267",
+   "ats": "keka",
+   "host": "surfboard.keka.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Saneforce",
+   "company_id": "c06414",
+   "ats": "keka",
+   "host": "saneforce.keka.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "ShortPoint",
+   "company_id": "c06515",
+   "ats": "recruitee",
+   "host": "careers-analytics.recruitee.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_403",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Spektra Systems",
+   "company_id": "c06644",
+   "ats": "zoho",
+   "host": "spektrasystems.zohorecruit.in",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Squareshift Technologies",
+   "company_id": "c06674",
+   "ats": "zoho",
+   "host": "squareshift.zohorecruit.in",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "StyloPAY",
+   "company_id": "c06735",
+   "ats": "zoho",
+   "host": "stylopay.zohorecruit.in",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Tars",
+   "company_id": "c06831",
+   "ats": "zoho",
+   "host": "hellotars.zohorecruit.in",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Tealfeed",
+   "company_id": "c06839",
+   "ats": "freshteam",
+   "host": "tealfeed.freshteam.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "bad_json",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "TopGrep Tech Private Limited",
+   "company_id": "c07019",
+   "ats": "zoho",
+   "host": "topgrep.zohorecruit.in",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "xlnc technologies",
+   "company_id": "c07412",
+   "ats": "zoho",
+   "host": "xlncacademy.zohorecruit.in",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Zehntech Technologies Pvt Ltd",
+   "company_id": "c07456",
+   "ats": "keka",
+   "host": "zehntech.keka.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Zentrades",
+   "company_id": "c07468",
+   "ats": "freshteam",
+   "host": "zentrades.freshteam.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "bad_json",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "ZestMoney",
+   "company_id": "c07476",
+   "ats": "freshteam",
+   "host": "zestmoney-1628938701122.freshteam.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "bad_json",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
   }
  ],
  "recovered": [],
  "broken": [
+  {
+   "company": "adidas",
+   "company_id": "c00031",
+   "ats": "successfactors",
+   "host": "career5.successfactors.eu",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Advanced Energy",
+   "company_id": "c00038",
+   "ats": "successfactors",
+   "host": "career4.successfactors.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Alcatel Lucent Enterprise",
+   "company_id": "c00063",
+   "ats": "successfactors",
+   "host": "career5.successfactors.eu",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "American Airlines",
+   "company_id": "c00096",
+   "ats": "successfactors",
+   "host": "career4.successfactors.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Ametek",
+   "company_id": "c00100",
+   "ats": "successfactors",
+   "host": "career4.successfactors.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "AML Rightsource",
+   "company_id": "c00104",
+   "ats": "workday",
+   "host": "amlrightsource.wd1.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Amway",
+   "company_id": "c00110",
+   "ats": "successfactors",
+   "host": "career4.successfactors.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "ApplyBoard",
+   "company_id": "c00144",
+   "ats": "workday",
+   "host": "applyboard.wd3.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "ArisGlobal",
+   "company_id": "c00168",
+   "ats": "successfactors",
+   "host": "career10.successfactors.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Aristocrat",
+   "company_id": "c00170",
+   "ats": "workday",
+   "host": "aristocrat.wd3.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Atlas Copco",
+   "company_id": "c00197",
+   "ats": "successfactors",
+   "host": "career5.successfactors.eu",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Atlassian",
+   "company_id": "c00198",
+   "ats": "icims",
+   "host": "statuspage.icims.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Avaya",
+   "company_id": "c00216",
+   "ats": "successfactors",
+   "host": "career5.successfactors.eu",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Axalta",
+   "company_id": "c00224",
+   "ats": "workday",
+   "host": "axalta.wd1.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Ball Corporation",
+   "company_id": "c00237",
+   "ats": "successfactors",
+   "host": "career4.successfactors.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Barco",
+   "company_id": "c00242",
+   "ats": "successfactors",
+   "host": "career5.successfactors.eu",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Barry Callebaut",
+   "company_id": "c00244",
+   "ats": "successfactors",
+   "host": "career5.successfactors.eu",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "BASF",
+   "company_id": "c00246",
+   "ats": "successfactors",
+   "host": "career5.successfactors.eu",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Belden",
+   "company_id": "c00261",
+   "ats": "successfactors",
+   "host": "career4.successfactors.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Berkadia",
+   "company_id": "c00263",
+   "ats": "greenhouse",
+   "host": "boards-api.greenhouse.io",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Brambles",
+   "company_id": "c00317",
+   "ats": "workday",
+   "host": "brambles.wd5.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Bruker",
+   "company_id": "c00334",
+   "ats": "icims",
+   "host": "englishcareers-bruker.icims.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "URLError",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Burckhardt Compression",
+   "company_id": "c00339",
+   "ats": "successfactors",
+   "host": "career2.successfactors.eu",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "BURNDY (Hubbell)",
+   "company_id": "c00340",
+   "ats": "successfactors",
+   "host": "career4.successfactors.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "C.H. Robinson",
+   "company_id": "c00345",
+   "ats": "workday",
+   "host": "chrobinson.wd5.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Cardlytics",
+   "company_id": "c00361",
+   "ats": "workday",
+   "host": "cardlytics.wd5.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Carrier",
+   "company_id": "c00372",
+   "ats": "workday",
+   "host": "carrier.wd5.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Catalyst Brands",
+   "company_id": "c00377",
+   "ats": "icims",
+   "host": "careers-catalystbrand.icims.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "URLError",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "CIBC",
+   "company_id": "c00417",
+   "ats": "workday",
+   "host": "cibc.wd3.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Claas",
+   "company_id": "c00430",
+   "ats": "successfactors",
+   "host": "career2.successfactors.eu",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Clariant",
+   "company_id": "c00432",
+   "ats": "successfactors",
+   "host": "career2.successfactors.eu",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Colgate-Palmolive",
+   "company_id": "c00454",
+   "ats": "successfactors",
+   "host": "career4.successfactors.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Columbia Sportswear Company",
+   "company_id": "c00460",
+   "ats": "workday",
+   "host": "columbiasportswearcompany.wd5.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Corpay",
+   "company_id": "c00487",
+   "ats": "workday",
+   "host": "corpay.wd103.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "CSG International",
+   "company_id": "c00514",
+   "ats": "workday",
+   "host": "csgi.wd5.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Dalet",
+   "company_id": "c00533",
+   "ats": "breezy",
+   "host": "assets-cdn.breezy.hr",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "bad_json",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Danfoss",
+   "company_id": "c00537",
+   "ats": "successfactors",
+   "host": "career2.successfactors.eu",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "DFE Pharma",
+   "company_id": "c00587",
+   "ats": "successfactors",
+   "host": "career2.successfactors.eu",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Diageo",
+   "company_id": "c00589",
+   "ats": "workday",
+   "host": "diageo.wd3.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Dick's Sporting Goods",
+   "company_id": "c00593",
+   "ats": "workday",
+   "host": "dickssportinggoods.wd1.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Eastman",
+   "company_id": "c00634",
+   "ats": "successfactors",
+   "host": "career4.successfactors.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Edrington",
+   "company_id": "c00645",
+   "ats": "successfactors",
+   "host": "career5.successfactors.eu",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Epicor",
+   "company_id": "c00697",
+   "ats": "workday",
+   "host": "epicorsoftware.wd5.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Eurobank",
+   "company_id": "c00720",
+   "ats": "successfactors",
+   "host": "career2.successfactors.eu",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "FedEx",
+   "company_id": "c00755",
+   "ats": "workday",
+   "host": "fedex.wd1.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Ferguson",
+   "company_id": "c00756",
+   "ats": "workday",
+   "host": "ferguson.wd1.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Festo",
+   "company_id": "c00758",
+   "ats": "successfactors",
+   "host": "career5.successfactors.eu",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Fidelity National Financial",
+   "company_id": "c00767",
+   "ats": "workday",
+   "host": "fntg.wd5.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Fisker",
+   "company_id": "c00780",
+   "ats": "workday",
+   "host": "fisker.wd1.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_422",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Flexera",
+   "company_id": "c00784",
+   "ats": "workday",
+   "host": "flexerasoftware.wd1.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "FlexTrade",
+   "company_id": "c00785",
+   "ats": "recruitee",
+   "host": "careers-analytics.recruitee.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_403",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Gates Corporation",
+   "company_id": "c00835",
+   "ats": "successfactors",
+   "host": "career8.successfactors.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Geberit",
+   "company_id": "c00840",
+   "ats": "successfactors",
+   "host": "career2.successfactors.eu",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Genesys",
+   "company_id": "c00848",
+   "ats": "workday",
+   "host": "genesys.wd1.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Giesecke+Devrient",
+   "company_id": "c00861",
+   "ats": "successfactors",
+   "host": "career5.successfactors.eu",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "GitHub",
+   "company_id": "c00865",
+   "ats": "icims",
+   "host": "statuspage.icims.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "GKN Aerospace",
+   "company_id": "c00868",
+   "ats": "successfactors",
+   "host": "career2.successfactors.eu",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Granicus",
+   "company_id": "c00888",
+   "ats": "icims",
+   "host": "careers-granicus.icims.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "URLError",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Harvard Business Publishing",
+   "company_id": "c00926",
+   "ats": "workday",
+   "host": "hbpublishing.wd1.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "HealthEdge",
+   "company_id": "c00933",
+   "ats": "icims",
+   "host": "careers-healthedge.icims.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "URLError",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Hillenbrand",
+   "company_id": "c00950",
+   "ats": "workday",
+   "host": "hillenbrand.wd3.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Hollister Incorporated",
+   "company_id": "c00961",
+   "ats": "successfactors",
+   "host": "career4.successfactors.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Hyland",
+   "company_id": "c00983",
+   "ats": "icims",
+   "host": "careers-hyland.icims.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "URLError",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "iBase-t",
+   "company_id": "c00990",
+   "ats": "keka",
+   "host": "ibaset.keka.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "iCIMS",
+   "company_id": "c00995",
+   "ats": "icims",
+   "host": "cdn31.icims.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "URLError",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
   {
    "company": "ICON plc",
    "company_id": "c00996",
    "ats": "ashby",
    "host": "api.ashbyhq.com",
    "reason": "failing",
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "http_404",
    "last_success_utc": "2026-12-24T03:00:27.534921+00:00",
    "broken_since": "2026-12-27T02:16:01.289807+00:00",
@@ -161,15 +3234,789 @@
    ]
   },
   {
+   "company": "IDEMIA",
+   "company_id": "c00999",
+   "ats": "icims",
+   "host": "uscareers-idemia.icims.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "URLError",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Innovaccer",
+   "company_id": "c01029",
+   "ats": "workable",
+   "host": "apply.workable.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_400",
+   "last_success_utc": "2026-12-26T02:46:05.604508+00:00",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "company": "Intact Financial Corporation",
+   "company_id": "c01037",
+   "ats": "workday",
+   "host": "intactfc.wd3.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Intel",
+   "company_id": "c01040",
+   "ats": "workday",
+   "host": "intel.wd1.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Kellanova",
+   "company_id": "c01116",
+   "ats": "successfactors",
+   "host": "career4.successfactors.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Kemin Industries",
+   "company_id": "c01117",
+   "ats": "icims",
+   "host": "careers-kemin.icims.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "URLError",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Knorr-Bremse",
+   "company_id": "c01135",
+   "ats": "successfactors",
+   "host": "career5.successfactors.eu",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Kone",
+   "company_id": "c01141",
+   "ats": "workday",
+   "host": "kone.wd3.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Landis+Gyr",
+   "company_id": "c01160",
+   "ats": "successfactors",
+   "host": "career5.successfactors.eu",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Lennox",
+   "company_id": "c01172",
+   "ats": "icims",
+   "host": "globalcareers-lennox.icims.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "URLError",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Liberty Mutual",
+   "company_id": "c01177",
+   "ats": "icims",
+   "host": "internal-libertymutual.icims.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "URLError",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Lloyds Banking Group",
+   "company_id": "c01192",
+   "ats": "workday",
+   "host": "lbg.wd3.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Logitech",
+   "company_id": "c01194",
+   "ats": "workday",
+   "host": "logitech.wd5.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Lubrizol",
+   "company_id": "c01203",
+   "ats": "successfactors",
+   "host": "career4.successfactors.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Mahle",
+   "company_id": "c01215",
+   "ats": "successfactors",
+   "host": "career5.successfactors.eu",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "MaxLinear",
+   "company_id": "c01239",
+   "ats": "icims",
+   "host": "careersus-maxlinear.icims.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "URLError",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Mediaocean",
+   "company_id": "c01251",
+   "ats": "successfactors",
+   "host": "career8.successfactors.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Methode Electronics",
+   "company_id": "c01268",
+   "ats": "workday",
+   "host": "methode.wd5.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "MULTIVAC Group",
+   "company_id": "c01322",
+   "ats": "successfactors",
+   "host": "career5.successfactors.eu",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "NCR Atleos",
+   "company_id": "c01341",
+   "ats": "workday",
+   "host": "ncratleos.wd1.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Nike",
+   "company_id": "c01374",
+   "ats": "workday",
+   "host": "nike.wd1.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Nomura",
+   "company_id": "c01379",
+   "ats": "successfactors",
+   "host": "career4.successfactors.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "NVIDIA",
+   "company_id": "c01396",
+   "ats": "workday",
+   "host": "nvidia.wd5.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Olam",
+   "company_id": "c01412",
+   "ats": "successfactors",
+   "host": "career10.successfactors.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Orica",
+   "company_id": "c01441",
+   "ats": "successfactors",
+   "host": "career4.successfactors.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "PACCAR",
+   "company_id": "c01452",
+   "ats": "successfactors",
+   "host": "career5.successfactors.eu",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Pernod Ricard",
+   "company_id": "c01481",
+   "ats": "workday",
+   "host": "pernodricard.wd3.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Pinkerton",
+   "company_id": "c01493",
+   "ats": "icims",
+   "host": "uscareers-pinkerton.icims.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "URLError",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "PowerSchool",
+   "company_id": "c01509",
+   "ats": "icims",
+   "host": "careers-powerschool.icims.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "URLError",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Rambus",
+   "company_id": "c01555",
+   "ats": "icims",
+   "host": "careers-rambus.icims.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "URLError",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "RealPage",
+   "company_id": "c01558",
+   "ats": "icims",
+   "host": "careers-realpagepms.icims.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "URLError",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Riverbed Technology",
+   "company_id": "c01589",
+   "ats": "icims",
+   "host": "careers-riverbed.icims.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "URLError",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "SafeSend",
+   "company_id": "c01619",
+   "ats": "greenhouse",
+   "host": "boards-api.greenhouse.io",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Sandvik",
+   "company_id": "c01635",
+   "ats": "workday",
+   "host": "sandvik.wd3.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Schaeffler",
+   "company_id": "c01648",
+   "ats": "successfactors",
+   "host": "career5.successfactors.eu",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Schindler",
+   "company_id": "c01649",
+   "ats": "successfactors",
+   "host": "career5.successfactors.eu",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Scholastic",
+   "company_id": "c01652",
+   "ats": "workday",
+   "host": "scholastic.wd5.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "SiFive",
+   "company_id": "c01682",
+   "ats": "workday",
+   "host": "sifive.wd1.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "SmartDrive Systems",
+   "company_id": "c01706",
+   "ats": "workday",
+   "host": "solera.wd5.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Soroco",
+   "company_id": "c01731",
+   "ats": "zoho",
+   "host": "soroco.zohorecruit.in",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "SOTI",
+   "company_id": "c01732",
+   "ats": "workday",
+   "host": "soti.wd3.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Stryker",
+   "company_id": "c01763",
+   "ats": "workday",
+   "host": "stryker.wd1.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "symplr",
+   "company_id": "c01781",
+   "ats": "icims",
+   "host": "careers-symplr.icims.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "URLError",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Synchronoss",
+   "company_id": "c01787",
+   "ats": "icims",
+   "host": "careers-synchronoss.icims.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "URLError",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "TE Connectivity",
+   "company_id": "c01805",
+   "ats": "successfactors",
+   "host": "career8.successfactors.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Telstra",
+   "company_id": "c01819",
+   "ats": "workday",
+   "host": "telstra.wd3.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Tenerity",
+   "company_id": "c01821",
+   "ats": "icims",
+   "host": "uscareers-tenerity.icims.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "URLError",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Terumo Medical Corporation",
+   "company_id": "c01829",
+   "ats": "successfactors",
+   "host": "career4.successfactors.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "The Standard",
+   "company_id": "c01841",
+   "ats": "workday",
+   "host": "standard.wd1.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
    "company": "ThoughtSpot",
    "company_id": "c01851",
    "ats": "html",
    "host": "www.thoughtspot.com",
    "reason": "failing",
-   "consecutive_failures": 9,
+   "consecutive_failures": 10,
    "last_error": "http_500",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Thyssenkrupp",
+   "company_id": "c01852",
+   "ats": "workday",
+   "host": "steeleurope.wd3.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Timken",
+   "company_id": "c01857",
+   "ats": "successfactors",
+   "host": "career8.successfactors.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Trellix",
+   "company_id": "c01886",
+   "ats": "workday",
+   "host": "trellix.wd1.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Tyson Foods",
+   "company_id": "c01900",
+   "ats": "workday",
+   "host": "tysonfoods.wd5.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Unisys",
+   "company_id": "c01912",
+   "ats": "workday",
+   "host": "unisys.wd5.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Vestas",
+   "company_id": "c01945",
+   "ats": "successfactors",
+   "host": "career5.successfactors.eu",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "VistaPrint",
+   "company_id": "c01956",
+   "ats": "successfactors",
+   "host": "career4.successfactors.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Visualfabriq",
+   "company_id": "c01958",
+   "ats": "recruitee",
+   "host": "careers-analytics.recruitee.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_403",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Waters",
+   "company_id": "c01977",
+   "ats": "icims",
+   "host": "uscareers-waters.icims.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "URLError",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "WCG Clinical",
+   "company_id": "c01981",
+   "ats": "icims",
+   "host": "careers-wcgclinical.icims.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "URLError",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Webasto",
+   "company_id": "c01983",
+   "ats": "successfactors",
+   "host": "career5.successfactors.eu",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Wolters Kluwer",
+   "company_id": "c02007",
+   "ats": "workday",
+   "host": "wk.wd3.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Woodside Global Solutions (WGS)",
+   "company_id": "c02008",
+   "ats": "successfactors",
+   "host": "career10.successfactors.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Yamaha Motor",
+   "company_id": "c02033",
+   "ats": "successfactors",
+   "host": "career5.successfactors.eu",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Zendesk",
+   "company_id": "c02049",
+   "ats": "workday",
+   "host": "zendesk.wd1.myworkdayjobs.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_429",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
    "recent_job_counts": []
   },
   {
@@ -178,7 +4025,7 @@
    "ats": "html",
    "host": "acko.hirexp.com",
    "reason": "failing",
-   "consecutive_failures": 9,
+   "consecutive_failures": 10,
    "last_error": "URLError",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -190,10 +4037,22 @@
    "ats": "html",
    "host": "www.atherenergy.com",
    "reason": "failing",
-   "consecutive_failures": 9,
+   "consecutive_failures": 10,
    "last_error": "http_403",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Awfis",
+   "company_id": "c02159",
+   "ats": "keka",
+   "host": "awfis.keka.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
    "recent_job_counts": []
   },
   {
@@ -202,7 +4061,7 @@
    "ats": "html",
    "host": "www.blackbuck.com",
    "reason": "failing",
-   "consecutive_failures": 9,
+   "consecutive_failures": 10,
    "last_error": "http_404",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -214,11 +4073,37 @@
    "ats": "html",
    "host": "grofers.com",
    "reason": "failing",
-   "consecutive_failures": 9,
+   "consecutive_failures": 10,
    "last_error": "http_403",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
    "recent_job_counts": []
+  },
+  {
+   "company": "BRNDME",
+   "company_id": "c02222",
+   "ats": "keka",
+   "host": "mensa.keka.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "CallHealth",
+   "company_id": "c02233",
+   "ats": "html",
+   "host": "www.callhealth.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_405",
+   "last_success_utc": "2026-12-26T02:46:05.604508+00:00",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": [
+    0
+   ]
   },
   {
    "company": "Capillary Technologies",
@@ -226,7 +4111,7 @@
    "ats": "html",
    "host": "www.capillarytech.com",
    "reason": "failing",
-   "consecutive_failures": 9,
+   "consecutive_failures": 10,
    "last_error": "http_403",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -238,7 +4123,7 @@
    "ats": "html",
    "host": "www.carwale.com",
    "reason": "failing",
-   "consecutive_failures": 5,
+   "consecutive_failures": 6,
    "last_error": "http_403",
    "last_success_utc": "2026-12-23T03:05:14.776138+00:00",
    "broken_since": "2026-12-26T02:46:05.604508+00:00",
@@ -249,6 +4134,18 @@
    ]
   },
   {
+   "company": "Cliqq AI",
+   "company_id": "c02272",
+   "ats": "html",
+   "host": "cliqqai.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
    "company": "Clueso",
    "company_id": "c02277",
    "ats": "ashby",
@@ -256,11 +4153,11 @@
    "reason": "went_empty",
    "consecutive_failures": 0,
    "last_error": "",
-   "last_success_utc": "2026-12-28T02:40:25.119033+00:00",
+   "last_success_utc": "2026-12-29T04:33:39.875565+00:00",
    "broken_since": "2026-12-28T02:40:25.119033+00:00",
    "recent_job_counts": [
     3,
-    3,
+    0,
     0,
     0,
     0
@@ -272,7 +4169,7 @@
    "ats": "html",
    "host": "careers.coindcx.com",
    "reason": "failing",
-   "consecutive_failures": 9,
+   "consecutive_failures": 10,
    "last_error": "http_403",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -284,7 +4181,7 @@
    "ats": "html",
    "host": "credgenics.com",
    "reason": "failing",
-   "consecutive_failures": 9,
+   "consecutive_failures": 10,
    "last_error": "http_404",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -296,7 +4193,7 @@
    "ats": "html",
    "host": "www.credright.com",
    "reason": "failing",
-   "consecutive_failures": 9,
+   "consecutive_failures": 10,
    "last_error": "URLError",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -308,7 +4205,7 @@
    "ats": "html",
    "host": "careers.dailyhunt.com",
    "reason": "failing",
-   "consecutive_failures": 9,
+   "consecutive_failures": 10,
    "last_error": "URLError",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -320,7 +4217,7 @@
    "ats": "html",
    "host": "www.dealshare.in",
    "reason": "failing",
-   "consecutive_failures": 9,
+   "consecutive_failures": 10,
    "last_error": "http_403",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -332,11 +4229,27 @@
    "ats": "lever",
    "host": "api.lever.co",
    "reason": "failing",
-   "consecutive_failures": 9,
+   "consecutive_failures": 10,
    "last_error": "http_404",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
    "recent_job_counts": []
+  },
+  {
+   "company": "Donatekart",
+   "company_id": "c02365",
+   "ats": "html",
+   "host": "www.donatekart.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_403",
+   "last_success_utc": "2026-12-26T02:46:05.604508+00:00",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": [
+    0,
+    0,
+    0
+   ]
   },
   {
    "company": "Dunzo",
@@ -344,7 +4257,7 @@
    "ats": "html",
    "host": "www.dunzo.com",
    "reason": "failing",
-   "consecutive_failures": 9,
+   "consecutive_failures": 10,
    "last_error": "URLError",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -356,11 +4269,26 @@
    "ats": "html",
    "host": "www.embibe.com",
    "reason": "failing",
-   "consecutive_failures": 9,
+   "consecutive_failures": 10,
    "last_error": "http_404",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
    "recent_job_counts": []
+  },
+  {
+   "company": "FirstCry",
+   "company_id": "c02468",
+   "ats": "html",
+   "host": "www.firstcry.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "TimeoutError",
+   "last_success_utc": "2026-12-26T02:46:05.604508+00:00",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": [
+    0,
+    0
+   ]
   },
   {
    "company": "Fresh Bus",
@@ -368,7 +4296,7 @@
    "ats": "html",
    "host": "freshbus.com",
    "reason": "failing",
-   "consecutive_failures": 9,
+   "consecutive_failures": 10,
    "last_error": "http_404",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -380,7 +4308,7 @@
    "ats": "html",
    "host": "www.freshtohome.com",
    "reason": "failing",
-   "consecutive_failures": 9,
+   "consecutive_failures": 10,
    "last_error": "http_404",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -392,7 +4320,7 @@
    "ats": "html",
    "host": "frontlines.in",
    "reason": "failing",
-   "consecutive_failures": 9,
+   "consecutive_failures": 10,
    "last_error": "URLError",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -404,7 +4332,7 @@
    "ats": "html",
    "host": "jobs.furlenco.com",
    "reason": "failing",
-   "consecutive_failures": 9,
+   "consecutive_failures": 10,
    "last_error": "http_503",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -416,11 +4344,55 @@
    "ats": "html",
    "host": "www.godigit.com",
    "reason": "failing",
-   "consecutive_failures": 9,
+   "consecutive_failures": 10,
    "last_error": "http_403",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
    "recent_job_counts": []
+  },
+  {
+   "company": "GroMo",
+   "company_id": "c02552",
+   "ats": "zoho",
+   "host": "gromo.zohorecruit.in",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "HashedIn",
+   "company_id": "c02572",
+   "ats": "html",
+   "host": "hashedin.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_403",
+   "last_success_utc": "2026-12-26T02:46:05.604508+00:00",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": [
+    0
+   ]
+  },
+  {
+   "company": "HealthAsyst",
+   "company_id": "c02578",
+   "ats": "keka",
+   "host": "healthasyst.keka.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "2026-12-26T02:46:05.604508+00:00",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
   },
   {
    "company": "ideaForge",
@@ -428,10 +4400,34 @@
    "ats": "html",
    "host": "www.ideaforge.co.in",
    "reason": "failing",
-   "consecutive_failures": 9,
+   "consecutive_failures": 10,
    "last_error": "URLError",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Increff",
+   "company_id": "c02618",
+   "ats": "zoho",
+   "host": "increff.zohorecruit.in",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Infilect",
+   "company_id": "c02630",
+   "ats": "keka",
+   "host": "infilect.keka.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
    "recent_job_counts": []
   },
   {
@@ -440,7 +4436,7 @@
    "ats": "html",
    "host": "infinitylearn.com",
    "reason": "failing",
-   "consecutive_failures": 9,
+   "consecutive_failures": 10,
    "last_error": "http_404",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -452,10 +4448,34 @@
    "ats": "html",
    "host": "careers.infra.market",
    "reason": "failing",
-   "consecutive_failures": 9,
+   "consecutive_failures": 10,
    "last_error": "URLError",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Inshorts",
+   "company_id": "c02642",
+   "ats": "zoho",
+   "host": "inshorts.zohorecruit.in",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Intangles",
+   "company_id": "c02646",
+   "ats": "keka",
+   "host": "intangles.keka.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
    "recent_job_counts": []
   },
   {
@@ -464,7 +4484,7 @@
    "ats": "html",
    "host": "jobs.lever.co",
    "reason": "failing",
-   "consecutive_failures": 9,
+   "consecutive_failures": 10,
    "last_error": "http_404",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -476,7 +4496,7 @@
    "ats": "html",
    "host": "www.kfintech.com",
    "reason": "failing",
-   "consecutive_failures": 9,
+   "consecutive_failures": 10,
    "last_error": "http_403",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -488,7 +4508,7 @@
    "ats": "html",
    "host": "magicpin.darwinbox.in",
    "reason": "failing",
-   "consecutive_failures": 3,
+   "consecutive_failures": 4,
    "last_error": "URLError",
    "last_success_utc": "2026-12-25T02:54:18.327074+00:00",
    "broken_since": "2026-12-28T02:40:25.119033+00:00",
@@ -506,10 +4526,22 @@
    "ats": "html",
    "host": "marutdrones.com",
    "reason": "failing",
-   "consecutive_failures": 9,
+   "consecutive_failures": 10,
    "last_error": "http_404",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "MiHup",
+   "company_id": "c02790",
+   "ats": "keka",
+   "host": "mihup.keka.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
    "recent_job_counts": []
   },
   {
@@ -518,7 +4550,7 @@
    "ats": "html",
    "host": "moglix.tallite.com",
    "reason": "failing",
-   "consecutive_failures": 9,
+   "consecutive_failures": 10,
    "last_error": "URLError",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -530,7 +4562,7 @@
    "ats": "html",
    "host": "mpl.darwinbox.in",
    "reason": "failing",
-   "consecutive_failures": 4,
+   "consecutive_failures": 5,
    "last_error": "http_403",
    "last_success_utc": "2026-12-24T03:00:27.534921+00:00",
    "broken_since": "2026-12-27T02:16:01.289807+00:00",
@@ -548,7 +4580,7 @@
    "ats": "html",
    "host": "www.nanohealth.in",
    "reason": "failing",
-   "consecutive_failures": 9,
+   "consecutive_failures": 10,
    "last_error": "http_404",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -560,7 +4592,7 @@
    "ats": "html",
    "host": "navi.com",
    "reason": "failing",
-   "consecutive_failures": 9,
+   "consecutive_failures": 10,
    "last_error": "http_403",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -572,7 +4604,7 @@
    "ats": "html",
    "host": "netmeds.darwinbox.in",
    "reason": "failing",
-   "consecutive_failures": 3,
+   "consecutive_failures": 4,
    "last_error": "URLError",
    "last_success_utc": "2026-12-25T02:54:18.327074+00:00",
    "broken_since": "2026-12-28T02:40:25.119033+00:00",
@@ -590,7 +4622,7 @@
    "ats": "html",
    "host": "nurture.farm",
    "reason": "failing",
-   "consecutive_failures": 9,
+   "consecutive_failures": 10,
    "last_error": "http_404",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -602,7 +4634,7 @@
    "ats": "html",
    "host": "careers.ofbusiness.com",
    "reason": "failing",
-   "consecutive_failures": 9,
+   "consecutive_failures": 10,
    "last_error": "http_404",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -614,7 +4646,7 @@
    "ats": "html",
    "host": "www.olacabs.com",
    "reason": "failing",
-   "consecutive_failures": 9,
+   "consecutive_failures": 10,
    "last_error": "http_403",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -626,7 +4658,7 @@
    "ats": "html",
    "host": "ola.skillate.com",
    "reason": "failing",
-   "consecutive_failures": 9,
+   "consecutive_failures": 10,
    "last_error": "URLError",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -638,7 +4670,7 @@
    "ats": "html",
    "host": "oyorooms.careersitemanager.com",
    "reason": "failing",
-   "consecutive_failures": 9,
+   "consecutive_failures": 10,
    "last_error": "URLError",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -650,7 +4682,7 @@
    "ats": "html",
    "host": "parkplus.io",
    "reason": "failing",
-   "consecutive_failures": 9,
+   "consecutive_failures": 10,
    "last_error": "http_404",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -662,7 +4694,7 @@
    "ats": "html",
    "host": "www.paymatrix.in",
    "reason": "failing",
-   "consecutive_failures": 9,
+   "consecutive_failures": 10,
    "last_error": "http_403",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -674,7 +4706,7 @@
    "ats": "html",
    "host": "www.peoplestrong.com",
    "reason": "failing",
-   "consecutive_failures": 9,
+   "consecutive_failures": 10,
    "last_error": "http_503",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -686,7 +4718,7 @@
    "ats": "html",
    "host": "www.playment.io",
    "reason": "failing",
-   "consecutive_failures": 9,
+   "consecutive_failures": 10,
    "last_error": "http_403",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -698,7 +4730,7 @@
    "ats": "html",
    "host": "rebelfoods.darwinbox.in",
    "reason": "failing",
-   "consecutive_failures": 3,
+   "consecutive_failures": 4,
    "last_error": "URLError",
    "last_success_utc": "2026-12-25T02:54:18.327074+00:00",
    "broken_since": "2026-12-28T02:40:25.119033+00:00",
@@ -716,10 +4748,34 @@
    "ats": "html",
    "host": "recykal.com",
    "reason": "failing",
-   "consecutive_failures": 9,
+   "consecutive_failures": 10,
    "last_error": "http_404",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "RENEE Cosmetics",
+   "company_id": "c03038",
+   "ats": "keka",
+   "host": "reneecosmetics.keka.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Ripik.AI",
+   "company_id": "c03051",
+   "ats": "keka",
+   "host": "ripiktechnologyprivatelimited.keka.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
    "recent_job_counts": []
   },
   {
@@ -728,7 +4784,7 @@
    "ats": "html",
    "host": "www.rivigo.com",
    "reason": "failing",
-   "consecutive_failures": 9,
+   "consecutive_failures": 10,
    "last_error": "URLError",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -740,7 +4796,7 @@
    "ats": "html",
    "host": "skyroot.in",
    "reason": "failing",
-   "consecutive_failures": 9,
+   "consecutive_failures": 10,
    "last_error": "http_404",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -752,7 +4808,7 @@
    "ats": "html",
    "host": "www.snapdeal.com",
    "reason": "failing",
-   "consecutive_failures": 9,
+   "consecutive_failures": 10,
    "last_error": "http_403",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -764,7 +4820,7 @@
    "ats": "html",
    "host": "www.getswipe.in",
    "reason": "failing",
-   "consecutive_failures": 9,
+   "consecutive_failures": 10,
    "last_error": "http_404",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -776,10 +4832,22 @@
    "ats": "html",
    "host": "careers.myglamm.com",
    "reason": "failing",
-   "consecutive_failures": 9,
+   "consecutive_failures": 10,
    "last_error": "URLError",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Tricog Health",
+   "company_id": "c03233",
+   "ats": "zoho",
+   "host": "tricog.zohorecruit.in",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
    "recent_job_counts": []
   },
   {
@@ -788,10 +4856,22 @@
    "ats": "html",
    "host": "careers.udaan.com",
    "reason": "failing",
-   "consecutive_failures": 9,
+   "consecutive_failures": 10,
    "last_error": "URLError",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Uni Cards",
+   "company_id": "c03255",
+   "ats": "keka",
+   "host": "unirewards.keka.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
    "recent_job_counts": []
   },
   {
@@ -800,7 +4880,7 @@
    "ats": "html",
    "host": "urbankisaan.com",
    "reason": "failing",
-   "consecutive_failures": 9,
+   "consecutive_failures": 10,
    "last_error": "http_404",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -812,10 +4892,22 @@
    "ats": "html",
    "host": "valuefy-solutions.breezy.hr",
    "reason": "failing",
-   "consecutive_failures": 9,
+   "consecutive_failures": 10,
    "last_error": "http_404",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Vecmocon Technologies",
+   "company_id": "c03282",
+   "ats": "keka",
+   "host": "vecmocon.keka.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
    "recent_job_counts": []
   },
   {
@@ -824,11 +4916,25 @@
    "ats": "html",
    "host": "www.vizury.com",
    "reason": "failing",
-   "consecutive_failures": 9,
+   "consecutive_failures": 10,
    "last_error": "http_403",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
    "recent_job_counts": []
+  },
+  {
+   "company": "WebEngage",
+   "company_id": "c03319",
+   "ats": "html",
+   "host": "webengage.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_403",
+   "last_success_utc": "2026-12-26T02:46:05.604508+00:00",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": [
+    0
+   ]
   },
   {
    "company": "Wehouse",
@@ -836,7 +4942,7 @@
    "ats": "html",
    "host": "www.wehouse.in",
    "reason": "failing",
-   "consecutive_failures": 9,
+   "consecutive_failures": 10,
    "last_error": "http_404",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -848,7 +4954,7 @@
    "ats": "html",
    "host": "jobs.lever.co",
    "reason": "failing",
-   "consecutive_failures": 9,
+   "consecutive_failures": 10,
    "last_error": "http_404",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -860,7 +4966,7 @@
    "ats": "html",
    "host": "www.zepto.team",
    "reason": "failing",
-   "consecutive_failures": 9,
+   "consecutive_failures": 10,
    "last_error": "URLError",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -872,10 +4978,562 @@
    "ats": "html",
    "host": "careers.zivame.com",
    "reason": "failing",
-   "consecutive_failures": 9,
+   "consecutive_failures": 10,
    "last_error": "URLError",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "22by7 Solutions",
+   "company_id": "c03403",
+   "ats": "zoho",
+   "host": "22by7.zohorecruit.in",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "AgNext",
+   "company_id": "c03492",
+   "ats": "keka",
+   "host": "agnext.keka.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Andersen Inc.",
+   "company_id": "c03580",
+   "ats": "icims",
+   "host": "careersexp-andersentax.icims.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "URLError",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "AppTweak",
+   "company_id": "c03644",
+   "ats": "recruitee",
+   "host": "careers-analytics.recruitee.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_403",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Aurum Analytica",
+   "company_id": "c03718",
+   "ats": "keka",
+   "host": "aurumanalytica.keka.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Botsync",
+   "company_id": "c03901",
+   "ats": "workable",
+   "host": "apply.workable.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_400",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "ByteAlly",
+   "company_id": "c03943",
+   "ats": "zoho",
+   "host": "byteally.zohorecruit.in",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Cateina Technologies Pvt Ltd",
+   "company_id": "c03982",
+   "ats": "keka",
+   "host": "cateina.keka.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Clirnet Services Pvt Ltd",
+   "company_id": "c04053",
+   "ats": "keka",
+   "host": "clirnet.keka.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Cloudnow Technologies",
+   "company_id": "c04066",
+   "ats": "zoho",
+   "host": "cloudnowtech.zohorecruit.in",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Codewinglet Private Limited",
+   "company_id": "c04117",
+   "ats": "keka",
+   "host": "codewinglet.keka.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Codvoai",
+   "company_id": "c04131",
+   "ats": "freshteam",
+   "host": "codvo-team.freshteam.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "bad_json",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "ConnectedH",
+   "company_id": "c04167",
+   "ats": "html",
+   "host": "connectedh.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Discover Dollar Technologies Private Limited",
+   "company_id": "c04388",
+   "ats": "keka",
+   "host": "discoverdollar.keka.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Ecosmob Technologies Pvt. Ltd.",
+   "company_id": "c04456",
+   "ats": "keka",
+   "host": "ecosmob.keka.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Faclon Labs",
+   "company_id": "c04625",
+   "ats": "keka",
+   "host": "flpl.keka.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "FieldAssist",
+   "company_id": "c04653",
+   "ats": "freshteam",
+   "host": "flick2know.freshteam.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "bad_json",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Foxberry Technologies Pvt Ltd",
+   "company_id": "c04727",
+   "ats": "icims",
+   "host": "ukcareers-msci.icims.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "URLError",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Infosec Ventures",
+   "company_id": "c05092",
+   "ats": "zoho",
+   "host": "infosecventures.zohorecruit.in",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Inspirelabs Pvt Ltd (GrabOn)",
+   "company_id": "c05131",
+   "ats": "keka",
+   "host": "infinitemode.keka.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Insurity Solutions India Private Limited",
+   "company_id": "c05141",
+   "ats": "greenhouse",
+   "host": "boards-api.greenhouse.io",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Jeavio India Pvt Ltd",
+   "company_id": "c05229",
+   "ats": "zoho",
+   "host": "jeavio.zohorecruit.in",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "KDK Softwares",
+   "company_id": "c05296",
+   "ats": "zoho",
+   "host": "kdksoftware.zohorecruit.in",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Koantek",
+   "company_id": "c05344",
+   "ats": "zoho",
+   "host": "koantek.zohorecruit.in",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Konverge AI",
+   "company_id": "c05354",
+   "ats": "keka",
+   "host": "konvergeai.keka.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Kriyadocs",
+   "company_id": "c05372",
+   "ats": "keka",
+   "host": "kriyadocs.keka.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "LenDenClub",
+   "company_id": "c05420",
+   "ats": "keka",
+   "host": "lendenclub.keka.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Matellio Inc",
+   "company_id": "c05531",
+   "ats": "keka",
+   "host": "matellio.keka.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "mavQ",
+   "company_id": "c05539",
+   "ats": "zoho",
+   "host": "mavq.zohorecruit.in",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Mobolutions",
+   "company_id": "c05644",
+   "ats": "zoho",
+   "host": "mobolutions.zohorecruit.in",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "MyOperator",
+   "company_id": "c05694",
+   "ats": "zoho",
+   "host": "voicetree.zohorecruit.in",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "NicheSoft",
+   "company_id": "c05800",
+   "ats": "zoho",
+   "host": "nichesoft.zohorecruit.in",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Nomiso",
+   "company_id": "c05825",
+   "ats": "greenhouse",
+   "host": "boards-api.greenhouse.io",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_404",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "raw engineering",
+   "company_id": "c06267",
+   "ats": "keka",
+   "host": "surfboard.keka.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Saneforce",
+   "company_id": "c06414",
+   "ats": "keka",
+   "host": "saneforce.keka.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "ShortPoint",
+   "company_id": "c06515",
+   "ats": "recruitee",
+   "host": "careers-analytics.recruitee.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "http_403",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Spektra Systems",
+   "company_id": "c06644",
+   "ats": "zoho",
+   "host": "spektrasystems.zohorecruit.in",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Squareshift Technologies",
+   "company_id": "c06674",
+   "ats": "zoho",
+   "host": "squareshift.zohorecruit.in",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "StyloPAY",
+   "company_id": "c06735",
+   "ats": "zoho",
+   "host": "stylopay.zohorecruit.in",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Tars",
+   "company_id": "c06831",
+   "ats": "zoho",
+   "host": "hellotars.zohorecruit.in",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Tealfeed",
+   "company_id": "c06839",
+   "ats": "freshteam",
+   "host": "tealfeed.freshteam.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "bad_json",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "TopGrep Tech Private Limited",
+   "company_id": "c07019",
+   "ats": "zoho",
+   "host": "topgrep.zohorecruit.in",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "xlnc technologies",
+   "company_id": "c07412",
+   "ats": "zoho",
+   "host": "xlncacademy.zohorecruit.in",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Zehntech Technologies Pvt Ltd",
+   "company_id": "c07456",
+   "ats": "keka",
+   "host": "zehntech.keka.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "no_data",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "Zentrades",
+   "company_id": "c07468",
+   "ats": "freshteam",
+   "host": "zentrades.freshteam.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "bad_json",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
+   "recent_job_counts": []
+  },
+  {
+   "company": "ZestMoney",
+   "company_id": "c07476",
+   "ats": "freshteam",
+   "host": "zestmoney-1628938701122.freshteam.com",
+   "reason": "failing",
+   "consecutive_failures": 3,
+   "last_error": "bad_json",
+   "last_success_utc": "",
+   "broken_since": "2026-12-29T04:33:39.875565+00:00",
    "recent_job_counts": []
   },
   {
@@ -884,7 +5542,7 @@
    "ats": "html",
    "host": "companies.naukri.com",
    "reason": "failing",
-   "consecutive_failures": 9,
+   "consecutive_failures": 10,
    "last_error": "http_404",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -896,7 +5554,7 @@
    "ats": "html",
    "host": "crestdata.ai",
    "reason": "failing",
-   "consecutive_failures": 9,
+   "consecutive_failures": 10,
    "last_error": "http_404",
    "last_success_utc": "",
    "broken_since": "2026-12-22T03:41:31.767534+00:00",
@@ -915,12 +5573,12 @@
    "error": "http_404"
   },
   {
-   "company": "adidas",
+   "company": "Advanced Energy",
    "ats": "successfactors",
    "error": "http_404"
   },
   {
-   "company": "Advanced Energy",
+   "company": "adidas",
    "ats": "successfactors",
    "error": "http_404"
   },
@@ -930,12 +5588,17 @@
    "error": "http_404"
   },
   {
+   "company": "Agilent Technologies",
+   "ats": "workday",
+   "error": "http_429"
+  },
+  {
    "company": "American Airlines",
    "ats": "successfactors",
    "error": "http_404"
   },
   {
-   "company": "Airbus",
+   "company": "Alcon",
    "ats": "workday",
    "error": "http_429"
   },
@@ -945,7 +5608,12 @@
    "error": "http_404"
   },
   {
-   "company": "Altera Digital Health",
+   "company": "Albemarle Corporation",
+   "ats": "workday",
+   "error": "http_429"
+  },
+  {
+   "company": "Allegion",
    "ats": "workday",
    "error": "http_429"
   },
@@ -953,6 +5621,16 @@
    "company": "Amway",
    "ats": "successfactors",
    "error": "http_404"
+  },
+  {
+   "company": "Amadeus",
+   "ats": "workday",
+   "error": "http_429"
+  },
+  {
+   "company": "Amgen",
+   "ats": "workday",
+   "error": "http_429"
   },
   {
    "company": "AML Rightsource",
@@ -990,11 +5668,6 @@
    "error": "http_429"
   },
   {
-   "company": "Avaya",
-   "ats": "successfactors",
-   "error": "http_404"
-  },
-  {
    "company": "Aristocrat",
    "ats": "workday",
    "error": "http_429"
@@ -1005,13 +5678,23 @@
    "error": "http_429"
   },
   {
-   "company": "ATOTECH",
+   "company": "Avaya",
+   "ats": "successfactors",
+   "error": "http_404"
+  },
+  {
+   "company": "Automation Anywhere",
    "ats": "workday",
    "error": "http_429"
   },
   {
    "company": "Ball Corporation",
    "ats": "successfactors",
+   "error": "http_404"
+  },
+  {
+   "company": "Axalta",
+   "ats": "workday",
    "error": "http_404"
   },
   {
@@ -1030,11 +5713,6 @@
    "error": "http_404"
   },
   {
-   "company": "Avalara",
-   "ats": "workday",
-   "error": "http_429"
-  },
-  {
    "company": "Belden",
    "ats": "successfactors",
    "error": "http_404"
@@ -1045,22 +5723,12 @@
    "error": "http_404"
   },
   {
-   "company": "Aviva",
+   "company": "Barclays",
    "ats": "workday",
    "error": "http_429"
   },
   {
-   "company": "Axalta",
-   "ats": "workday",
-   "error": "http_429"
-  },
-  {
-   "company": "Biogen",
-   "ats": "workday",
-   "error": "http_429"
-  },
-  {
-   "company": "BlackBerry",
+   "company": "Becton Dickinson",
    "ats": "workday",
    "error": "http_429"
   },
@@ -1085,7 +5753,7 @@
    "error": "http_429"
   },
   {
-   "company": "Broadridge",
+   "company": "Bristol Myers Squibb",
    "ats": "workday",
    "error": "http_429"
   },
@@ -1105,24 +5773,14 @@
    "error": "URLError"
   },
   {
-   "company": "Cardlytics",
-   "ats": "workday",
-   "error": "http_429"
-  },
-  {
-   "company": "Carelon Global Solutions India",
-   "ats": "workday",
-   "error": "http_429"
-  },
-  {
    "company": "Celestica",
    "ats": "html",
    "error": "URLError"
   },
   {
-   "company": "Chegg",
-   "ats": "html",
-   "error": "http_403"
+   "company": "Cardlytics",
+   "ats": "workday",
+   "error": "http_429"
   },
   {
    "company": "Carrier",
@@ -1140,11 +5798,6 @@
    "error": "http_404"
   },
   {
-   "company": "Castlight Health",
-   "ats": "workday",
-   "error": "http_429"
-  },
-  {
    "company": "Colgate-Palmolive",
    "ats": "successfactors",
    "error": "http_404"
@@ -1155,7 +5808,17 @@
    "error": "http_429"
   },
   {
+   "company": "Colliers",
+   "ats": "workday",
+   "error": "http_429"
+  },
+  {
    "company": "Columbia Sportswear Company",
+   "ats": "workday",
+   "error": "http_429"
+  },
+  {
+   "company": "Corpay",
    "ats": "workday",
    "error": "http_429"
   },
@@ -1165,32 +5828,7 @@
    "error": "bad_json"
   },
   {
-   "company": "Colliers",
-   "ats": "workday",
-   "error": "http_429"
-  },
-  {
    "company": "Danfoss",
-   "ats": "successfactors",
-   "error": "http_404"
-  },
-  {
-   "company": "Corpay",
-   "ats": "workday",
-   "error": "http_429"
-  },
-  {
-   "company": "CrowdStrike",
-   "ats": "workday",
-   "error": "http_429"
-  },
-  {
-   "company": "Crown Holdings",
-   "ats": "workday",
-   "error": "http_429"
-  },
-  {
-   "company": "DFE Pharma",
    "ats": "successfactors",
    "error": "http_404"
   },
@@ -1200,12 +5838,12 @@
    "error": "http_429"
   },
   {
-   "company": "Eastman",
+   "company": "DFE Pharma",
    "ats": "successfactors",
    "error": "http_404"
   },
   {
-   "company": "Edrington",
+   "company": "Eastman",
    "ats": "successfactors",
    "error": "http_404"
   },
@@ -1215,7 +5853,12 @@
    "error": "http_429"
   },
   {
-   "company": "DePuy Synthes",
+   "company": "Edrington",
+   "ats": "successfactors",
+   "error": "http_404"
+  },
+  {
+   "company": "Dick's Sporting Goods",
    "ats": "workday",
    "error": "http_429"
   },
@@ -1225,39 +5868,9 @@
    "error": "http_429"
   },
   {
-   "company": "Dick's Sporting Goods",
-   "ats": "workday",
-   "error": "http_429"
-  },
-  {
    "company": "Eurobank",
    "ats": "successfactors",
    "error": "http_404"
-  },
-  {
-   "company": "EisnerAmper",
-   "ats": "workday",
-   "error": "http_429"
-  },
-  {
-   "company": "Elanco",
-   "ats": "workday",
-   "error": "http_429"
-  },
-  {
-   "company": "Elevance Health",
-   "ats": "workday",
-   "error": "http_429"
-  },
-  {
-   "company": "Festo",
-   "ats": "successfactors",
-   "error": "http_404"
-  },
-  {
-   "company": "Epiq",
-   "ats": "workday",
-   "error": "http_429"
   },
   {
    "company": "Epicor",
@@ -1265,19 +5878,9 @@
    "error": "http_429"
   },
   {
-   "company": "Equinix",
-   "ats": "workday",
-   "error": "http_429"
-  },
-  {
-   "company": "Euronext",
-   "ats": "workday",
-   "error": "http_429"
-  },
-  {
-   "company": "FlexTrade",
-   "ats": "recruitee",
-   "error": "http_403"
+   "company": "Festo",
+   "ats": "successfactors",
+   "error": "http_404"
   },
   {
    "company": "F5",
@@ -1295,12 +5898,27 @@
    "error": "http_429"
   },
   {
+   "company": "FlexTrade",
+   "ats": "recruitee",
+   "error": "http_403"
+  },
+  {
+   "company": "Fisker",
+   "ats": "workday",
+   "error": "http_422"
+  },
+  {
+   "company": "Fidelity International",
+   "ats": "workday",
+   "error": "http_429"
+  },
+  {
    "company": "Fidelity National Financial",
    "ats": "workday",
    "error": "http_429"
   },
   {
-   "company": "Fisker",
+   "company": "Finastra",
    "ats": "workday",
    "error": "http_429"
   },
@@ -1310,14 +5928,14 @@
    "error": "http_429"
   },
   {
+   "company": "Forcepoint",
+   "ats": "workday",
+   "error": "http_429"
+  },
+  {
    "company": "Gates Corporation",
    "ats": "successfactors",
    "error": "http_404"
-  },
-  {
-   "company": "Flowserve",
-   "ats": "workday",
-   "error": "http_429"
   },
   {
    "company": "Geberit",
@@ -1325,14 +5943,14 @@
    "error": "http_404"
   },
   {
-   "company": "Forcepoint",
-   "ats": "workday",
-   "error": "http_429"
-  },
-  {
    "company": "Giesecke+Devrient",
    "ats": "successfactors",
    "error": "http_404"
+  },
+  {
+   "company": "Fresenius Medical Care",
+   "ats": "workday",
+   "error": "http_429"
   },
   {
    "company": "GitHub",
@@ -1340,9 +5958,19 @@
    "error": "http_404"
   },
   {
+   "company": "Fugro",
+   "ats": "workday",
+   "error": "http_429"
+  },
+  {
    "company": "GKN Aerospace",
    "ats": "successfactors",
    "error": "http_404"
+  },
+  {
+   "company": "GE Vernova",
+   "ats": "workday",
+   "error": "http_429"
   },
   {
    "company": "Granicus",
@@ -1350,17 +5978,12 @@
    "error": "URLError"
   },
   {
-   "company": "General Mills",
-   "ats": "workday",
-   "error": "http_429"
-  },
-  {
    "company": "Genesys",
    "ats": "workday",
    "error": "http_429"
   },
   {
-   "company": "Goodyear",
+   "company": "Genworth",
    "ats": "workday",
    "error": "http_429"
   },
@@ -1370,12 +5993,12 @@
    "error": "URLError"
   },
   {
-   "company": "Greystar",
+   "company": "Gilead Sciences",
    "ats": "workday",
    "error": "http_429"
   },
   {
-   "company": "Guidehouse",
+   "company": "Goodyear",
    "ats": "workday",
    "error": "http_429"
   },
@@ -1385,22 +6008,17 @@
    "error": "http_404"
   },
   {
-   "company": "Haleon",
+   "company": "Greif",
    "ats": "workday",
    "error": "http_429"
   },
   {
-   "company": "Harvard Business Publishing",
+   "company": "Greystar",
    "ats": "workday",
    "error": "http_429"
   },
   {
-   "company": "Hempel",
-   "ats": "workday",
-   "error": "http_429"
-  },
-  {
-   "company": "Hillenbrand",
+   "company": "Guidehouse",
    "ats": "workday",
    "error": "http_429"
   },
@@ -1425,9 +6043,19 @@
    "error": "URLError"
   },
   {
+   "company": "Harvard Business Publishing",
+   "ats": "workday",
+   "error": "http_429"
+  },
+  {
    "company": "IDEMIA",
    "ats": "icims",
    "error": "URLError"
+  },
+  {
+   "company": "Hempel",
+   "ats": "workday",
+   "error": "http_429"
   },
   {
    "company": "Innovaccer",
@@ -1435,17 +6063,32 @@
    "error": "http_400"
   },
   {
+   "company": "Hillenbrand",
+   "ats": "workday",
+   "error": "http_429"
+  },
+  {
+   "company": "Huntsman Corporation",
+   "ats": "workday",
+   "error": "http_429"
+  },
+  {
+   "company": "Huron",
+   "ats": "workday",
+   "error": "http_429"
+  },
+  {
    "company": "Hy-Vee",
    "ats": "workday",
    "error": "http_429"
   },
   {
-   "company": "Investcorp",
-   "ats": "html",
-   "error": "URLError"
+   "company": "Ingram Micro",
+   "ats": "workday",
+   "error": "http_429"
   },
   {
-   "company": "Ingram Micro",
+   "company": "Inspire Brands",
    "ats": "workday",
    "error": "http_429"
   },
@@ -1455,9 +6098,9 @@
    "error": "http_429"
   },
   {
-   "company": "Integral Ad Science",
-   "ats": "workday",
-   "error": "http_429"
+   "company": "Kellanova",
+   "ats": "successfactors",
+   "error": "http_404"
   },
   {
    "company": "Intact Financial Corporation",
@@ -1465,9 +6108,9 @@
    "error": "http_429"
   },
   {
-   "company": "JPMorgan Chase",
-   "ats": "oracle",
-   "error": "http_302"
+   "company": "Integral Ad Science",
+   "ats": "workday",
+   "error": "http_429"
   },
   {
    "company": "Intel",
@@ -1475,14 +6118,14 @@
    "error": "http_429"
   },
   {
-   "company": "Kellanova",
-   "ats": "successfactors",
-   "error": "http_404"
-  },
-  {
    "company": "Kemin Industries",
    "ats": "icims",
    "error": "URLError"
+  },
+  {
+   "company": "Invesco",
+   "ats": "workday",
+   "error": "http_429"
   },
   {
    "company": "Knorr-Bremse",
@@ -1490,7 +6133,12 @@
    "error": "http_404"
   },
   {
-   "company": "Kone",
+   "company": "Jabil",
+   "ats": "workday",
+   "error": "http_429"
+  },
+  {
+   "company": "Itron",
    "ats": "workday",
    "error": "http_429"
   },
@@ -1500,7 +6148,12 @@
    "error": "http_404"
   },
   {
-   "company": "Kony",
+   "company": "Johnson Controls",
+   "ats": "workday",
+   "error": "http_429"
+  },
+  {
+   "company": "Johnson Matthey",
    "ats": "workday",
    "error": "http_429"
   },
@@ -1515,8 +6168,8 @@
    "error": "URLError"
   },
   {
-   "company": "Lexmark",
-   "ats": "html",
+   "company": "Kenvue",
+   "ats": "workday",
    "error": "http_429"
   },
   {
@@ -1530,27 +6183,7 @@
    "error": "http_404"
   },
   {
-   "company": "Levi Strauss & Co.",
-   "ats": "workday",
-   "error": "http_429"
-  },
-  {
-   "company": "Logitech",
-   "ats": "workday",
-   "error": "http_429"
-  },
-  {
-   "company": "Lloyds Banking Group",
-   "ats": "workday",
-   "error": "http_429"
-  },
-  {
-   "company": "LSEG (London Stock Exchange Group)",
-   "ats": "workday",
-   "error": "http_429"
-  },
-  {
-   "company": "Manhattan Associates",
+   "company": "Kone",
    "ats": "workday",
    "error": "http_429"
   },
@@ -1565,17 +6198,22 @@
    "error": "http_404"
   },
   {
-   "company": "Marvell Technology",
+   "company": "Levi Strauss & Co.",
    "ats": "workday",
    "error": "http_429"
   },
   {
-   "company": "Mavenir",
+   "company": "Lloyds Banking Group",
    "ats": "workday",
    "error": "http_429"
   },
   {
-   "company": "Medtronic",
+   "company": "Logitech",
+   "ats": "workday",
+   "error": "http_429"
+  },
+  {
+   "company": "Manhattan Associates",
    "ats": "workday",
    "error": "http_429"
   },
@@ -1585,9 +6223,24 @@
    "error": "http_429"
   },
   {
+   "company": "Mr. Cooper",
+   "ats": "phenom",
+   "error": "http_403"
+  },
+  {
    "company": "MULTIVAC Group",
    "ats": "successfactors",
    "error": "http_404"
+  },
+  {
+   "company": "NCR Atleos",
+   "ats": "workday",
+   "error": "http_429"
+  },
+  {
+   "company": "NCR Voyix",
+   "ats": "workday",
+   "error": "http_429"
   },
   {
    "company": "Nomura",
@@ -1595,17 +6248,7 @@
    "error": "http_404"
   },
   {
-   "company": "Monotype",
-   "ats": "workday",
-   "error": "http_429"
-  },
-  {
-   "company": "Nationwide",
-   "ats": "workday",
-   "error": "http_429"
-  },
-  {
-   "company": "NCR Atleos",
+   "company": "Nike",
    "ats": "workday",
    "error": "http_429"
   },
@@ -1615,24 +6258,9 @@
    "error": "http_404"
   },
   {
-   "company": "Netsmart",
-   "ats": "workday",
-   "error": "http_429"
-  },
-  {
-   "company": "Nike",
-   "ats": "workday",
-   "error": "http_429"
-  },
-  {
    "company": "Orica",
    "ats": "successfactors",
    "error": "http_404"
-  },
-  {
-   "company": "Northern Trust",
-   "ats": "workday",
-   "error": "http_429"
   },
   {
    "company": "NVIDIA",
@@ -1645,7 +6273,7 @@
    "error": "http_404"
   },
   {
-   "company": "ORIX",
+   "company": "Otis",
    "ats": "workday",
    "error": "http_429"
   },
@@ -1655,7 +6283,17 @@
    "error": "URLError"
   },
   {
+   "company": "OutSystems",
+   "ats": "workday",
+   "error": "http_429"
+  },
+  {
    "company": "PowerSchool",
+   "ats": "icims",
+   "error": "URLError"
+  },
+  {
+   "company": "Rambus",
    "ats": "icims",
    "error": "URLError"
   },
@@ -1665,9 +6303,9 @@
    "error": "http_429"
   },
   {
-   "company": "Perseus Group",
-   "ats": "workday",
-   "error": "http_429"
+   "company": "RealPage",
+   "ats": "icims",
+   "error": "URLError"
   },
   {
    "company": "Pitney Bowes",
@@ -1675,14 +6313,9 @@
    "error": "http_429"
   },
   {
-   "company": "Rambus",
-   "ats": "icims",
-   "error": "URLError"
-  },
-  {
-   "company": "RealPage",
-   "ats": "icims",
-   "error": "URLError"
+   "company": "ProPharma",
+   "ats": "workday",
+   "error": "http_429"
   },
   {
    "company": "Prudential Financial",
@@ -1705,12 +6338,32 @@
    "error": "URLError"
   },
   {
+   "company": "Rakuten India",
+   "ats": "workday",
+   "error": "http_429"
+  },
+  {
+   "company": "Red Hat",
+   "ats": "workday",
+   "error": "http_429"
+  },
+  {
    "company": "SafeSend",
    "ats": "greenhouse",
    "error": "http_404"
   },
   {
+   "company": "ReliaQuest",
+   "ats": "workday",
+   "error": "http_429"
+  },
+  {
    "company": "Renishaw",
+   "ats": "workday",
+   "error": "http_429"
+  },
+  {
+   "company": "Rimini Street",
    "ats": "workday",
    "error": "http_429"
   },
@@ -1730,17 +6383,7 @@
    "error": "http_404"
   },
   {
-   "company": "SailPoint",
-   "ats": "workday",
-   "error": "http_429"
-  },
-  {
    "company": "Sandvik",
-   "ats": "workday",
-   "error": "http_429"
-  },
-  {
-   "company": "Saxo Bank",
    "ats": "workday",
    "error": "http_429"
   },
@@ -1750,12 +6393,12 @@
    "error": "http_429"
   },
   {
-   "company": "Semtech",
+   "company": "Seco Tools",
    "ats": "workday",
    "error": "http_429"
   },
   {
-   "company": "Sedgwick",
+   "company": "Semtech",
    "ats": "workday",
    "error": "http_429"
   },
@@ -1770,7 +6413,7 @@
    "error": "http_429"
   },
   {
-   "company": "SimCorp",
+   "company": "Skyhigh Security",
    "ats": "workday",
    "error": "http_429"
   },
@@ -1780,27 +6423,27 @@
    "error": "no_data"
   },
   {
-   "company": "Skyhigh Security",
-   "ats": "workday",
-   "error": "http_429"
-  },
-  {
    "company": "SmartDrive Systems",
    "ats": "workday",
    "error": "http_429"
   },
   {
-   "company": "SMEC",
+   "company": "Solventum",
+   "ats": "workday",
+   "error": "http_429"
+  },
+  {
+   "company": "Sonoco",
+   "ats": "workday",
+   "error": "http_429"
+  },
+  {
+   "company": "Sony",
    "ats": "workday",
    "error": "http_429"
   },
   {
    "company": "SOTI",
-   "ats": "workday",
-   "error": "http_429"
-  },
-  {
-   "company": "Sprinklr",
    "ats": "workday",
    "error": "http_429"
   },
@@ -1815,14 +6458,14 @@
    "error": "URLError"
   },
   {
-   "company": "TE Connectivity",
-   "ats": "successfactors",
-   "error": "http_404"
-  },
-  {
    "company": "Stryker",
    "ats": "workday",
    "error": "http_429"
+  },
+  {
+   "company": "TE Connectivity",
+   "ats": "successfactors",
+   "error": "http_404"
   },
   {
    "company": "Tenerity",
@@ -1830,22 +6473,12 @@
    "error": "URLError"
   },
   {
-   "company": "SUSE",
-   "ats": "workday",
-   "error": "http_429"
-  },
-  {
    "company": "Terumo Medical Corporation",
    "ats": "successfactors",
    "error": "http_404"
   },
   {
-   "company": "T-Mobile US",
-   "ats": "workday",
-   "error": "http_429"
-  },
-  {
-   "company": "Telstra",
+   "company": "Target India",
    "ats": "workday",
    "error": "http_429"
   },
@@ -1855,9 +6488,24 @@
    "error": "http_500"
   },
   {
+   "company": "Telstra",
+   "ats": "workday",
+   "error": "http_429"
+  },
+  {
    "company": "Timken",
    "ats": "successfactors",
    "error": "http_404"
+  },
+  {
+   "company": "Terex Corporation",
+   "ats": "workday",
+   "error": "http_429"
+  },
+  {
+   "company": "The Mosaic Company",
+   "ats": "workday",
+   "error": "http_429"
   },
   {
    "company": "The Standard",
@@ -1870,17 +6518,12 @@
    "error": "http_429"
   },
   {
-   "company": "Trafigura",
-   "ats": "workday",
-   "error": "http_429"
-  },
-  {
    "company": "Trellix",
    "ats": "workday",
    "error": "http_429"
   },
   {
-   "company": "Tricentis",
+   "company": "Trimble",
    "ats": "workday",
    "error": "http_429"
   },
@@ -1890,12 +6533,7 @@
    "error": "http_429"
   },
   {
-   "company": "Sandoz",
-   "ats": "html",
-   "error": "http_503"
-  },
-  {
-   "company": "TruBridge",
+   "company": "Tyson Foods",
    "ats": "workday",
    "error": "http_429"
   },
@@ -1905,7 +6543,12 @@
    "error": "http_404"
   },
   {
-   "company": "Tyson Foods",
+   "company": "Unisys",
+   "ats": "workday",
+   "error": "http_429"
+  },
+  {
+   "company": "Valeo",
    "ats": "workday",
    "error": "http_429"
   },
@@ -1915,14 +6558,19 @@
    "error": "http_404"
   },
   {
-   "company": "Unisys",
+   "company": "Visualfabriq",
+   "ats": "recruitee",
+   "error": "http_403"
+  },
+  {
+   "company": "Vanderlande",
    "ats": "workday",
    "error": "http_429"
   },
   {
-   "company": "Visualfabriq",
-   "ats": "recruitee",
-   "error": "http_403"
+   "company": "Varian",
+   "ats": "workday",
+   "error": "http_429"
   },
   {
    "company": "Waters",
@@ -1940,24 +6588,14 @@
    "error": "URLError"
   },
   {
-   "company": "Viatris",
-   "ats": "workday",
-   "error": "http_429"
-  },
-  {
    "company": "Woodside Global Solutions (WGS)",
    "ats": "successfactors",
    "error": "http_404"
   },
   {
-   "company": "Wayfair",
-   "ats": "html",
+   "company": "Viatris",
+   "ats": "workday",
    "error": "http_429"
-  },
-  {
-   "company": "Yamaha Motor",
-   "ats": "successfactors",
-   "error": "http_404"
   },
   {
    "company": "Visa",
@@ -1965,9 +6603,9 @@
    "error": "http_429"
   },
   {
-   "company": "Voya Financial",
-   "ats": "workday",
-   "error": "http_429"
+   "company": "Yamaha Motor",
+   "ats": "successfactors",
+   "error": "http_404"
   },
   {
    "company": "Acko",
@@ -1980,24 +6618,19 @@
    "error": "http_429"
   },
   {
-   "company": "Xylem",
-   "ats": "workday",
-   "error": "http_429"
-  },
-  {
    "company": "Ather Energy",
    "ats": "html",
    "error": "http_403"
   },
   {
-   "company": "Awfis",
-   "ats": "keka",
-   "error": "no_data"
-  },
-  {
    "company": "Zendesk",
    "ats": "workday",
    "error": "http_429"
+  },
+  {
+   "company": "Awfis",
+   "ats": "keka",
+   "error": "no_data"
   },
   {
    "company": "Blinkit",
@@ -2010,6 +6643,11 @@
    "error": "http_404"
   },
   {
+   "company": "Zitro",
+   "ats": "workday",
+   "error": "http_429"
+  },
+  {
    "company": "BRNDME",
    "ats": "keka",
    "error": "no_data"
@@ -2020,14 +6658,14 @@
    "error": "http_403"
   },
   {
-   "company": "CallHealth",
-   "ats": "html",
-   "error": "http_405"
-  },
-  {
    "company": "CarWale",
    "ats": "html",
    "error": "http_403"
+  },
+  {
+   "company": "CallHealth",
+   "ats": "html",
+   "error": "http_405"
   },
   {
    "company": "Cliqq AI",
@@ -2050,14 +6688,14 @@
    "error": "http_403"
   },
   {
-   "company": "Dailyhunt",
-   "ats": "html",
-   "error": "URLError"
-  },
-  {
    "company": "Directi",
    "ats": "lever",
    "error": "http_404"
+  },
+  {
+   "company": "Dailyhunt",
+   "ats": "html",
+   "error": "URLError"
   },
   {
    "company": "Donatekart",
@@ -2065,14 +6703,14 @@
    "error": "http_403"
   },
   {
-   "company": "Chaos Genius",
-   "ats": "workday",
-   "error": "http_429"
-  },
-  {
    "company": "Dunzo",
    "ats": "html",
    "error": "URLError"
+  },
+  {
+   "company": "Chaos Genius",
+   "ats": "workday",
+   "error": "http_429"
   },
   {
    "company": "Embibe",
@@ -2080,12 +6718,12 @@
    "error": "http_404"
   },
   {
-   "company": "Fresh Bus",
+   "company": "FreshToHome",
    "ats": "html",
    "error": "http_404"
   },
   {
-   "company": "FreshToHome",
+   "company": "Fresh Bus",
    "ats": "html",
    "error": "http_404"
   },
@@ -2125,6 +6763,11 @@
    "error": "no_data"
   },
   {
+   "company": "Hotelogix",
+   "ats": "html",
+   "error": "http_307"
+  },
+  {
    "company": "Infinity Learn",
    "ats": "html",
    "error": "http_404"
@@ -2133,6 +6776,11 @@
    "company": "Infilect",
    "ats": "keka",
    "error": "no_data"
+  },
+  {
+   "company": "Fractal Analytics",
+   "ats": "workday",
+   "error": "http_429"
   },
   {
    "company": "Inshorts",
@@ -2161,6 +6809,11 @@
   },
   {
    "company": "Marut Drones",
+   "ats": "html",
+   "error": "http_404"
+  },
+  {
+   "company": "mFilterIt",
    "ats": "html",
    "error": "http_404"
   },
@@ -2240,14 +6893,14 @@
    "error": "http_404"
   },
   {
-   "company": "Rebel Foods",
-   "ats": "html",
-   "error": "URLError"
-  },
-  {
    "company": "RENEE Cosmetics",
    "ats": "keka",
    "error": "no_data"
+  },
+  {
+   "company": "Rebel Foods",
+   "ats": "html",
+   "error": "URLError"
   },
   {
    "company": "Ripik.AI",
@@ -2270,11 +6923,6 @@
    "error": "http_403"
   },
   {
-   "company": "FirstCry",
-   "ats": "html",
-   "error": "TimeoutError"
-  },
-  {
    "company": "Swipe (getswipe)",
    "ats": "html",
    "error": "http_404"
@@ -2290,14 +6938,14 @@
    "error": "URLError"
   },
   {
+   "company": "FirstCry",
+   "ats": "html",
+   "error": "TimeoutError"
+  },
+  {
    "company": "Uni Cards",
    "ats": "keka",
    "error": "no_data"
-  },
-  {
-   "company": "Unstop",
-   "ats": "html",
-   "error": "http_403"
   },
   {
    "company": "UrbanKisaan",
@@ -2310,14 +6958,14 @@
    "error": "http_404"
   },
   {
-   "company": "Vecmocon Technologies",
-   "ats": "keka",
-   "error": "no_data"
-  },
-  {
    "company": "Vizury",
    "ats": "html",
    "error": "http_403"
+  },
+  {
+   "company": "Vecmocon Technologies",
+   "ats": "keka",
+   "error": "no_data"
   },
   {
    "company": "WebEngage",
@@ -2335,7 +6983,7 @@
    "error": "http_404"
   },
   {
-   "company": "ideaForge",
+   "company": "Zepto",
    "ats": "html",
    "error": "URLError"
   },
@@ -2345,17 +6993,12 @@
    "error": "URLError"
   },
   {
-   "company": "Zepto",
-   "ats": "html",
-   "error": "URLError"
-  },
-  {
    "company": "22by7 Solutions",
    "ats": "zoho",
    "error": "no_data"
   },
   {
-   "company": "Infra.Market",
+   "company": "ideaForge",
    "ats": "html",
    "error": "URLError"
   },
@@ -2363,6 +7006,11 @@
    "company": "AgNext",
    "ats": "keka",
    "error": "no_data"
+  },
+  {
+   "company": "Infra.Market",
+   "ats": "html",
+   "error": "URLError"
   },
   {
    "company": "Andersen Inc.",
@@ -2380,14 +7028,14 @@
    "error": "http_403"
   },
   {
-   "company": "ADTRAN",
-   "ats": "workday",
-   "error": "http_429"
-  },
-  {
    "company": "Aurum Analytica",
    "ats": "keka",
    "error": "no_data"
+  },
+  {
+   "company": "Ally Software LLP",
+   "ats": "workday",
+   "error": "http_429"
   },
   {
    "company": "Ola Electric",
@@ -2402,6 +7050,16 @@
   {
    "company": "ByteAlly",
    "ats": "zoho",
+   "error": "no_data"
+  },
+  {
+   "company": "Cateina Technologies Pvt Ltd",
+   "ats": "keka",
+   "error": "no_data"
+  },
+  {
+   "company": "Clirnet Services Pvt Ltd",
+   "ats": "keka",
    "error": "no_data"
   }
  ],

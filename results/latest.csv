@@ -1,26 +1,7 @@
 company,category,tags,title,location,url,ats,posted_at,reason,senior_flag,fit_score,skills_matched,description_read,exp_min,exp_max,experience_fit,salary_text,salary_lpa_min,salary_lpa_max,salary_10lpa_plus
-MoreYeahs,services,,"Kubernetes Consulting Design, run and secure Kubernetes clusters Explore",see posting,https://www.moreyeahs.com/services/cloud-consulting-services/kubernetes-consulting-services/,html,,new_since_last_run,,30,kubernetes,no,,,unknown,,,,unknown
-Netweb Technologies,startup,,Managed Kubernetes,see posting,https://www.netwebindia.com/service/kubernetes-service.php,html,,new_since_last_run,,30,kubernetes,no,,,unknown,,,,unknown
-Netweb Technologies,startup,,Kubernetes,see posting,https://www.netwebindia.com/netweb-solutions.php#Kubernetes,html,,new_since_last_run,,30,kubernetes,no,,,unknown,,,,unknown
-Clovertex,GCC,,"DevOps, CloudOps & FinOps",see posting,https://clovertex.com/devops-cloudops.html,html,,new_since_last_run,,15,,no,,,unknown,,,,unknown
-Alphagrep,product,,Devops Engineer Bangalore,see posting,https://alpha-grep.com/career-opportunity/?jid=6902979002,html,,new_since_last_run,,15,,no,,,unknown,,,,unknown
-Alphagrep,product,,Devops Engineer Bangalore,see posting,https://alpha-grep.com/career-opportunity/?jid=7266949002,html,,new_since_last_run,,15,,no,,,unknown,,,,unknown
-Alphagrep,product,,"General Technology Submissions: Developers, Devops, Systems, FPGA Multiple Location",see posting,https://alpha-grep.com/career-opportunity/?jid=5149170002,html,,new_since_last_run,,15,,no,,,unknown,,,,unknown
-Cybotrix Technologies Pvt Ltd,services,,DevOps Engineer Hiring Company in Edmonton,see posting,https://cybotrix.com/devops-job-consultancy-in-edmonton-alberta.html,html,,new_since_last_run,,15,,no,,,unknown,,,,unknown
-DevCare solutions pvt ltd,services,,DevOps Automation,see posting,https://www.devcare.com/devops-automation/,html,,new_since_last_run,,15,,no,,,unknown,,,,unknown
-EncureIT Systems Pvt. Ltd.,services,,DevOps & MLOps Services,see posting,https://www.encureit.com/service/devops_services,html,,new_since_last_run,,15,,no,,,unknown,,,,unknown
-infomaticscorp,services,,DevOps,see posting,https://infomaticscorp.com/devops-solutions/,html,,new_since_last_run,,15,,no,,,unknown,,,,unknown
-kalgisoft technologies pvt ltd,services,,DevOps Engineers — This One’s for You!,see posting,https://kalgisoft.com/jobs/devops-engineers-this-ones-for-you/,html,,new_since_last_run,,15,,no,,,unknown,,,,unknown
-NCode Technologies,services,,"Cloud & DevOps Build, deploy and scale with cloud technology.",see posting,https://www.ncodetechnologies.com/cloud-devops.html,html,,new_since_last_run,,15,,no,,,unknown,,,,unknown
-NCode Technologies,services,,Hire Cloud & DevOps Developer,see posting,https://www.ncodetechnologies.com/hire-cloud-devops-developer.html,html,,new_since_last_run,,15,,no,,,unknown,,,,unknown
-MoreYeahs,services,,"DevOps Faster, safer releases with automated pipelines Explore",see posting,https://www.moreyeahs.com/services/cloud-consulting-services/devops-consulting-services/,html,,new_since_last_run,,15,,no,,,unknown,,,,unknown
-Parkhya Solutions,services,,DevOps,see posting,https://parkhya.com/devops,html,,new_since_last_run,,15,,no,,,unknown,,,,unknown
-Prishusoft,services,,Devops,see posting,https://prishusoft.com/jobs,html,,new_since_last_run,,15,,no,,,unknown,,,,unknown
-Reddensoft,services,,Dev Ops Engineers,see posting,https://reddensoft.com/hire-devops-developers,html,,new_since_last_run,,15,,no,,,unknown,,,,unknown
-The Intellify,services,,DevOps Consulting & Automation,see posting,https://theintellify.com/devops/,html,,new_since_last_run,,15,,no,,,unknown,,,,unknown
-The Intellify,services,,Hire DevOps Engineers,see posting,https://theintellify.com/hire-devops-engineers/,html,,new_since_last_run,,15,,no,,,unknown,,,,unknown
-vimishaitech,services,,DevOps / DevSecOps,see posting,https://vimishaitech.com/devops-devsecops/,html,,new_since_last_run,,15,,no,,,unknown,,,,unknown
-Clovertex,GCC,,HPC & Scientific Cloud Computing AWS + Google Cloud infrastructure for science,see posting,https://clovertex.com/hpc-cloud.html,html,,new_since_last_run,,13,aws,no,,,unknown,,,,unknown
-BigRio,services,,MLOps,see posting,https://bigr.io/mlops/,html,,new_since_last_run,,0,,no,,,unknown,,,,unknown
-kalgisoft technologies pvt ltd,services,,Cloud Infrastructure,see posting,https://kalgisoft.com/our-services/cloud-infrastructure-management/,html,,new_since_last_run,,0,,no,,,unknown,,,,unknown
-Syllogistics AI,startup,,System Administrator,see posting,https://syllogisticsai.com/jobs/system-administrator/,html,,new_since_last_run,,0,,no,,,unknown,,,,unknown
+Saxo Bank,GCC,,Senior Site Reliability Engineer (SRE)- JSS,Gurugram,https://saxobank.wd3.myworkdayjobs.com/CareeratSaxoBank/job/Gurugram/DevOps-Engineer--JSS_R-19142,workday,2026-12-29T04:41:28.199150+00:00,posted_in_window,yes,15,,no,,,unknown,,,,unknown
+Anviam Solutions,services,,DevOps & CI/CD,see posting,https://anviam.com/services/devops,html,,new_since_last_run,,15,,no,,,unknown,,,,unknown
+DevsUnite,startup,,Platform Engineer - Compute,see posting,https://devsunite.com/jobs/wise-platform-engineer-compute-london-area-dec2026-f54a3d,html,,new_since_last_run,,15,,no,,,unknown,,,,unknown
+TEKNIKOZ,services,,Senior DevOps Engineer,see posting,https://teknikoz.com/jobs/4712,html,,new_since_last_run,yes,15,,no,,,unknown,,,,unknown
+TEKNIKOZ,services,,DevOps jobs 3,see posting,https://teknikoz.com/jobs/devops,html,,new_since_last_run,,15,,no,,,unknown,,,,unknown
+Zimetrics Technologies,services,aws_partner,MLOps,see posting,https://zimetrics.com/ml-ops/,html,,new_since_last_run,,0,,no,,,unknown,,,,unknown
