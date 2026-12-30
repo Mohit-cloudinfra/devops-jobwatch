@@ -1,7 +1,11 @@
 company,category,tags,title,location,url,ats,posted_at,reason,senior_flag,fit_score,skills_matched,description_read,exp_min,exp_max,experience_fit,salary_text,salary_lpa_min,salary_lpa_max,salary_10lpa_plus
-Saxo Bank,GCC,,Senior Site Reliability Engineer (SRE)- JSS,Gurugram,https://saxobank.wd3.myworkdayjobs.com/CareeratSaxoBank/job/Gurugram/DevOps-Engineer--JSS_R-19142,workday,2026-12-29T04:41:28.199150+00:00,posted_in_window,yes,15,,no,,,unknown,,,,unknown
-Anviam Solutions,services,,DevOps & CI/CD,see posting,https://anviam.com/services/devops,html,,new_since_last_run,,15,,no,,,unknown,,,,unknown
-DevsUnite,startup,,Platform Engineer - Compute,see posting,https://devsunite.com/jobs/wise-platform-engineer-compute-london-area-dec2026-f54a3d,html,,new_since_last_run,,15,,no,,,unknown,,,,unknown
-TEKNIKOZ,services,,Senior DevOps Engineer,see posting,https://teknikoz.com/jobs/4712,html,,new_since_last_run,yes,15,,no,,,unknown,,,,unknown
-TEKNIKOZ,services,,DevOps jobs 3,see posting,https://teknikoz.com/jobs/devops,html,,new_since_last_run,,15,,no,,,unknown,,,,unknown
-Zimetrics Technologies,services,aws_partner,MLOps,see posting,https://zimetrics.com/ml-ops/,html,,new_since_last_run,,0,,no,,,unknown,,,,unknown
+Zscaler,GCC,,Sr. Site Reliability Engineer (Linux/Network Troubleshooting/Automation),"Bangalore, IND",https://job-boards.greenhouse.io/zscaler/jobs/5324348007,greenhouse,2026-12-29T03:05:21-05:00,posted_in_window,yes,78,terraform;kubernetes;aws;linux;grafana,yes,3.0,,good,,,,unknown
+Bitcot Technologies,services,,Junior DevOps Engineer,see posting,https://www.bitcot.com/job-openings/junior-devops-engineer/,html,,new_since_last_run,,15,,no,,,unknown,,,,unknown
+DevsUnite,startup,,DevOps Engineer (Azure),see posting,https://devsunite.com/jobs/abacus-insights-devops-engineer-azure-united-states-dec2026-f474ba,html,,new_since_last_run,,15,,no,,,unknown,,,,unknown
+DevsUnite,startup,,Cloud Engineer,see posting,https://devsunite.com/jobs/talemexa-cloud-engineer-united-kingdom-dec2026-ce7538,html,,new_since_last_run,,15,,no,,,unknown,,,,unknown
+DevsUnite,startup,,DevOps Engineer,see posting,https://devsunite.com/jobs/cardata-devops-engineer-canada-remote-dec2026-c25e0d,html,,new_since_last_run,,15,,no,,,unknown,,,,unknown
+TEKNIKOZ,services,,Senior DevOps Engineer,see posting,https://teknikoz.com/jobs/senior-devops-engineer-4712,html,,new_since_last_run,yes,15,,no,,,unknown,,,,unknown
+Weavers Web Solutions,services,,DevOps,see posting,https://weaversweb.com/services/devops-service/,html,,new_since_last_run,,15,,no,,,unknown,,,,unknown
+Weavers Web Solutions,services,,Hire DevOps Experts,see posting,javascript:void[],html,,new_since_last_run,,15,,no,,,unknown,,,,unknown
+Wohlig Technology,services,,OTT streaming platform FIFA World Cup 2026 streaming readiness with an AI SRE agent Read the story,see posting,https://wohlig.com/case-studies/zee5-getting-a-fifa-world-cup-streaming/,html,,new_since_last_run,,15,,no,,,unknown,,,,unknown
+Zogato,startup,,MLOps & Governance,see posting,https://zogato.com/work,html,,new_since_last_run,,0,,no,,,unknown,,,,unknown
