@@ -965,6 +965,15 @@ def verify_probe(http, ats, slug, company):
     return None
 
 EXTRA_PROBES = ('keka', 'zoho', 'freshteam', 'recruitee', 'breezy')
+def board_names_company(txt, company):
+    """Stricter than name_on_page for boards found by name: the organisation in the page title
+    ("Jobs at X", "Careers at X") must be the company, not merely contain its first letters."""
+    m = re.search(r'<title[^>]*>(.*?)</title>', txt or '', re.I | re.S)
+    org = re.sub(r'^\s*(jobs|careers|current\s+openings)\s+(at|in|with)\s+', '', html.unescape(m.group(1)) if m else '', flags=re.I)
+    o, c = norm(re.sub(r'\s+careers?\s*$', '', org, flags=re.I)), norm(company)
+    if len(o) < 4 or len(c) < 4: return False
+    return o == c or o.startswith(c) or (c.startswith(o) and len(o) >= 0.6 * len(c))
+
 def probe_board(http, ats, slug, company):
     """Boards common at Indian startups and services firms, found by company name. Keka and Zoho
     answer for any name, so their page must name the company and the job list must load; the
@@ -972,14 +981,14 @@ def probe_board(http, ats, slug, company):
     if ats == 'keka':
         ep = f"https://{slug}.keka.com/careers/"
         st, txt = http.get(ep, accept="text/html", timeout=10, tries=1)
-        if st != 200 or f"{slug}.keka.com" not in http.final_url(ep) or not name_on_page(txt, company): return None
+        if st != 200 or f"{slug}.keka.com" not in http.final_url(ep) or not board_names_company(txt, company): return None
         return ep if fetch_keka(http, ep) is not None else None
     if ats == 'zoho':
         for dom in ('in', 'com'):
             ep = f"https://{slug}.zohorecruit.{dom}/jobs/Careers"
             st, txt = http.get(ep, accept="text/html", timeout=10, tries=1)
             if st != 200 or 'does not exist' in txt[:20000] or 'zohorecruit' not in http.final_url(ep): continue
-            if name_on_page(txt, company) and fetch_zoho(http, ep) is not None: return ep
+            if board_names_company(txt, company) and fetch_zoho(http, ep) is not None: return ep
         return None
     ep = {'freshteam': f"https://{slug}.freshteam.com/hire/widgets/jobs.json",
           'recruitee': f"https://{slug}.recruitee.com/api/offers/",
