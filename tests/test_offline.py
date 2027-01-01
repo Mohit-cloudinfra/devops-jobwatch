@@ -8,7 +8,7 @@ SCRIPT = os.path.join(HERE, '..', 'jobwatch.py')
 NOW = dt.datetime.now(dt.timezone.utc)
 TODAY = NOW.strftime('%Y-%m-%d')
 iso = lambda h: (NOW - dt.timedelta(hours=h)).isoformat().replace('+00:00', 'Z')
-STATE = {'gh_fail': False, 'lever_empty': False}
+STATE = {'gh_fail': False, 'lever_empty': False, 'kappa_new': False}
 
 def routes():
     gh_jobs = {"jobs": [
@@ -78,6 +78,17 @@ def routes():
              "description": "<p>0-2 years of experience with Docker</p>"}],
             "branches": [{"id": 1, "location": "Chennai, India"}]},
         '/omega.example/': '<html><title>Omega</title><a href="https://omx.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/">Jobs</a></html>',
+        # plain careers page: service pages, a hire-us page, a foreign job, an old job and one real new job
+        '/kappa.example/careers': '<html><a href="/services/devops">DevOps Consulting</a>'
+            '<a href="/hire-devops-engineers">Hire DevOps Engineers</a><a href="/careers/old-role">Linux Administrator</a>'
+            + ('<a href="/careers/devops-engineer">DevOps Engineer</a><a href="/jobs/cloud-engineer-london">Cloud Engineer</a>'
+               '<a href="/jobs/sre">Site Reliability Engineer</a><a href="/blog/kubernetes-engineer-tips">Kubernetes Engineer tips</a>'
+               if STATE['kappa_new'] else '') + '</html>',
+        '/kappa.example/careers/devops-engineer': '<html><script type="application/ld+json">' + json.dumps(
+            {"@type": "JobPosting", "title": "DevOps Engineer", "datePosted": TODAY,
+             "jobLocation": {"@type": "Place", "address": {"addressLocality": "Pune", "addressCountry": "IN"}}}) + '</script></html>',
+        '/kappa.example/jobs/sre': '<html><script type="application/ld+json">' + json.dumps(
+            {"@type": "JobPosting", "title": "SRE", "datePosted": (NOW - dt.timedelta(days=90)).strftime('%Y-%m-%d')}) + '</script></html>',
         '/omx.fa.us2.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions': {"items": [{"requisitionList": [
             {"Id": "55", "Title": "Platform Engineer", "PostedDate": TODAY, "PrimaryLocation": "Pune, Maharashtra, India",
              "PrimaryLocationCountry": "IN"}]}]},
@@ -114,6 +125,8 @@ def main():
         w.writerow(dict(company_id='c8', name='Omega', category='GCC', website='omega.example', detect_status='pending_detect'))
         w.writerow(dict(company_id='c9', name='Blocked Co', category='startup', ats='darwinbox',
                         ats_endpoint='https://blocked.darwinbox.in/ms/candidate/careers', detect_status='detected_from_careers_page'))
+        w.writerow(dict(company_id='c10', name='Kappa Tech', category='services', ats='html',
+                        ats_endpoint='https://kappa.example/careers', detect_status='careers_page_html'))
     env = dict(os.environ, JOBWATCH_URL_REWRITE=f'http://127.0.0.1:{srv.server_port}')
     base = [sys.executable, SCRIPT, '--companies', comp, '--state-dir', os.path.join(tmp, 'state'),
             '--out-dir', os.path.join(tmp, 'results'), '--interval', '0']
@@ -153,13 +166,25 @@ def main():
     assert ('Gamma Infra Pvt Ltd', 'DevOps Instructor') not in titles        # not an infra role
     assert ('Delta Bank', 'Site Reliability Engineer') in titles and ('Delta Bank', 'DevOps Engineer') not in titles
     assert ('Epsilon', 'Cloud Engineer') in titles and ('Omega', 'Platform Engineer') in titles
-    assert res['meta']['status'] == 'ok' and res['meta']['successes'] == 7, res['meta']
+    assert res['meta']['status'] == 'ok' and res['meta']['successes'] == 8, res['meta']
+    assert not any(j['company'] == 'Kappa Tech' for j in res['jobs'])   # first look at a page: nothing is "new"
+    assert all(j['confidence'] == 'high' for j in res['jobs'])
     h0 = json.load(open(os.path.join(tmp, 'results', 'health.json')))
     assert [c['company'] for c in h0['cannot_read']] == ['Blocked Co'] and h0['totals']['cannot_read'] == 1, h0['cannot_read']
     assert res['jobs'][0]['fit_score'] >= res['jobs'][-1]['fit_score']
 
-    # failures: greenhouse down 3 runs -> broken 'failing'; lever empty 3 runs after 2 full -> 'went_empty'
+    # second run, same morning: new links on the plain careers page; only the real job survives
+    STATE['kappa_new'] = True
     run('run')
+    res2 = json.load(open(os.path.join(tmp, 'results', 'latest.json')))
+    kappa = [j for j in res2['jobs'] if j['company'] == 'Kappa Tech']
+    print(res2['meta'], [(j['title'], j['confidence']) for j in kappa])
+    assert [j['title'] for j in kappa] == ['DevOps Engineer'], kappa
+    assert kappa[0]['confidence'] == 'medium' and kappa[0]['posted_at'].startswith(TODAY) and 'Pune' in kappa[0]['location']
+    assert res2['meta']['dropped_foreign'] == 1 and res2['meta']['dropped_closed_or_old'] == 1, res2['meta']
+    assert res2['meta']['carried_from_earlier_run'] == len(res['jobs']), res2['meta']   # first run's finds kept
+    assert res2['meta']['new_matches'] == 1, res2['meta']                               # nothing reported twice
+    # failures: greenhouse down 3 runs -> broken 'failing'; lever empty 3 runs after 2 full -> 'went_empty'
     STATE['gh_fail'] = True; STATE['lever_empty'] = True
     for _ in range(3): run('run')
     h = json.load(open(os.path.join(tmp, 'results', 'health.json')))
@@ -176,6 +201,14 @@ def main():
     print(run('health'))
     # maintenance re-detect of a broken company keeps a board that still answers
     run('detect', '--maintenance')
+    # fetch in two slices, then merge: same companies checked as a single run
+    raw = os.path.join(tmp, 'raw'); os.makedirs(raw)
+    run('run', '--shard', '0/2', '--raw-out', os.path.join(raw, 's0.json'))
+    run('run', '--shard', '1/2', '--raw-out', os.path.join(raw, 's1.json'))
+    run('run', '--raw-in', raw)
+    res3 = json.load(open(os.path.join(tmp, 'results', 'latest.json')))
+    assert res3['meta']['companies_checked'] == 8 and res3['meta']['successes'] == 8, res3['meta']
+    print(run('due'))
     srv.shutdown()
     print("ALL OFFLINE TESTS PASSED")
 

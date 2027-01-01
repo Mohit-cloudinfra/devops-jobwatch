@@ -14,10 +14,10 @@ import argparse, csv, concurrent.futures as cf, datetime as dt, gzip, html, json
 import os, re, sys, threading, time, unicodedata, urllib.error, urllib.parse, urllib.request
 from collections import Counter
 
-VERSION = "2.1"
+VERSION = "2.2"
 HERE = os.path.dirname(os.path.abspath(__file__))
 # Generic, no personal details.
-UA = "Mozilla/5.0 (compatible; jobwatch/2.1; reads public job listings)"
+UA = "Mozilla/5.0 (compatible; jobwatch/2.2; reads public job listings)"
 TIMEOUT = 20
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 COLS = ['company_id', 'name', 'category', 'tags', 'hq_country', 'india_cities', 'website', 'careers_url',
@@ -26,9 +26,20 @@ PENDING = ('', 'pending_detect', 'seed_from_source', 'rediscover')
 # Job systems whose sites refuse automated reads (Darwinbox sits behind a Cloudflare block that
 # answers 403 to every non-browser client). They are not fetched daily; health lists them
 # under cannot_read so they can be checked by hand.
-BLOCKED_ATS = ('darwinbox',)
+BLOCKED_ATS = ('darwinbox', 'icims', 'successfactors')
+BLOCKED_WHY = {
+    'darwinbox': 'site blocks automated reads (Cloudflare)',
+    # Checked from a GitHub runner on 2027-01-01: every iCIMS job-site name returned "no address"
+    # to GitHub's machines (the same names are linked from the companies' own careers pages).
+    'icims': "job site can't be reached from GitHub's machines",
+    # Only the bare career{N}.successfactors.com address was found, which has no job list. Companies
+    # whose own careers domain runs the SuccessFactors career site were moved to the 'rmk' reader.
+    'successfactors': 'SuccessFactors login page only; job list needs a browser',
+}
 # Slower pacing for shared public lookup services used to find company websites.
-HOST_INTERVAL = {'www.wikidata.org': 1.5, 'autocomplete.clearbit.com': 0.6, 'myworkdayjobs.com': 0.35}
+# Workday sits behind Cloudflare, which answers 429 to GitHub runner addresses after a few quick
+# requests (seen 2027-01-01: 26 of 30 refused at 0.35 s apart). One search per tenant, spaced out.
+HOST_INTERVAL = {'www.wikidata.org': 1.5, 'autocomplete.clearbit.com': 0.6, 'myworkdayjobs.com': 1.5}
 # Platforms that rate-limit one client across all of their tenants (Workday answered 429 when many
 # tenants were read in parallel): their tenants share one request queue.
 SHARED_HOSTS = [('.myworkdayjobs.com', 'myworkdayjobs.com')]
@@ -104,8 +115,10 @@ class Http:
         if t > now:
             time.sleep(t - now)
 
-    def _backoff(self, host, attempt, retry_after=None):
+    def _backoff(self, host, attempt, retry_after=None, status=0):
         delay = min(30.0, (2 ** attempt) + random.uniform(0, 1))
+        if status == 429 and any(host.endswith(sfx) for sfx, _ in SHARED_HOSTS):
+            delay = 15.0 + 10 * attempt + random.uniform(0, 3)   # Cloudflare rate limit: wait it out
         if retry_after:
             try: delay = min(60.0, max(delay, float(retry_after)))
             except ValueError: pass
@@ -141,8 +154,10 @@ class Http:
                     return r.status, raw.decode("utf-8", "replace")
             except urllib.error.HTTPError as e:
                 status, err = e.code, f"http_{e.code}"
+                if e.code == 429 and any(host.endswith(sfx) for sfx, _ in SHARED_HOSTS):
+                    break   # Cloudflare refuses this machine's address; retrying now only adds load
                 if e.code in (408, 425, 429, 500, 502, 503, 504) and attempt < tries - 1:
-                    self._backoff(host, attempt, e.headers.get('Retry-After') if e.headers else None)
+                    self._backoff(host, attempt, e.headers.get('Retry-After') if e.headers else None, e.code)
                     continue
                 break
             except Exception as e:
@@ -203,6 +218,10 @@ def parse_iso(s):
 
 def now_utc(): return dt.datetime.now(dt.timezone.utc)
 def today_ist(): return dt.datetime.now(IST).strftime('%Y-%m-%d')
+def morning_date():
+    """The morning a run is for: runs from noon IST onwards count for the next morning."""
+    n = dt.datetime.now(IST)
+    return (n + dt.timedelta(days=1) if n.hour >= 12 else n).strftime('%Y-%m-%d')
 
 def strip_html(s):
     s = html.unescape(s or '')
@@ -310,25 +329,30 @@ def fetch_smartrecruiters(http, ep):
         offset += 100
         if offset >= d.get('totalFound', 0) or offset > 1000: return out
 
-WD_SEARCHES = ["devops", "site reliability", "cloud", "kubernetes", "platform engineer", "linux"]
+# One OR search per tenant (Workday's search understands OR), newest pages first. Six separate
+# searches per tenant used to trip Cloudflare's rate limit.
+WD_QUERY = ('devops OR sre OR "site reliability" OR kubernetes OR "platform engineer" OR "cloud engineer" OR '
+            '"cloud operations" OR "infrastructure engineer" OR "linux administrator" OR "system administrator" OR terraform')
+WD_PAGES = 3
 def fetch_workday(http, ep):
     # ep = https://{tenant}.wd{n}.myworkdayjobs.com/wday/cxs/{tenant}/{site}/jobs
     host = urllib.parse.urlsplit(ep)
     site = ep.rstrip('/').split('/')[-2]
-    out, seen, any_ok = [], set(), False
-    for q in WD_SEARCHES:
-        st, d = http.json(ep, data={"appliedFacets": {}, "limit": 20, "offset": 0, "searchText": q})
+    out, seen = [], set()
+    for page in range(WD_PAGES):
+        st, d = http.json(ep, data={"appliedFacets": {}, "limit": 20, "offset": 20 * page, "searchText": WD_QUERY})
         if not isinstance(d, dict):
-            if not any_ok and q == WD_SEARCHES[0]: return None
-            continue
-        any_ok = True
-        for j in d.get('jobPostings', []):
+            if page == 0: return None
+            break
+        posts = d.get('jobPostings') or []
+        for j in posts:
             path = j.get('externalPath', '')
             if path in seen: continue
             seen.add(path)
             out.append(dict(id=path, title=j.get('title', ''), location=j.get('locationsText', ''),
                             url=f"{host.scheme}://{host.netloc}/{site}{path}",
                             posted_at=workday_posted(j.get('postedOn', ''))))
+        if len(posts) < 20 or 20 * (page + 1) >= (d.get('total') or 0): break
     return out
 
 def workday_posted(txt):
@@ -341,6 +365,37 @@ def workday_posted(txt):
     return None
 
 LINK_RE = re.compile(r'<a\b[^>]*href=["\']([^"\']+)["\'][^>]*>(.*?)</a>', re.I | re.S)
+# A link on a careers page counts as a job only if it reads like a job title and points at a job
+# page. Without this, service pages ("DevOps Consulting"), blog posts and "Hire DevOps engineers"
+# pages were reported as jobs (22 of 25 matches on 28 Dec 2026).
+ROLE_NOUN_RE = re.compile(r'\b(engineers?|administrators?|admins?|architects?|developers?|specialists?|leads?|'
+                          r'analysts?|associates?|consultants?|operators?|trainees?|freshers?|executives?|'
+                          r'sres?|sysadmins?|technicians?|interns?)\b', re.I)
+NOT_JOB_LABEL_RE = re.compile(r'\b(hire|hiring\s+company|consulting|services?|solutions?|as\s+a\s+service|'
+                              r'outsourc\w*|agency|company\s+in|companies|managed|case\s+stud\w*|learn\s+more|'
+                              r'read\s+more|blog|guide|how\s+to|what\s+is|course|training|certification|'
+                              r'tutorial|webinar|whitepaper|cost|pricing)\b', re.I)
+NOT_JOB_SEGS = {'blog', 'blogs', 'service', 'services', 'solution', 'solutions', 'case-studies', 'case-study',
+                'casestudies', 'resources', 'resource', 'news', 'insights', 'insight', 'work', 'portfolio',
+                'industries', 'industry', 'products', 'product', 'technologies', 'technology', 'expertise',
+                'offerings', 'what-we-do', 'webinars', 'events', 'podcast', 'podcasts', 'articles', 'article',
+                'learn', 'docs', 'documentation', 'about', 'about-us', 'partners', 'partner', 'tag', 'tags',
+                'category', 'author', 'glossary', 'academy', 'courses', 'course', 'training', 'press', 'media',
+                'success-stories', 'clients', 'our-services', 'capabilities', 'cloud-consulting-services'}
+JOB_URL_RE = re.compile(r'job|career|opening|position|vacanc|requisition|apply|opportunit|recruit|hiring|'
+                        r'gh_jid|[?&]jid=|/role', re.I)
+JOB_HOST_RE = re.compile(r'zohorecruit|keka\.com|greenhouse\.io|lever\.co|ashbyhq|workable|smartrecruiters|'
+                         r'freshteam|darwinbox|wellfound|instahyre|naukri|breezy\.hr|recruitee|icims|'
+                         r'myworkdayjobs|successfactors|bamboohr|jobvite|teamtailor|personio|hirist|cutshort|'
+                         r'oraclecloud\.com|kekahire|springrecruit|turbohire', re.I)
+def looks_like_job_link(label, url):
+    if not ROLE_NOUN_RE.search(label) or NOT_JOB_LABEL_RE.search(label): return False
+    u = urllib.parse.urlsplit(url)
+    if u.scheme not in ('http', 'https'): return False
+    segs = [x.lower() for x in u.path.split('/') if x]
+    if any(x in NOT_JOB_SEGS or x.startswith(('hire', 'blog')) or 'case-stud' in x for x in segs): return False
+    return bool(JOB_HOST_RE.search(u.netloc) or JOB_URL_RE.search(u.path + '?' + u.query))
+
 def fetch_html(http, ep):
     """Generic careers page: JSON-LD JobPosting blocks + anchor texts that look like job titles.
     Usually no dates, so newness comes from the seen-jobs file."""
@@ -362,8 +417,9 @@ def fetch_html(http, ep):
         label = html.unescape(re.sub(r'<[^>]+>', ' ', label)).strip()
         label = re.sub(r'\s+', ' ', label)
         if 4 < len(label) < 140 and TITLE_RE.search(label):
-            url = urllib.parse.urljoin(ep, html.unescape(href))
-            out.append(dict(id=url, title=label, location='', url=url, posted_at=None))
+            url = urllib.parse.urljoin(ep, html.unescape(href)).split('#')[0]
+            if looks_like_job_link(label, url):
+                out.append(dict(id=url, title=label, location='', url=url, posted_at=None))
     return out
 
 def parse_date_any(s):
@@ -379,6 +435,12 @@ def parse_date_any(s):
 def fetch_zoho(http, ep):
     """Zoho Recruit careers page: the job list is embedded as JSON in <input id="jobs" value="...">."""
     st, txt = http.get(ep, accept="text/html,application/xhtml+xml")
+    if st == 200 and 'does not exist' in txt[:20000] and '.zohorecruit.in' in ep:
+        # Detection used to write every Zoho board as .in; many live on .com or .eu
+        for dom in ('.zohorecruit.com', '.zohorecruit.eu'):
+            alt = ep.replace('.zohorecruit.in', dom)
+            st, txt = http.get(alt, accept="text/html,application/xhtml+xml")
+            if st == 200 and 'does not exist' not in txt[:20000]: ep = alt; break
     if st != 200 or not txt: return None
     m = (re.search(r'<input[^>]+id=["\']jobs["\'][^>]*value=["\']([^"\']*)["\']', txt) or
          re.search(r'<input[^>]+value=["\']([^"\']*)["\'][^>]*id=["\']jobs["\']', txt))
@@ -503,7 +565,8 @@ def fetch_keka(http, ep):
     base = ep.split('/careers')[0]
     st, txt = http.get(base + '/careers/', accept="text/html,application/xhtml+xml")
     if st != 200 or not txt: return None
-    m = re.search(r'/ats/documents/([0-9a-f-]{36})/careerportal', txt) or re.search(r"identifier:\s*'([0-9a-f-]{36})'", txt)
+    m = (re.search(r'/ats/documents/([0-9a-f-]{36})/careerportal', txt) or re.search(r"identifier:\s*'([0-9a-f-]{36})'", txt)
+         or re.search(r'/ats/documents/([0-9a-f-]{36})/', txt))   # newer shells only show it in the logo path
     if not m: return None
     st, d = http.json(f"{base}/careers/api/embedjobs/default/active/{m.group(1)}")
     if not isinstance(d, list): return None
@@ -547,15 +610,46 @@ def fetch_recruitee(http, ep):
                         desc=strip_html(j.get('description', '') + ' ' + j.get('requirements', ''))))
     return out
 
+RMK_SEARCHES = ["devops", "site reliability", "kubernetes", "cloud", "platform", "linux", "infrastructure"]
+RMK_ROW_RE = re.compile(r'<tr[^>]*class="[^"]*data-row[^"]*"[^>]*>(.*?)</tr>', re.S | re.I)
+def fetch_rmk(http, ep):
+    """SAP SuccessFactors career sites (Recruiting Marketing, "RMK") on the company's own domain.
+    ep = https://{host}/search/ ; keyword searches, newest first. Rows carry title, location, date."""
+    out, seen, any_ok = [], set(), False
+    for kw in RMK_SEARCHES:
+        st, txt = http.get(f"{ep}?q={urllib.parse.quote(kw)}&sortColumn=referencedate&sortDirection=desc",
+                           accept="text/html,application/xhtml+xml")
+        if st != 200 or not txt:
+            if not any_ok and kw == RMK_SEARCHES[0]: return None
+            continue
+        if 'jobTitle-link' not in txt and 'data-row' not in txt:
+            if not any_ok and kw == RMK_SEARCHES[0] and 'rmk' not in txt.lower(): return None
+            continue
+        any_ok = True
+        for row in RMK_ROW_RE.findall(txt):
+            m = re.search(r'<a[^>]+href="([^"]*/job/[^"]+)"[^>]*class="[^"]*jobTitle-link[^"]*"[^>]*>(.*?)</a>', row, re.S) or \
+                re.search(r'<a[^>]+class="[^"]*jobTitle-link[^"]*"[^>]*href="([^"]*/job/[^"]+)"[^>]*>(.*?)</a>', row, re.S)
+            if not m: continue
+            href = html.unescape(m.group(1))
+            jid = (re.search(r'/(\d{6,})/?$', href) or re.search(r'(.*)', href)).group(1)
+            if jid in seen: continue
+            seen.add(jid)
+            loc = re.search(r'class="[^"]*jobLocation[^"]*"[^>]*>(.*?)</span>', row, re.S)
+            date = re.search(r'class="[^"]*jobDate[^"]*"[^>]*>(.*?)</span>', row, re.S)
+            d = parse_date_any(strip_html(date.group(1))) if date else None
+            out.append(dict(id=jid, title=strip_html(m.group(2)), location=strip_html(loc.group(1)) if loc else '',
+                            url=urllib.parse.urljoin(ep, href), posted_at=d))
+    return out
+
 FETCHERS = {'greenhouse': fetch_greenhouse, 'lever': fetch_lever, 'lever_eu': fetch_lever,
             'ashby': fetch_ashby, 'smartrecruiters': fetch_smartrecruiters,
             'workday': fetch_workday, 'html': fetch_html, 'zoho': fetch_zoho, 'freshteam': fetch_freshteam,
             'phenom': fetch_phenom, 'oracle': fetch_oracle, 'keka': fetch_keka, 'radancy': fetch_radancy, 'breezy': fetch_breezy,
-            'recruitee': fetch_recruitee}
+            'recruitee': fetch_recruitee, 'rmk': fetch_rmk}
 # Hosted job pages with no reader of their own (iCIMS, Workable, SuccessFactors) are read as plain pages.
 def fetcher_for(ats): return FETCHERS.get(ats, fetch_html)
 DATED_ATS = ('greenhouse', 'lever', 'lever_eu', 'ashby', 'smartrecruiters', 'workday', 'phenom', 'oracle',
-             'freshteam', 'breezy', 'recruitee', 'keka')
+             'freshteam', 'breezy', 'recruitee', 'keka', 'rmk')
 
 def detail_text(http, ats, ep, job):
     """Job description for the few jobs that already matched (to read experience and salary)."""
@@ -657,6 +751,7 @@ ATS_PATTERNS = [  # (ats, regex on careers page HTML/links); earlier entries win
 # Systems recognised from the page itself rather than a link (the page is the job site).
 PHENOM_RE = re.compile(r'cdn\.phenompeople\.com|phApp\.ddo', re.I)
 RADANCY_RE = re.compile(r'tbcdn\.talentbrew\.com|radancy', re.I)
+RMK_RE = re.compile(r'rmkcdn\.successfactors\.com|class="jobTitle-link', re.I)   # SuccessFactors career site
 BAD_SLUGS = {'embed', 'v1', 'api', 'js', 'jobs', 'careers', 'www', 'static', 'assets', 'cdn', 'app', 'help',
              'support', 'blog', 'status', 'login', 'hr', 'www2'}
 CAREER_LINK_RE = re.compile(r'career|jobs?\b|join[\s_-]*(?:us|our)|work[\s_-]*with[\s_-]*us|openings|hiring|vacanc', re.I)
@@ -680,11 +775,12 @@ def endpoint_from_detection(ats, m):
         return site, f"https://{host}/hcmRestApi|{site}"
     slug = html.unescape(m.group(1))
     if slug.lower() in BAD_SLUGS: return None
+    if ats == 'icims' and re.match(r'(statuspage|cdn\d*|www|images?|static|assets|status|media)$', slug.lower()): return None
     if ep_for(ats, slug):
         return slug, ep_for(ats, slug)
     pages = {'darwinbox': f"https://{slug}.darwinbox.in/ms/candidate/careers",
              'keka': f"https://{slug}.keka.com/careers/",
-             'zoho': f"https://{slug}.zohorecruit.in/jobs/Careers",
+             'zoho': f"https://{slug}.zohorecruit.{'com' if '.zohorecruit.com' in m.group(0).lower() else 'in'}/jobs/Careers",
              'freshteam': f"https://{slug}.freshteam.com/hire/widgets/jobs.json",
              'breezy': f"https://{slug}.breezy.hr/json",
              'recruitee': f"https://{slug}.recruitee.com/api/offers/",
@@ -701,6 +797,8 @@ def page_system(txt, page_url):
         segs = [x for x in u.path.split('/') if x]
         country, lang = (segs[0], segs[1]) if len(segs) >= 2 and len(segs[1]) == 2 else ('us', 'en')
         return 'phenom', u.netloc, f"https://{u.netloc}/widgets#{country}/{lang}_{country}"
+    if RMK_RE.search(txt[:400000]):
+        return 'rmk', u.netloc, f"https://{u.netloc}/search/"
     if RADANCY_RE.search(txt[:400000]):
         m = re.search(r'href=["\'](/(?:[a-z]{2}(?:-[a-z]{2})?/)?search-jobs)["\'/?]', txt, re.I)
         if m: return 'radancy', u.netloc, f"https://{u.netloc}{m.group(1)}"
@@ -1075,10 +1173,73 @@ def priority(r):
 FOREIGN_RE = re.compile(r'\b(usa?|united\s+states|canada|uk|united\s+kingdom|europe|emea|germany|france|spain|poland|'
                         r'netherlands|ireland|singapore|australia|brazil|mexico|philippines|japan|china|latam|apac|'
                         r'americas|dubai|uae|israel|romania|portugal)\b', re.I)
+US_STATE_RE = re.compile(r',\s*(AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|'
+                         r'NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY|DC)\b')
+FOREIGN_PLACE_RE = re.compile(r'\b(london|new\s+york|san\s+francisco|seattle|austin|boston|chicago|toronto|vancouver|'
+                              r'edmonton|alberta|ontario|berlin|munich|amsterdam|paris|madrid|warsaw|krakow|dublin|'
+                              r'sydney|melbourne|tokyo|manila|lisbon|bucharest|prague|vilnius|lithuania|kaunas|'
+                              r'united\s+arab|saudi|riyadh|qatar|doha|kuwait|bahrain|oman|nigeria|kenya|south\s+africa)\b', re.I)
+def foreign_text(text):
+    """True when a title or job-page address names a place outside India and nothing in India."""
+    if INDIA_RE.search(text): return False
+    return bool(FOREIGN_RE.search(text) or FOREIGN_PLACE_RE.search(text) or US_STATE_RE.search(text))
+
+CLOSED_RE = re.compile(r'no\s+longer\s+(accepting|available|open)|position\s+(has\s+been\s+)?(filled|closed)|'
+                       r'(job|posting|vacancy)\s+(is\s+|has\s+)?(closed|expired)|this\s+job\s+has\s+expired|'
+                       r'applications?\s+(are\s+)?closed', re.I)
+PAGE_MAX_AGE_DAYS = 21
+VERIFY_MAX = 150        # job pages opened per run to check undated matches
+def verify_job_page(http, url):
+    """Open an undated match's own page. Job pages often carry schema.org JobPosting data with the
+    posting date, closing date and country. Returns dict(ok, posted, valid_through, country, closed)."""
+    info = dict(ok=False, posted=None, valid_through=None, country='', closed=False, location='')
+    if not url.startswith('http'): return info
+    st, txt = http.get(url, accept="text/html,application/xhtml+xml", timeout=15, tries=1)
+    if st != 200 or not txt: return info
+    info['ok'] = True
+    for block in re.findall(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>', txt, re.S | re.I):
+        try: data = json.loads(block.strip())
+        except Exception: continue
+        items = data if isinstance(data, list) else data.get('@graph', [data]) if isinstance(data, dict) else []
+        for it in items:
+            if not isinstance(it, dict) or it.get('@type') != 'JobPosting': continue
+            info['posted'] = parse_date_any(it.get('datePosted'))
+            info['valid_through'] = parse_date_any(it.get('validThrough'))
+            locs = it.get('jobLocation') or []
+            locs = locs if isinstance(locs, list) else [locs]
+            countries, places = [], []
+            for l in locs:
+                addr = (l or {}).get('address') if isinstance(l, dict) else None
+                if isinstance(addr, dict):
+                    c = addr.get('addressCountry')
+                    c = c.get('name', '') if isinstance(c, dict) else str(c or '')
+                    countries.append(c)
+                    places.append(', '.join(str(addr.get(k) or '') for k in ('addressLocality', 'addressRegion') if addr.get(k)))
+            info['country'] = ';'.join(x for x in countries if x)
+            info['location'] = '; '.join(x for x in places if x)
+            if it.get('jobLocationType') == 'TELECOMMUTE': info['location'] = (info['location'] + ' remote').strip()
+            break
+    if not info['posted']:   # microdata or a WordPress post date on the job's own page
+        m = (re.search(r'itemprop=["\']datePosted["\'][^>]*content=["\']([^"\']+)', txt) or
+             re.search(r'"datePosted"\s*:\s*"([^"]+)"', txt) or
+             re.search(r'property=["\']article:published_time["\'][^>]*content=["\']([^"\']+)', txt))
+        if m: info['posted'] = parse_date_any(m.group(1)[:25])
+    body = strip_html(txt[:300000])[:20000]
+    info['closed'] = bool(CLOSED_RE.search(body))
+    return info
+
 def india_based(r):
     return (r.get('hq_country') or '').strip().lower() == 'india' or r.get('category') in ('startup', 'services', 'aws_partner')
 
-def evaluate_jobs(http, r, jobs, known, first_time, cutoff, a, stats):
+def job_key(r, j):
+    u = urllib.parse.urlsplit(j.get('url') or '')
+    q = '&'.join(x for x in u.query.split('&') if x and not x.lower().startswith(('utm_', 'source=', 'src=', 'ref=')))
+    return f"{r['company_id']}|{u.netloc.lower()}{u.path.rstrip('/')}{'?' + q if q else ''}|{norm_title(j.get('title'))}"
+
+def norm_title(t):
+    return re.sub(r'[^a-z0-9]+', ' ', (t or '').lower()).strip()
+
+def evaluate_jobs(http, r, jobs, known, first_time, cutoff, a, stats, reported):
     hits = []
     for j in jobs:
         title = j.get('title') or ''
@@ -1090,11 +1251,35 @@ def evaluate_jobs(http, r, jobs, known, first_time, cutoff, a, stats):
             if not (REMOTE_RE.search(loc) and india_based(r) and not FOREIGN_RE.search(loc)): continue
         if not loc and r['ats'] in DATED_ATS: continue
         p = j.get('posted_at')
+        confidence = 'high'
         if p is not None:
             take, why = p >= cutoff, 'posted_in_window'
         else:
             take, why = (j['id'] not in known and not first_time), 'new_since_last_run'
         if not take: continue
+        if p is None:
+            # Undated: no date from the job system, only "this link is new". Check the title, the
+            # address and the job's own page before calling it a job.
+            slug = urllib.parse.unquote(urllib.parse.urlsplit(j.get('url', '')).path).replace('-', ' ').replace('_', ' ')
+            if foreign_text(title + ' ' + loc + ' ' + slug):
+                stats['dropped_foreign'] += 1; continue
+            confidence = 'low'
+            if stats['pages_opened'] < VERIFY_MAX:
+                stats['pages_opened'] += 1
+                v = verify_job_page(http, j.get('url', ''))
+                now = now_utc()
+                if v['closed'] or (v['valid_through'] and v['valid_through'] < now):
+                    stats['dropped_closed'] += 1; continue
+                if v['posted'] and v['posted'] < now - dt.timedelta(days=PAGE_MAX_AGE_DAYS):
+                    stats['dropped_old_page'] += 1; continue
+                c = v['country'].lower()
+                if c and not re.search(r'\bin\b|ind|india', c) and 'remote' not in v['location'].lower():
+                    stats['dropped_foreign'] += 1; continue
+                if v['posted']:
+                    p, confidence = v['posted'], 'medium'
+                if v['location'] and not loc: loc = v['location']
+        key = job_key(r, j)
+        if key in reported: stats['already_reported'] += 1; continue
         desc, sal = j.get('desc') or '', j.get('salary') or ''
         if not desc and r['ats'] in ('greenhouse', 'workday', 'smartrecruiters'):
             desc = detail_text(http, r['ats'], r['ats_endpoint'], j)
@@ -1107,7 +1292,7 @@ def evaluate_jobs(http, r, jobs, known, first_time, cutoff, a, stats):
         hits.append(dict(
             company=r['name'], category=r['category'], tags=r.get('tags', ''), title=title,
             location=loc or 'see posting', url=j.get('url', ''), ats=r['ats'],
-            posted_at=p.isoformat() if p else '', reason=why,
+            posted_at=p.isoformat() if p else '', reason=why, confidence=confidence, key=key,
             senior_flag='yes' if SENIOR_FLAG_RE.search(title) else '',
             fit_score=score, skills_matched=';'.join(skills), description_read='yes' if desc else 'no',
             exp_min='' if exp_min is None else exp_min, exp_max='' if exp_max is None else exp_max,
@@ -1116,9 +1301,70 @@ def evaluate_jobs(http, r, jobs, known, first_time, cutoff, a, stats):
             salary_10lpa_plus=('yes' if (lpa_hi or 0) >= 10 else 'no' if lpa_hi else 'unknown')))
     return hits
 
-OUT_FIELDS = ['company', 'category', 'tags', 'title', 'location', 'url', 'ats', 'posted_at', 'reason',
+OUT_FIELDS = ['company', 'category', 'tags', 'title', 'location', 'url', 'ats', 'posted_at', 'reason', 'confidence',
               'senior_flag', 'fit_score', 'skills_matched', 'description_read', 'exp_min', 'exp_max',
               'experience_fit', 'salary_text', 'salary_lpa_min', 'salary_lpa_max', 'salary_10lpa_plus']
+
+def job_to_raw(j):
+    j = dict(j)
+    if isinstance(j.get('posted_at'), dt.datetime): j['posted_at'] = j['posted_at'].isoformat()
+    return j
+
+def job_from_raw(j):
+    j = dict(j)
+    j['posted_at'] = parse_iso(j.get('posted_at')) if j.get('posted_at') else None
+    return j
+
+def fetch_all(http, rows, a, deadline):
+    """Fetch every company's job list. Returns {company_id: dict(ok, error, jobs)} and the number of
+    companies skipped for time. Workday tenants refused with 429 get one slower second pass."""
+    results, skipped = {}, 0
+    def work(r):
+        if deadline and time.time() > deadline: return r, 'skip', ''
+        try:
+            jobs = fetcher_for(r['ats'])(http, r['ats_endpoint'])
+            return r, jobs, ('' if jobs is not None else http.last_error())
+        except Exception as e:
+            return r, None, f'exception:{type(e).__name__}'
+    def collect(futs):
+        nonlocal skipped
+        for fu in cf.as_completed(futs):
+            r, jobs, err = fu.result()
+            if isinstance(jobs, str): skipped += 1; continue
+            results[r['company_id']] = (dict(ok=False, error=err or 'no_data', jobs=None) if jobs is None
+                                        else dict(ok=True, error='', jobs=[job_to_raw(j) for j in jobs]))
+    with cf.ThreadPoolExecutor(a.workers) as ex:
+        collect([ex.submit(work, r) for r in rows])
+    retry = [r for r in rows if r['ats'] == 'workday' and not results.get(r['company_id'], {}).get('ok', True)
+             and results[r['company_id']]['error'] == 'http_429']
+    if retry and not (deadline and time.time() > deadline - 120):
+        print(f"run: {len(retry)} Workday companies refused (429); waiting 60 s, then one slower pass")
+        time.sleep(60)
+        with cf.ThreadPoolExecutor(1) as ex:
+            collect([ex.submit(work, r) for r in retry])
+    return results, skipped
+
+def run_due(a):
+    """Scheduled runs: several cron times a night (GitHub starts scheduled runs hours late). Run
+    only if no good run exists for the coming morning, or the last one is older than --min-gap-hours.
+    Daytime starts (07:00-17:00 IST) are skipped."""
+    prev = load_json(os.path.join(a.out_dir, 'latest.json'), {}).get('meta') or {}
+    hour = dt.datetime.now(IST).hour
+    if 7 <= hour < 17: return False, f"daytime in India ({hour}:00 IST): skipping the scheduled run"
+    if prev.get('for_date') != morning_date() or prev.get('status') in ('crashed', 'failed', None):
+        return True, f"no good run yet for the morning of {morning_date()}"
+    age = (now_utc() - (parse_iso(prev.get('run_at_utc')) or now_utc())).total_seconds() / 3600
+    if age >= a.min_gap_hours:
+        return True, f"last run for {morning_date()} is {age:.1f} h old: refreshing"
+    return False, f"run for {morning_date()} already done {age:.1f} h ago"
+
+def cmd_due(a):
+    due, why = run_due(a)
+    print(why)
+    out = os.environ.get('GITHUB_OUTPUT')
+    if out:
+        with open(out, 'a') as f: f.write(f"run={'true' if due else 'false'}\n")
+    return 0
 
 def cmd_run(a):
     t0 = time.time()
@@ -1129,77 +1375,116 @@ def cmd_run(a):
     blocked = [r for r in all_rows if r.get('ats') in BLOCKED_ATS]
     rows.sort(key=priority)           # AWS shortlist first, in case the time limit is reached
     if a.limit: rows = rows[:a.limit]
+    deadline = t0 + a.max_minutes * 60 if a.max_minutes else None
+    crashed, skipped = '', 0
+
+    if a.shard:                       # fetch only one slice and hand it to the merge step
+        k, n = (int(x) for x in a.shard.split('/'))
+        part = rows[k::n]
+        print(f"run: shard {k}/{n}: fetching {len(part)} companies")
+        raw, skipped = fetch_all(http, part, a, deadline)
+        save_json(a.raw_out, dict(shard=a.shard, fetched_at=run_at, skipped=skipped, requests=http.count,
+                                  duration_seconds=round(time.time() - t0), results=raw))
+        ok = sum(1 for v in raw.values() if v['ok'])
+        print(f"run: shard {k}/{n}: {ok} ok, {len(raw) - ok} failed, {skipped} skipped, {http.count} requests")
+        return 0
+
+    if a.raw_in:                      # merge step: results of the fetch shards
+        raw, fetch_requests = {}, 0
+        for fn in sorted(os.listdir(a.raw_in)):
+            if not fn.endswith('.json'): continue
+            d = load_json(os.path.join(a.raw_in, fn), {})
+            raw.update(d.get('results') or {})
+            skipped += d.get('skipped', 0); fetch_requests += d.get('requests', 0)
+            run_at = min(run_at, d.get('fetched_at') or run_at)
+        print(f"run: merged {len(raw)} company results from {a.raw_in}")
+    else:
+        print(f"run: checking {len(rows)} companies with a job endpoint (window {a.hours}h)")
+        try:
+            raw, skipped = fetch_all(http, rows, a, deadline)
+        except BaseException as e:
+            raw, crashed = {}, f"{type(e).__name__}: {e}"
+            print("run crashed:", crashed)
+        fetch_requests = 0
+
     seen_path = os.path.join(a.state_dir, 'seen_jobs.json')
     health_path = os.path.join(a.state_dir, 'health.json')
+    reported_path = os.path.join(a.state_dir, 'reported.json')
     seen = load_json(seen_path, {})
     health = load_json(health_path, {})
+    reported = load_json(reported_path, {})
     cutoff = now_utc() - dt.timedelta(hours=a.hours)
-    deadline = t0 + a.max_minutes * 60 if a.max_minutes else None
-    print(f"run: checking {len(rows)} companies with a job endpoint (window {a.hours}h)")
     stats = Counter()
-    results, hits, crashed = {}, [], ''
-
-    def work(r):
-        if deadline and time.time() > deadline: return r, 'skip', ''
+    results, hits = {}, []
+    by_id = {r['company_id']: r for r in rows}
+    for cid, res in raw.items():
+        r = by_id.get(cid)
+        if not r: continue
+        if not res['ok']:
+            results[cid] = dict(ok=False, error=res['error'], count=0); continue
+        jobs = [job_from_raw(j) for j in res['jobs']]
+        results[cid] = dict(ok=True, error='', count=len(jobs))
+        first_time = cid not in seen
+        known = set(seen.get(cid, []))
         try:
-            jobs = fetcher_for(r['ats'])(http, r['ats_endpoint'])
-            return r, jobs, ('' if jobs is not None else http.last_error())
+            hits += evaluate_jobs(http, r, jobs, known, first_time, cutoff, a, stats, reported)
         except Exception as e:
-            return r, None, f'exception:{type(e).__name__}'
+            print(f"  evaluate failed for {r['name']}: {type(e).__name__}: {e}")
+        seen[cid] = sorted(known | {j['id'] for j in jobs if j.get('id')})[-2000:]
 
-    try:
-        with cf.ThreadPoolExecutor(a.workers) as ex:
-            futs = [ex.submit(work, r) for r in rows]
-            for fu in cf.as_completed(futs):
-                r, jobs, err = fu.result()
-                cid = r['company_id']
-                if isinstance(jobs, str): stats['skipped'] += 1; continue
-                if jobs is None:
-                    results[cid] = dict(ok=False, error=err or 'no_data', count=0); continue
-                results[cid] = dict(ok=True, error='', count=len(jobs))
-                first_time = cid not in seen
-                known = set(seen.get(cid, []))
-                try:
-                    hits += evaluate_jobs(http, r, jobs, known, first_time, cutoff, a, stats)
-                except Exception as e:
-                    print(f"  evaluate failed for {r['name']}: {type(e).__name__}: {e}")
-                seen[cid] = sorted(known | {j['id'] for j in jobs if j.get('id')})[-2000:]
-    except BaseException as e:   # still write what we have
-        crashed = f"{type(e).__name__}: {e}"
-        print("run crashed:", crashed)
+    for_date = morning_date()
+    uniq = {h['key']: h for h in hits}
+    new_keys = set(uniq)
+    # A second run for the same morning keeps what the first one found.
+    prev = load_json(os.path.join(a.out_dir, 'latest.json'), {})
+    carried = 0
+    if (prev.get('meta') or {}).get('for_date') == for_date:
+        for h in prev.get('jobs') or []:
+            k = h.get('key') or h.get('url')
+            if k and k not in uniq: uniq[k] = h; carried += 1
+    conf_rank = {'high': 0, 'medium': 1, 'low': 2}
+    hits = sorted(uniq.values(), key=lambda h: h.get('posted_at') or '', reverse=True)
+    hits.sort(key=lambda h: h.get('fit_score') or 0, reverse=True)
+    hits.sort(key=lambda h: conf_rank.get(h.get('confidence'), 1))   # stable: confidence, then fit, then newest
+    today = today_ist()
+    for k in new_keys: reported.setdefault(k, today)
+    old = (dt.datetime.now(IST) - dt.timedelta(days=60)).strftime('%Y-%m-%d')
+    reported = {k: v for k, v in reported.items() if v >= old}
 
-    uniq = {h['url'] or (h['company'] + h['title']): h for h in hits}
-    hits = sorted(uniq.values(), key=lambda h: h['posted_at'], reverse=True)
-    hits.sort(key=lambda h: h['fit_score'], reverse=True)    # stable: best fit first, newest within
     ok = sum(1 for v in results.values() if v['ok'])
     status = ('crashed' if crashed else 'failed' if rows and not ok else
-              'partial' if (len(results) - ok or stats['skipped']) else 'ok')
-    meta = dict(version=VERSION, run_at_utc=run_at, run_finished_utc=now_utc().isoformat(),
+              'partial' if (len(results) - ok or skipped) else 'ok')
+    meta = dict(version=VERSION, for_date=for_date, run_at_utc=run_at, run_finished_utc=now_utc().isoformat(),
                 duration_seconds=round(time.time() - t0), window_hours=a.hours,
                 companies_in_list=len(all_rows), companies_with_endpoint=len(rows),
                 companies_checked=len(results), successes=ok, failures=len(results) - ok,
-                skipped_time_limit=stats['skipped'], requests=http.count, matches=len(hits),
-                dropped_for_experience=stats['dropped_experience'], status=status, error=crashed)
+                skipped_time_limit=skipped, requests=http.count + fetch_requests, matches=len(hits),
+                new_matches=len(new_keys), carried_from_earlier_run=carried,
+                matches_by_confidence=dict(Counter(h.get('confidence') or '-' for h in hits)),
+                dropped_for_experience=stats['dropped_experience'], dropped_foreign=stats['dropped_foreign'],
+                dropped_closed_or_old=stats['dropped_closed'] + stats['dropped_old_page'],
+                already_reported=stats['already_reported'], job_pages_opened=stats['pages_opened'],
+                status=status, error=crashed)
     prev_broken, now_broken = update_health(health, rows, results, run_at)
     summary = health_summary(health, all_rows, results, prev_broken, now_broken, meta)
     summary['cannot_read'] = [dict(company=r['name'], ats=r['ats'], careers_url=r.get('careers_url') or r['ats_endpoint'],
-                                   reason='site blocks automated reads') for r in blocked]
+                                   reason=BLOCKED_WHY.get(r['ats'], 'site blocks automated reads')) for r in blocked]
     summary['totals']['cannot_read'] = len(blocked)
 
     os.makedirs(a.out_dir, exist_ok=True)
-    day = today_ist()
     health_brief = dict(broken=summary['totals']['broken'],
                         newly_broken=[b['company'] for b in summary['newly_broken']], alarms=summary['alarms'])
     failed_names = [f['company'] for f in summary['failed_today']]
-    for name in (f'{day}.json', 'latest.json'):
+    for name in (f'{for_date}.json', 'latest.json'):
         save_json(os.path.join(a.out_dir, name),
                   dict(meta=meta, health=health_brief, jobs=hits, failed_companies=failed_names), indent=1)
-    for name in (f'{day}.csv', 'latest.csv'):
+    for name in (f'{for_date}.csv', 'latest.csv'):
         with open(os.path.join(a.out_dir, name), 'w', newline='', encoding='utf-8') as f:
-            w = csv.DictWriter(f, fieldnames=OUT_FIELDS); w.writeheader(); w.writerows(hits)
+            w = csv.DictWriter(f, fieldnames=OUT_FIELDS, extrasaction='ignore'); w.writeheader(); w.writerows(hits)
     save_json(os.path.join(a.out_dir, 'health.json'), summary, indent=1)
     save_json(seen_path, seen)
     save_json(health_path, health)
+    save_json(reported_path, reported)
     print(json.dumps(meta))
     if summary['alarms']: print("ALARMS:", *summary['alarms'], sep='\n  ')
     # Non-zero only when the run as a whole failed, so GitHub marks it red and emails.
@@ -1233,10 +1518,15 @@ def main():
     r.add_argument('--hours', type=int, default=24)
     r.add_argument('--allow-senior', action='store_true')
     r.add_argument('--max-minutes', type=int, default=45, help='stop starting new companies after N minutes')
+    r.add_argument('--shard', default='', help='K/N: only fetch slice K of N and write it to --raw-out')
+    r.add_argument('--raw-out', default='', help='with --shard: file for the raw fetch results')
+    r.add_argument('--raw-in', default='', help='folder of shard files: evaluate these instead of fetching')
+    u = sub.add_parser('due', help='should a scheduled run go ahead now? (writes run=true|false to GITHUB_OUTPUT)')
+    u.add_argument('--min-gap-hours', type=float, default=4)
     sub.add_parser('health')
     a = ap.parse_args()
     os.makedirs(a.state_dir, exist_ok=True)
-    sys.exit({'detect': cmd_detect, 'run': cmd_run, 'health': cmd_health}[a.cmd](a) or 0)
+    sys.exit({'detect': cmd_detect, 'run': cmd_run, 'health': cmd_health, 'due': cmd_due}[a.cmd](a) or 0)
 
 if __name__ == '__main__':
     main()

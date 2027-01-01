@@ -1,35 +1,90 @@
 name: daily-devops-jobs
 # Daily check of every company with a known job endpoint. Results land in results/latest.json,
-# results/latest.csv and results/health.json (plus dated copies) before 05:30 IST.
+# results/latest.csv and results/health.json (plus a copy named for the morning they are for).
+#
+# Why five start times: GitHub starts scheduled runs late, often by 2-5 hours (Dec 2026: the
+# 04:30 IST run started between 07:45 and 10:03 IST). The first start of the night does the work;
+# later starts exit in seconds unless that run failed or is more than 4 hours old ("due" step).
+# Why six fetch jobs: each runs on its own GitHub machine, so Workday (which rate-limits per
+# machine address) sees a sixth of the requests from each, and the whole run takes about 10 minutes.
 on:
   schedule:
-    - cron: '0 23 * * *'    # 23:00 UTC = 04:30 IST
+    - cron: '23 16 * * *'   # 21:53 IST
+    - cron: '23 18 * * *'   # 23:53 IST
+    - cron: '53 19 * * *'   # 01:23 IST
+    - cron: '23 21 * * *'   # 02:53 IST
+    - cron: '53 22 * * *'   # 04:23 IST
   workflow_dispatch:
 permissions:
   contents: write
 concurrency:
-  group: jobwatch
+  group: jobwatch-daily
   cancel-in-progress: false
 jobs:
-  run:
+  due:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 5
+    outputs:
+      run: ${{ steps.due.outputs.run }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Check companies for new DevOps / SRE / cloud roles in India
+      - id: due
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "manual run"; echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            python3 jobwatch.py due --min-gap-hours 4
+          fi
+  fetch:
+    needs: due
+    if: needs.due.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch job lists (slice ${{ matrix.shard }} of 6)
+        run: python3 jobwatch.py run --shard ${{ matrix.shard }}/6 --raw-out raw/shard-${{ matrix.shard }}.json --max-minutes 22
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw-${{ matrix.shard }}
+          path: raw/
+          retention-days: 3
+  merge:
+    needs: [due, fetch]
+    if: always() && needs.due.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: raw-*
+          merge-multiple: true
+          path: raw
+      - name: Match DevOps / SRE / cloud roles in India and write results
         id: check
         continue-on-error: true          # results are saved even if this step fails
-        timeout-minutes: 52
-        run: python3 jobwatch.py run --hours 24 --max-minutes 45
+        timeout-minutes: 25
+        run: python3 jobwatch.py run --raw-in raw --hours 48
       - name: Record run status
         if: always()
         run: |
           mkdir -p results
-          printf '{"workflow":"daily","outcome":"%s","finished_utc":"%s","run_url":"%s"}\n' \
-            "${{ steps.check.outcome }}" "$(date -u +%FT%TZ)" \
+          printf '{"workflow":"daily","outcome":"%s","fetch":"%s","finished_utc":"%s","run_url":"%s"}\n' \
+            "${{ steps.check.outcome }}" "${{ needs.fetch.result }}" "$(date -u +%FT%TZ)" \
             "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" > results/run_status.json
       - name: Save results
         if: always()
@@ -38,7 +93,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add results/ state/
           git diff --cached --quiet && exit 0
-          git commit -q -m "daily: results $(TZ=Asia/Kolkata date +%F)"
+          git commit -q -m "daily: results for $(python3 -c 'import jobwatch; print(jobwatch.morning_date())')"
           for i in 1 2 3 4 5; do
             git pull --rebase -q && git push -q && exit 0
             sleep $((i * 10))

@@ -12,12 +12,13 @@ connection. Nothing is applied to and nobody is contacted; it only reads public 
 
 | Workflow | When (IST) | What it does | Usual time |
 |---|---|---|---|
-| `detect-job-systems` | 01:00 nightly | Works through companies waiting for detection (most valuable first: AWS shortlist, AWS partners, GCCs, product, startups, services; resumable, stops after 170 min, continues the next night). With none waiting it exits in seconds, except **Sundays**, when it spends up to 40 min re-checking broken companies and companies with no job page found in the last 4 weeks. | 2–3 h when a pass is queued, then ~1 min (Sun ~40 min) |
-| `daily-devops-jobs` | 04:30 daily | Checks every company with a known job endpoint (AWS shortlist first), writes jobs and health. Stops starting new companies after 45 min. | 5–25 min |
+| `detect-job-systems` | ~13:00 daily | Works through companies waiting for detection (most valuable first: AWS shortlist, AWS partners, GCCs, product, startups, services; resumable, stops after 170 min, continues the next night). With none waiting it exits in seconds, except **Sundays**, when it spends up to 40 min re-checking broken companies and companies with no job page found in the last 4 weeks. | 2–3 h when a pass is queued, then ~1 min (Sun ~40 min) |
+| `daily-devops-jobs` | scheduled 21:53, 23:53, 01:23, 02:53 and 04:23 | The first start of the night checks every company with a known job endpoint, in six parallel fetch jobs (one GitHub machine each), then one merge job writes jobs and health. Later starts exit in seconds unless that run failed or is over 4 h old. | ~10 min |
 | `tests` | on code changes | Offline test with fake job boards on localhost. | ~1 min |
 
-Both main workflows share a concurrency group, so the daily run waits if detection is still going.
-GitHub can start scheduled runs 5–30 min late; 04:30 leaves room before 05:30.
+Why five start times: GitHub starts scheduled runs late. In Dec 2026 the single 04:30 run started
+between 07:45 and 10:03 IST, so the 05:31 routine always read the previous day's file. Detection
+moved to midday so it never holds up the night run.
 
 ### GitHub Actions minutes
 
@@ -42,9 +43,10 @@ Check real usage at GitHub > Settings > Billing and plans > Usage (Actions minut
 - `results/latest.json` and `results/latest.csv`: jobs from the newest run
 - `results/health.json`: what worked and what broke in the newest run
 - `results/run_status.json`: the workflow's own outcome (`success` / `failure`) and a link to the run
-- `results/YYYY-MM-DD.json` / `.csv`: a copy per day (IST date)
+- `results/YYYY-MM-DD.json` / `.csv`: a copy per morning (`meta.for_date`: a run after noon IST counts for the next morning)
 - `state/seen_jobs.json`: job ids already seen per company (for pages without dates)
 - `state/health.json`: per-company history used to work out health
+- `state/reported.json`: jobs already listed (kept 60 days), so a job is listed once
 
 `latest.json`:
 
@@ -70,9 +72,21 @@ broke; whatever was collected is still saved and the workflow turns red).
 
 ### Job fields
 
-- `reason`: `posted_in_window` when the job system gives a posting date inside the last 24 h;
-  `new_since_last_run` for pages with no dates (a job id not seen before; the first time a page
-  is read its jobs are only recorded, not listed).
+- `reason`: `posted_in_window` when the job system gives a posting date inside the window
+  (48 h in the daily workflow); `new_since_last_run` for pages with no dates (a job id not seen
+  before; the first time a page is read its jobs are only recorded, not listed).
+- `confidence`: `high` = the job system itself gave a recent posting date; `medium` = no date
+  from the job system, but the job's own page gives a posting date in the last 21 days;
+  `low` = a new link on a careers page that nothing else confirms (check it by hand). Jobs are
+  sorted by confidence, then fit, then newest.
+- Plain careers pages: a link counts as a job only if its text reads like a job title (has
+  engineer, administrator, architect, …, and no "consulting", "services", "hire", …) and its
+  address looks like a job page (not /blog/, /services/, /case-studies/, /hire-…). Undated
+  matches are dropped when the title or address names a place outside India, and their job page
+  is opened (up to 150 a run): dropped if it says closed, is past `validThrough`, is older than
+  21 days, or its schema.org address is outside India.
+- `meta` also has `for_date`, `new_matches`, `carried_from_earlier_run`, `matches_by_confidence`,
+  `dropped_foreign`, `dropped_closed_or_old`, `already_reported`, `job_pages_opened`.
 - `fit_score` (0–100): Terraform 15, Kubernetes/EKS/Helm 15, AWS 13, Docker 12, Linux 12,
   Prometheus 10, Grafana 8, plus 15 when the title itself is DevOps/SRE/platform/cloud/infra.
   Lambda and DynamoDB are not boosted. Jobs are sorted best fit first, newest within.
@@ -206,17 +220,18 @@ Daily endpoints used:
 | Lever | `api.lever.co/v0/postings/<slug>?mode=json` | `createdAt` | in list; `salaryRange` |
 | Ashby | `api.ashbyhq.com/posting-api/job-board/<slug>?includeCompensation=true` | `publishedAt` | in list; compensation |
 | SmartRecruiters | `api.smartrecruiters.com/v1/companies/<id>/postings?country=in` | `releasedDate` | detail call for matches |
-| Workday | `POST <tenant>.wdN.myworkdayjobs.com/wday/cxs/<tenant>/<site>/jobs` (searches devops, SRE, cloud, …) | "Posted Today/Yesterday" | detail call for matches |
+| Workday | `POST <tenant>.wdN.myworkdayjobs.com/wday/cxs/<tenant>/<site>/jobs` (one OR search: devops OR sre OR "site reliability" OR …, up to 3 pages) | "Posted Today/Yesterday" | detail call for matches |
+| SuccessFactors career sites ("RMK", on the company's own domain) | `<careers host>/search/?q=<keyword>&sortColumn=referencedate&sortDirection=desc` | row date | none |
 | Phenom | `POST <careers host>/widgets` (site search, country = India; devops, SRE, cloud, …) | `postedDate` | teaser in list |
 | Oracle Recruiting Cloud | `<pod>.fa.<dc>.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions` (keyword searches) | `PostedDate` | short description |
-| Keka | `<slug>.keka.com/careers/api/embedjobs/default/active/<portal id>` | `publishedOn` | in list; experience |
-| Zoho Recruit | the careers page's embedded job list (`<input id="jobs">`) | `Date_Opened` | in list; experience |
+| Keka | `<slug>.keka.com/careers/api/embedjobs/default/active/<portal id>` (id from the page shell or its logo path) | `publishedOn` | in list; experience |
+| Zoho Recruit | the careers page's embedded job list (`<input id="jobs">`); tries .com and .eu when .in says "does not exist" | `Date_Opened` | in list; experience |
 | Freshteam | `<slug>.freshteam.com/hire/widgets/jobs.json` | `created_at` | in list |
 | Breezy | `<slug>.breezy.hr/json` | `published_date` | salary |
 | Recruitee | `<slug>.recruitee.com/api/offers/` | `published_at` | in list |
 | Radancy (TalentBrew) | `<careers host>/<lang>/search-jobs?k=<keyword>` (job links) | none → seen-jobs file | none |
-| iCIMS, Workable, SuccessFactors, plain pages | the page HTML (JSON-LD JobPosting + link texts) | none → seen-jobs file | JSON-LD only |
-| Darwinbox | **not read**: Darwinbox's Cloudflare firewall answers 403 to every automated client. These companies are listed in `results/health.json` under `cannot_read` for a manual check. | | |
+| Workable, plain pages | the page HTML (JSON-LD JobPosting + job-like links) | none → seen-jobs file, then the job's own page | JSON-LD only |
+| Darwinbox, iCIMS, SuccessFactors login pages | **not read** (Darwinbox: Cloudflare answers 403; iCIMS: job-site names give no address to GitHub's machines; bare `career{N}.successfactors.com`: no job list without a browser). Listed in `results/health.json` under `cannot_read`. | | |
 
 ## Known limits
 
@@ -224,8 +239,10 @@ Daily endpoints used:
   `no_endpoint_found` here and are covered by the daily job-board search instead.
 - Darwinbox career sites block automated reads (see above). Eightfold career sites (e.g.
   Qualcomm, Amgen) keep their job API closed ("Not authorized"), so they stay as plain pages.
-- Workday sometimes answers 429 (too many requests) to GitHub's runners; all Workday tenants
-  share one request queue (one request per 0.35 s) and 429s are retried with backoff.
+- Workday sits behind Cloudflare, which refuses (429) most requests from many GitHub runner
+  addresses whatever the pacing (tested 1 Jan 2027: 3 s, 6 s and 10 s gaps all mostly refused).
+  Coverage depends on which machines a run gets: one search per tenant, spread over six fetch
+  jobs, plus one slower retry pass per job. Expect part of Workday to be missing on any night.
 - Plain-page companies (`html`) only show jobs whose title appears as a link on the page;
   pages built with JavaScript may show none.
 - Experience and salary come from free text and can be missed or misread; check the posting.
