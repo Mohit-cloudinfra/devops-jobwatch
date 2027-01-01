@@ -1517,8 +1517,11 @@ def cmd_run(a):
             results[cid] = dict(ok=False, error=res['error'], count=0); continue
         jobs = [job_from_raw(j) for j in res['jobs']]
         results[cid] = dict(ok=True, error='', count=len(jobs))
-        first_time = cid not in seen
         known = set(seen.get(cid, []))
+        # First read of this board: nothing is "new" yet. That includes a company whose job system
+        # just changed (e.g. a plain page that is now read through its Zoho board): none of the
+        # ids it lists were seen before.
+        first_time = cid not in seen or bool(jobs) and not known.intersection(j['id'] for j in jobs if j.get('id'))
         try:
             hits += evaluate_jobs(http, r, jobs, known, first_time, cutoff, a, stats, reported)
         except Exception as e:
