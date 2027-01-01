@@ -1306,9 +1306,7 @@ OUT_FIELDS = ['company', 'category', 'tags', 'title', 'location', 'url', 'ats', 
               'experience_fit', 'salary_text', 'salary_lpa_min', 'salary_lpa_max', 'salary_10lpa_plus']
 
 def job_to_raw(j):
-    j = dict(j)
-    if isinstance(j.get('posted_at'), dt.datetime): j['posted_at'] = j['posted_at'].isoformat()
-    return j
+    return {k: (v.isoformat() if isinstance(v, (dt.datetime, dt.date)) else v) for k, v in j.items()}
 
 def job_from_raw(j):
     j = dict(j)
