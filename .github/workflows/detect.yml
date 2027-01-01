@@ -1,11 +1,11 @@
 name: detect-job-systems
-# Nightly at 01:00 IST. Until every company has been checked once, it works through the list
+# Daily at about 13:00 IST (kept away from the night-time daily runs). Until every company has been checked once, it works through the list
 # (resumable, stops after 170 min and continues the next night). After that it exits in seconds,
 # except on Sundays (IST), when it spends up to 40 min re-checking broken companies and
 # companies with no job page found in the last 4 weeks. Manual run: Actions tab > Run workflow.
 on:
   schedule:
-    - cron: '30 19 * * *'   # 19:30 UTC = 01:00 IST
+    - cron: '37 7 * * *'    # 07:37 UTC = 13:07 IST
   workflow_dispatch:
     inputs:
       redo:
@@ -19,7 +19,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: jobwatch
+  group: jobwatch-detect
   cancel-in-progress: false
 jobs:
   detect:
