@@ -1,0 +1,194 @@
+==== WORKDAY
+Barry-Wehmiller           429 0.04s total= ra=None srv=cloudflare <!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        body {
+            text-align
+Nationwide                429 0.02s total= ra=None srv=cloudflare <!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        body {
+            text-align
+Trimble                   429 0.02s total= ra=None srv=cloudflare <!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        body {
+            text-align
+Terex Corporation         429 0.02s total= ra=None srv=cloudflare <!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        body {
+            text-align
+SOTI                      429 0.36s total= ra=None srv=cloudflare <!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        body {
+            text-align
+Amgen                     429 0.02s total= ra=None srv=cloudflare <!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        body {
+            text-align
+DePuy Synthes             429 0.04s total= ra=None srv=cloudflare <!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        body {
+            text-align
+Axalta                    429 0.05s total= ra=None srv=cloudflare <!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        body {
+            text-align
+Levi Strauss & Co.        429 0.03s total= ra=None srv=cloudflare <!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        body {
+            text-align
+Sony                      429 0.03s total= ra=None srv=cloudflare <!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        body {
+            text-align
+Invesco                   429 0.02s total= ra=None srv=cloudflare <!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        body {
+            text-align
+Kaleris                   200 0.36s total=2 ra=None srv=cloudflare 
+Puma Energy               200 0.96s total=1 ra=None srv=cloudflare 
+Gilead Sciences           200 0.65s total=11 ra=None srv=cloudflare 
+T-Mobile US               200 0.7s total=14 ra=None srv=cloudflare 
+Citi                      429 0.02s total= ra=None srv=cloudflare <!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        body {
+            text-align
+-- burst to one tenant
+devops 200 0.53 2 None
+kubernetes 200 0.56 3 None
+devops kubernetes 200 0.52 0 None
+devops OR kubernetes 200 0.54 5 None
+site reliability 200 0.75 26 None
+cloud 429 0.04 <!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        body {
+            text-align: center;
+           None
+sre 429 0.03 <!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        body {
+            text-align: center;
+           None
+-- facets on citi
+429 0.04
+-- 30 rapid requests across tenants, 0.35 s gap
+{429: 26, 200: 4}
+==== ICIMS
+Atlassian 404 0.25 https://statuspage.icims.com/jobs/search?ss=1&searchKeyword=devops&in_iframe=1 
+   dns 52.85.193.34
+Bruker 0 0.09 https://englishcareers-bruker.icims.com/jobs/search?ss=1&searchKeyword=devops&in_iframe=1 URLError: [Errno -2] Name or service not known
+   dns fail [Errno -5] No address associated with hostname
+Catalyst Brands 0 0.02 https://careers-catalystbrand.icims.com/jobs/search?ss=1&searchKeyword=devops&in_iframe=1 URLError: [Errno -2] Name or service not known
+   dns fail [Errno -5] No address associated with hostname
+GitHub 404 0.09 https://statuspage.icims.com/jobs/search?ss=1&searchKeyword=devops&in_iframe=1 
+   dns 52.85.193.60
+Granicus 0 0.03 https://careers-granicus.icims.com/jobs/search?ss=1&searchKeyword=devops&in_iframe=1 URLError: [Errno -2] Name or service not known
+   dns fail [Errno -5] No address associated with hostname
+HealthEdge 0 0.03 https://careers-healthedge.icims.com/jobs/search?ss=1&searchKeyword=devops&in_iframe=1 URLError: [Errno -2] Name or service not known
+   dns fail [Errno -5] No address associated with hostname
+Hyland 0 0.03 https://careers-hyland.icims.com/jobs/search?ss=1&searchKeyword=devops&in_iframe=1 URLError: [Errno -2] Name or service not known
+   dns fail [Errno -5] No address associated with hostname
+iCIMS 0 0.1 https://cdn31.icims.com/jobs/search?ss=1&searchKeyword=devops&in_iframe=1 URLError: [Errno -2] Name or service not known
+   dns fail [Errno -5] No address associated with hostname
+IDEMIA 0 0.04 https://uscareers-idemia.icims.com/jobs/search?ss=1&searchKeyword=devops&in_iframe=1 URLError: [Errno -2] Name or service not known
+   dns fail [Errno -5] No address associated with hostname
+Kemin Industries 0 0.03 https://careers-kemin.icims.com/jobs/search?ss=1&searchKeyword=devops&in_iframe=1 URLError: [Errno -2] Name or service not known
+   dns fail [Errno -5] No address associated with hostname
+==== SUCCESSFACTORS
+adidas                 200 0.96s https://jobs.adidas-group.com/search/?q=devops&locationsearch=India rmk=True jobs=100
+    e.g. ('/job/Bogota-Lider-comercial-piso-de-venta-FO-Outlet-Americas-2-Bogot%C3%A1-Dist/1463209833/', 'Lider comercial piso de venta - FO Outlet Americas 2 Bogotá')
+    dates ['\t', 'Jan 1, 2027\n\t\t\t\t\t\t\t\t\t\t\t\t', 'Jan 1, 2027\n\t\t\t\t\t\t\t\t\t\t\t\t']
+Advanced Energy        200 0.55s https://www.advancedenergy.com/en-us/search/#/ rmk=False jobs=0
+ADVANZ PHARMA          404 0.44s https://www.advanzpharma.com/search/?q=devops&locationsearch=India rmk= jobs=
+AGCO Corporation       200 0.4s https://careers.agcocorp.com/search/?q=devops&locationsearch=India rmk=True jobs=12
+    e.g. ('/job/Pune-Developer%2C-Salesforce-DevOps-Engineering-MH/1440766200/', '\n                    Developer, Salesforce DevOps Engineering\n                ')
+    dates []
+Alcatel Lucent Enterpr 200 1.31s https://www.al-enterprise.com/en/search?q=devops&locationsearch=India rmk=False jobs=0
+Alstom                 200 1.04s https://www.alstom.com/search?q=devops&locationsearch=India rmk=False jobs=0
+American Airlines      200 0.32s https://jobs.aa.com/search/?q=devops&locationsearch=India rmk=True jobs=0
+Ametek                 200 0.31s https://jobs.ametek.com/search/?q=devops&locationsearch=India rmk=True jobs=12
+    e.g. ('/job/Bangalore-Senior-Engineer%2C-Dev-Sec-Ops-%28India%29-KA-560048/1457483200/', 'Senior Engineer, Dev Sec Ops (India)')
+    dates ['Dec 10, 2026\n\t\t\t\t\t\t\t\t\t\t\t\t\t                ', 'Dec 10, 2026\n\t\t\t\t\t\t\t\t\t\t\t\t', 'Dec 10, 2026\n\t\t\t\t\t\t\t\t\t\t\t\t\t                ']
+Amway                  200 0.41s https://jobs.amway.com/search/?q=devops&locationsearch=India rmk=True jobs=0
+Andritz                200 0.84s https://careers.andritz.com/search/?q=devops&locationsearch=India rmk=True jobs=0
+ArisGlobal             404 1.13s https://www.arisglobal.com/search/?q=devops&locationsearch=India rmk= jobs=
+Arjo                   403 0.2s https://www.arjo.com/search/?q=devops&locationsearch=India rmk= jobs=
+AT&S                   200 0.79s https://career.ats.net/search/?q=devops&locationsearch=India rmk=True jobs=3
+    e.g. ('/job/Kulim-Senior-Specialist-Specialist-Plant-Engineering-%28SRSF-ENEPIG%29/1393624433/', '\n                    Senior Specialist/ Specialist - Plant Engineering (SRSF ENEPIG)\n                ')
+    dates []
+Atlas Copco            404 1.99s http://www.atlascopcogroup.com/search/?q=devops&locationsearch=India rmk= jobs=
+Avaya                  200 0.55s https://careers.avaya.com/search/?q=devops&locationsearch=India rmk=True jobs=4
+    e.g. ('/job/Pune-Software-Consulting-Engineer/1455015633/', 'Software Consulting Engineer')
+    dates ['\t', 'Dec 5, 2026\n\t\t\t\t\t\t\t\t\t\t\t\t\t                ', 'Dec 5, 2026\n\t\t\t\t\t\t\t\t\t\t\t\t']
+Ball Corporation       200 10.19s https://jobs.ball.com/ rmk=True jobs=0
+Barco                  200 0.62s https://jobs.barco.com/search/?q=devops&locationsearch=India rmk=True jobs=14
+    e.g. ('/job/Noida-Lead-Software-Engineer-DevOps-UP/1422718133/', 'Lead Software Engineer - DevOps')
+    dates ['Dec 4, 2026\n\t\t\t\t\t\t\t\t\t\t\t\t\t                ', 'Dec 27, 2026\n\t\t\t\t\t\t\t\t\t\t\t\t\t                ', 'Dec 27, 2026\n\t\t\t\t\t\t\t\t\t\t\t\t\t                ']
+Barry Callebaut        200 0.68s https://jobs.barry-callebaut.com/?q=devops&locationsearch=India rmk=True jobs=0
+BASF                   200 1.25s https://basf.jobs/search/?q=devops&locationsearch=India rmk=True jobs=0
+Bayer                  200 0.94s https://www.bayer.com/search?q=devops&locationsearch=India rmk=False jobs=0
+BCD Travel             200 0.86s https://jobs.bcdtravel.com/search/?q=devops&locationsearch=India rmk=True jobs=0
+Bekaert                200 0.5s https://jobs.bekaert.com/search/?q=devops&locationsearch=India rmk=True jobs=20
+    e.g. ('/job/Jiangyin-Assistant-Mechanical-Engineer/1462844033/', 'Assistant Mechanical Engineer')
+    dates ['\t', 'Jan 1, 2027\n\t\t\t\t\t\t\t\t\t\t\t\t\t                ', 'Jan 1, 2027\n\t\t\t\t\t\t\t\t\t\t\t\t']
+Belden                 200 0.36s https://www.belden.com/search?q=devops&locationsearch=India rmk=False jobs=0
+Bombardier             200 0.61s https://jobs.bombardier.com/search/?q=devops&locationsearch=India rmk=True jobs=0
+Bonfiglioli            404 0.88s https://www.bonfiglioli.com/search/?q=devops&locationsearch=India rmk= jobs=
+==== KEKA no_data
+iBase-t 200 https://ibaset.keka.com/careers/ 4224 uuids ['04a534a1-0603-4e49-affd-e2a20983a621', '04a534a1-0603-4e49-affd-e2a20983a621']
+   ctx <a id="home" class="navbar-brand mt-0">                 <img class="org-logo w-50" alt="Keka Hire" src="/ats/documents/04a534a1-0603-4e49-affd-e2a20983a621/orglogo/35cb581c893b4cb
+Awfis 200 https://awfis.keka.com/careers/ 4199 uuids ['0d7c8703-f6ae-46fc-8058-8e4874ed3070', '0d7c8703-f6ae-46fc-8058-8e4874ed3070']
+   ctx <a id="home" class="navbar-brand mt-0">                 <img class="org-logo w-50" alt="Keka Hire" src="/ats/documents/0d7c8703-f6ae-46fc-8058-8e4874ed3070/orglogo/d095bc37712e4c6
+HealthAsyst 200 https://healthasyst.keka.com/careers/ 4726 uuids ['fe7344d1-1c3f-4c9e-bcb2-c076888186f5']
+   ctx <a id="home" class="navbar-brand mt-0">                 <img class="org-logo w-50" alt="Keka Hire" src="/ats/documents/fe7344d1-1c3f-4c9e-bcb2-c076888186f5/orglogo/9ba74d7d8f284b3
+Infilect 200 https://infilect.keka.com/careers/ 4726 uuids ['b8544583-ca7e-4341-a32c-814a2233a94f']
+   ctx <a id="home" class="navbar-brand mt-0">                 <img class="org-logo w-50" alt="Keka Hire" src="/ats/documents/b8544583-ca7e-4341-a32c-814a2233a94f/orglogo/9d5d43fc676046d
+Ripik.AI 200 https://ripiktechnologyprivatelimited.keka.com/careers/ 4506 uuids []
+   head <!DOCTYPE html>  <html> <head><link rel="preconnect" href="https://cdn.keka.com/careers/v/2026/" />     <meta charset="utf-8" />     <base href="/careers/" id="baseHref" />     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">     <link re
+MiHup 200 https://mihup.keka.com/careers/ 4573 uuids ['a098d8b7-d7c6-4bf6-af8d-51a49826e4f9']
+   ctx <a id="home" class="navbar-brand mt-0">                 <img class="org-logo w-50" alt="Keka Hire" src="/ats/documents/a098d8b7-d7c6-4bf6-af8d-51a49826e4f9/orglogo/ab1c91345ba5453
+==== ZOHO no_data
+Soroco 200 https://soroco.zohorecruit.in/jobs/Careers 2590 no jobs input 
+GroMo 200 https://gromo.zohorecruit.in/jobs/Careers 2589 no jobs input 
+Increff 200 https://increff.zohorecruit.in/jobs/Careers 2591 no jobs input 
+Inshorts 200 https://inshorts.zohorecruit.in/jobs/Careers 2592 no jobs input 
