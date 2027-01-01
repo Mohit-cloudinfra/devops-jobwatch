@@ -229,9 +229,21 @@ Daily endpoints used:
 | Freshteam | `<slug>.freshteam.com/hire/widgets/jobs.json` | `created_at` | in list |
 | Breezy | `<slug>.breezy.hr/json` | `published_date` | salary |
 | Recruitee | `<slug>.recruitee.com/api/offers/` | `published_at` | in list |
+| BambooHR | `<slug>.bamboohr.com/careers/list` | detail call `datePosted` for matching titles | none |
 | Radancy (TalentBrew) | `<careers host>/<lang>/search-jobs?k=<keyword>` (job links) | none → seen-jobs file | none |
 | Workable, plain pages | the page HTML (JSON-LD JobPosting + job-like links) | none → seen-jobs file, then the job's own page | JSON-LD only |
 | Darwinbox, iCIMS, SuccessFactors login pages | **not read** (Darwinbox: Cloudflare answers 403; iCIMS: job-site names give no address to GitHub's machines; bare `career{N}.successfactors.com`: no job list without a browser). Listed in `results/health.json` under `cannot_read`. | | |
+
+### Extra board lookup (Jan 2027)
+
+`python3 jobwatch.py detect --more-probes` (Actions > detect-job-systems > Run workflow > tick
+*more_probes*) looks for Keka, Zoho Recruit, Freshteam, Recruitee and Breezy boards under the
+names of companies with no job system found and of plain careers-page companies. Keka and Zoho
+answer for any name, so a board counts only if its page names the company and its job list loads;
+the others must list an India location. Resumable (`state/probed_more.json`). New companies going
+through detection get the same lookups. Tested on a sample first: about 3% of companies with no
+job system and 7% of plain careers pages had such a board. Sitemaps were tested too (17% list job
+pages, almost none with fresh dates) and are not used.
 
 ## Known limits
 
@@ -239,10 +251,11 @@ Daily endpoints used:
   `no_endpoint_found` here and are covered by the daily job-board search instead.
 - Darwinbox career sites block automated reads (see above). Eightfold career sites (e.g.
   Qualcomm, Amgen) keep their job API closed ("Not authorized"), so they stay as plain pages.
-- Workday sits behind Cloudflare, which refuses (429) most requests from many GitHub runner
-  addresses whatever the pacing (tested 1 Jan 2027: 3 s, 6 s and 10 s gaps all mostly refused).
-  Coverage depends on which machines a run gets: one search per tenant, spread over six fetch
-  jobs, plus one slower retry pass per job. Expect part of Workday to be missing on any night.
+- Workday sits behind Cloudflare, which refuses (429) most requests from GitHub's machines
+  whatever the pacing (tested 1 Jan 2027: 3 s, 6 s and 10 s gaps all mostly refused). jobwatch
+  respects that: one search per tenant from one machine, one retry after a pause, and the rest
+  wait for the next run. Expect most Workday companies to be missing on any night; their roles
+  usually also appear on LinkedIn and Naukri, which the daily job-board search covers.
 - Plain-page companies (`html`) only show jobs whose title appears as a link on the page;
   pages built with JavaScript may show none.
 - Experience and salary come from free text and can be missed or misread; check the posting.

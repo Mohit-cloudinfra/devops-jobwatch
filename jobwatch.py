@@ -37,8 +37,9 @@ BLOCKED_WHY = {
     'successfactors': 'SuccessFactors login page only; job list needs a browser',
 }
 # Slower pacing for shared public lookup services used to find company websites.
-# Workday sits behind Cloudflare, which answers 429 to GitHub runner addresses after a few quick
-# requests (seen 2027-01-01: 26 of 30 refused at 0.35 s apart). One search per tenant, spaced out.
+# Workday sits behind Cloudflare, which answers 429 (too many requests) to most requests from
+# GitHub's machines (seen 2027-01-01, at any pacing). One search per tenant, spaced out, from one
+# machine; refused tenants get one retry after a pause and are otherwise left for the next run.
 HOST_INTERVAL = {'www.wikidata.org': 1.5, 'autocomplete.clearbit.com': 0.6, 'myworkdayjobs.com': 1.5}
 # Platforms that rate-limit one client across all of their tenants (Workday answered 429 when many
 # tenants were read in parallel): their tenants share one request queue.
@@ -610,6 +611,25 @@ def fetch_recruitee(http, ep):
                         desc=strip_html(j.get('description', '') + ' ' + j.get('requirements', ''))))
     return out
 
+def fetch_bamboohr(http, ep):
+    """BambooHR careers: https://{slug}.bamboohr.com/careers/list (JSON). The list has no dates, so
+    the few jobs whose title matches get their detail call, which carries datePosted."""
+    st, d = http.json(ep)
+    if not isinstance(d, dict) or 'result' not in d: return None
+    base = ep.rsplit('/list', 1)[0]
+    out = []
+    for j in d.get('result') or []:
+        loc = j.get('atsLocation') or j.get('location') or {}
+        place = ', '.join(str(x) for x in (loc.get('city'), loc.get('state'), loc.get('country')) if x) if isinstance(loc, dict) else ''
+        if j.get('isRemote'): place = (place + ' remote').strip()
+        title, jid = j.get('jobOpeningName', ''), str(j.get('id', ''))
+        posted = None
+        if TITLE_RE.search(title):
+            st2, dd = http.json(f"{base}/{jid}/detail")
+            posted = parse_date_any(((dd or {}).get('result') or {}).get('jobOpening', {}).get('datePosted')) if isinstance(dd, dict) else None
+        out.append(dict(id=jid, title=title, location=place, url=f"{base}/{jid}", posted_at=posted))
+    return out
+
 RMK_SEARCHES = ["devops", "site reliability", "kubernetes", "cloud", "platform", "linux", "infrastructure"]
 RMK_ROW_RE = re.compile(r'<tr[^>]*class="[^"]*data-row[^"]*"[^>]*>(.*?)</tr>', re.S | re.I)
 def fetch_rmk(http, ep):
@@ -645,7 +665,7 @@ FETCHERS = {'greenhouse': fetch_greenhouse, 'lever': fetch_lever, 'lever_eu': fe
             'ashby': fetch_ashby, 'smartrecruiters': fetch_smartrecruiters,
             'workday': fetch_workday, 'html': fetch_html, 'zoho': fetch_zoho, 'freshteam': fetch_freshteam,
             'phenom': fetch_phenom, 'oracle': fetch_oracle, 'keka': fetch_keka, 'radancy': fetch_radancy, 'breezy': fetch_breezy,
-            'recruitee': fetch_recruitee, 'rmk': fetch_rmk}
+            'recruitee': fetch_recruitee, 'rmk': fetch_rmk, 'bamboohr': fetch_bamboohr}
 # Hosted job pages with no reader of their own (iCIMS, Workable, SuccessFactors) are read as plain pages.
 def fetcher_for(ats): return FETCHERS.get(ats, fetch_html)
 DATED_ATS = ('greenhouse', 'lever', 'lever_eu', 'ashby', 'smartrecruiters', 'workday', 'phenom', 'oracle',
@@ -741,6 +761,7 @@ ATS_PATTERNS = [  # (ats, regex on careers page HTML/links); earlier entries win
     ('keka', re.compile(r'([a-z0-9-]+)\.keka\.com/careers', re.I)),
     ('breezy', re.compile(r'([a-z0-9-]+)\.breezy\.hr', re.I)),
     ('recruitee', re.compile(r'([a-z0-9-]+)\.recruitee\.com', re.I)),
+    ('bamboohr', re.compile(r'([a-z0-9-]+)\.bamboohr\.com/(?:careers|jobs)', re.I)),
     ('oracle', re.compile(r'([a-z0-9-]+\.fa(?:\.[a-z0-9-]+)?\.oraclecloud\.com)/hcmUI/CandidateExperience/[A-Za-z_-]+/sites/([A-Za-z0-9_]+)', re.I)),
     ('workday', re.compile(r'([a-z0-9-]+)\.(wd\d+)\.myworkdayjobs\.com/(?:[a-z]{2}-[A-Z]{2}/)?([A-Za-z0-9_-]+)', re.I)),
     ('darwinbox', re.compile(r'([a-z0-9-]+)\.darwinbox\.(?:in|com)', re.I)),
@@ -784,6 +805,7 @@ def endpoint_from_detection(ats, m):
              'freshteam': f"https://{slug}.freshteam.com/hire/widgets/jobs.json",
              'breezy': f"https://{slug}.breezy.hr/json",
              'recruitee': f"https://{slug}.recruitee.com/api/offers/",
+             'bamboohr': f"https://{slug}.bamboohr.com/careers/list",
              'icims': f"https://{slug}.icims.com/jobs/search?ss=1&searchKeyword=devops&in_iframe=1",
              'workable': f"https://apply.workable.com/{slug}/",
              'successfactors': f"https://{slug}"}
@@ -942,6 +964,64 @@ def verify_probe(http, ats, slug, company):
     if any(INDIA_RE.search(j['location'] or '') for j in jobs): return ep
     return None
 
+EXTRA_PROBES = ('keka', 'zoho', 'freshteam', 'recruitee', 'breezy')
+def probe_board(http, ats, slug, company):
+    """Boards common at Indian startups and services firms, found by company name. Keka and Zoho
+    answer for any name, so their page must name the company and the job list must load; the
+    others must list at least one India location. Returns the endpoint or None."""
+    if ats == 'keka':
+        ep = f"https://{slug}.keka.com/careers/"
+        st, txt = http.get(ep, accept="text/html", timeout=10, tries=1)
+        if st != 200 or f"{slug}.keka.com" not in http.final_url(ep) or not name_on_page(txt, company): return None
+        return ep if fetch_keka(http, ep) is not None else None
+    if ats == 'zoho':
+        for dom in ('in', 'com'):
+            ep = f"https://{slug}.zohorecruit.{dom}/jobs/Careers"
+            st, txt = http.get(ep, accept="text/html", timeout=10, tries=1)
+            if st != 200 or 'does not exist' in txt[:20000] or 'zohorecruit' not in http.final_url(ep): continue
+            if name_on_page(txt, company) and fetch_zoho(http, ep) is not None: return ep
+        return None
+    ep = {'freshteam': f"https://{slug}.freshteam.com/hire/widgets/jobs.json",
+          'recruitee': f"https://{slug}.recruitee.com/api/offers/",
+          'breezy': f"https://{slug}.breezy.hr/json"}[ats]
+    jobs = FETCHERS[ats](http, ep)
+    return ep if jobs and any(INDIA_RE.search(j.get('location') or '') for j in jobs) else None
+
+def cmd_probe_more(a, http, rows):
+    """One-off, resumable: look for Keka / Zoho / Freshteam / Recruitee / Breezy boards for companies
+    with no job system found and for plain careers pages (tested 1 Jan 2027 on a sample: about 3% of
+    the first group and 7% of the second have one). Plain-page companies keep their page if none."""
+    done_path = os.path.join(a.state_dir, 'probed_more.json')
+    done = load_json(done_path, {})
+    todo = [r for r in rows if r['company_id'] not in done and (not r['ats'] or r['ats'] == 'html')]
+    todo.sort(key=detect_priority)
+    if a.limit: todo = todo[:a.limit]
+    print(f"detect[more-probes]: {len(todo)} companies to check")
+    t0, n, found = time.time(), 0, Counter()
+    deadline = t0 + a.max_minutes * 60 if a.max_minutes else None
+    stamp = today_ist()
+    def work(r):
+        if deadline and time.time() > deadline: return r, None
+        for slug in slug_candidates(r['name']):
+            for ats in EXTRA_PROBES:
+                try: ep = probe_board(http, ats, slug, r['name'])
+                except Exception: ep = None
+                if ep: return r, (ats, slug, ep)
+        return r, ()
+    with cf.ThreadPoolExecutor(a.workers) as ex:
+        for r, hit in ex.map(work, todo):
+            if hit is None: continue
+            done[r['company_id']] = stamp; n += 1
+            if hit:
+                r.update(ats=hit[0], ats_slug=hit[1], ats_endpoint=hit[2], detect_status='probe_verified', detected_at=stamp)
+                found[hit[0]] += 1
+            if n % 200 == 0:
+                write_companies(a.companies, rows); save_json(done_path, done)
+                print(f"  {n}/{len(todo)}  {time.time() - t0:.0f}s  found={dict(found)}  requests={http.count}")
+    write_companies(a.companies, rows); save_json(done_path, done)
+    print(f"more-probes done in {time.time() - t0:.0f}s: {n} checked, found {dict(found)}, {http.count} requests")
+    return 0
+
 def load_directory(http, cache_path):
     """name -> [(ats, slug)] from the public ATS directory (cached locally)."""
     if not os.path.exists(cache_path):
@@ -1003,8 +1083,8 @@ def detect_one(http, row, directory, probe):
         # 4) probe likely slugs on the open ATS APIs, accept only verified boards
         if probe:
             for slug in slug_candidates(name):
-                for ats in ('greenhouse', 'lever', 'ashby', 'smartrecruiters'):
-                    ep = verify_probe(http, ats, slug, name)
+                for ats in ('greenhouse', 'lever', 'ashby', 'smartrecruiters') + EXTRA_PROBES:
+                    ep = verify_probe(http, ats, slug, name) if ats not in EXTRA_PROBES else probe_board(http, ats, slug, name)
                     if ep:
                         return dict(ats=ats, ats_slug=slug, ats_endpoint=ep, detect_status='probe_verified', **extra)
     # 5) careers page with no known job system: watch the page itself
@@ -1043,6 +1123,7 @@ def pick_detect_rows(rows, a, health):
 def cmd_detect(a):
     http = Http(a.interval)
     rows = read_companies(a.companies)
+    if a.more_probes: return cmd_probe_more(a, http, rows)
     health = load_json(os.path.join(a.state_dir, 'health.json'), {})
     todo, mode = pick_detect_rows(rows, a, health)
     if a.limit: todo = todo[:a.limit]
@@ -1378,7 +1459,9 @@ def cmd_run(a):
 
     if a.shard:                       # fetch only one slice and hand it to the merge step
         k, n = (int(x) for x in a.shard.split('/'))
-        part = rows[k::n]
+        # Workday companies all stay in slice 0, so Workday sees one machine reading at its own pace
+        others = [r for r in rows if r['ats'] != 'workday']
+        part = others[k::n] + ([r for r in rows if r['ats'] == 'workday'] if k == 0 else [])
         print(f"run: shard {k}/{n}: fetching {len(part)} companies")
         raw, skipped = fetch_all(http, part, a, deadline)
         os.makedirs(os.path.dirname(os.path.abspath(a.raw_out)), exist_ok=True)
@@ -1513,6 +1596,7 @@ def main():
     d.add_argument('--auto', action='store_true', help='pending first; maintenance on Sundays (IST)')
     d.add_argument('--maintenance', action='store_true', help='re-check broken and stale companies now')
     d.add_argument('--no-probe', action='store_true')
+    d.add_argument('--more-probes', action='store_true', help='one-off: look for Keka/Zoho/Freshteam/Recruitee/Breezy boards by name')
     d.add_argument('--max-minutes', type=int, default=0, help='stop after N minutes; rerun continues')
     d.add_argument('--maintenance-minutes', type=int, default=40, help='time budget for Sunday maintenance')
     r = sub.add_parser('run')
