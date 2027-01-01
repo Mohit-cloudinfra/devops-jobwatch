@@ -417,8 +417,8 @@ def fetch_html(http, ep):
         label = html.unescape(re.sub(r'<[^>]+>', ' ', label)).strip()
         label = re.sub(r'\s+', ' ', label)
         if 4 < len(label) < 140 and TITLE_RE.search(label):
-            url = urllib.parse.urljoin(ep, html.unescape(href)).split('#')[0]
-            if looks_like_job_link(label, url):
+            url = urllib.parse.urljoin(ep, html.unescape(href))   # id keeps any #fragment, as before 2.2
+            if looks_like_job_link(label, url.split('#')[0]):
                 out.append(dict(id=url, title=label, location='', url=url, posted_at=None))
     return out
 
