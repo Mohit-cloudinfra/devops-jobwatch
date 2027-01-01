@@ -37,8 +37,9 @@ BLOCKED_WHY = {
     'successfactors': 'SuccessFactors login page only; job list needs a browser',
 }
 # Slower pacing for shared public lookup services used to find company websites.
-# Workday sits behind Cloudflare, which answers 429 to GitHub runner addresses after a few quick
-# requests (seen 2027-01-01: 26 of 30 refused at 0.35 s apart). One search per tenant, spaced out.
+# Workday sits behind Cloudflare, which answers 429 (too many requests) to most requests from
+# GitHub's machines (seen 2027-01-01, at any pacing). One search per tenant, spaced out, from one
+# machine; refused tenants get one retry after a pause and are otherwise left for the next run.
 HOST_INTERVAL = {'www.wikidata.org': 1.5, 'autocomplete.clearbit.com': 0.6, 'myworkdayjobs.com': 1.5}
 # Platforms that rate-limit one client across all of their tenants (Workday answered 429 when many
 # tenants were read in parallel): their tenants share one request queue.
@@ -1378,7 +1379,9 @@ def cmd_run(a):
 
     if a.shard:                       # fetch only one slice and hand it to the merge step
         k, n = (int(x) for x in a.shard.split('/'))
-        part = rows[k::n]
+        # Workday companies all stay in slice 0, so Workday sees one machine reading at its own pace
+        others = [r for r in rows if r['ats'] != 'workday']
+        part = others[k::n] + ([r for r in rows if r['ats'] == 'workday'] if k == 0 else [])
         print(f"run: shard {k}/{n}: fetching {len(part)} companies")
         raw, skipped = fetch_all(http, part, a, deadline)
         os.makedirs(os.path.dirname(os.path.abspath(a.raw_out)), exist_ok=True)

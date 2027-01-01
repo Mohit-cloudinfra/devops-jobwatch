@@ -5,8 +5,8 @@ name: daily-devops-jobs
 # Why five start times: GitHub starts scheduled runs late, often by 2-5 hours (Dec 2026: the
 # 04:30 IST run started between 07:45 and 10:03 IST). The first start of the night does the work;
 # later starts exit in seconds unless that run failed or is more than 4 hours old ("due" step).
-# Why six fetch jobs: each runs on its own GitHub machine, so Workday (which rate-limits per
-# machine address) sees a sixth of the requests from each, and the whole run takes about 10 minutes.
+# Why six fetch jobs: the list is split over six GitHub machines so the whole run takes ~5 minutes.
+# All Workday companies stay in slice 0 (one machine), so Workday is read at the same pace as before.
 on:
   schedule:
     - cron: '23 16 * * *'   # 21:53 IST
