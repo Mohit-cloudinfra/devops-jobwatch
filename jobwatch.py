@@ -1383,6 +1383,7 @@ def cmd_run(a):
         part = rows[k::n]
         print(f"run: shard {k}/{n}: fetching {len(part)} companies")
         raw, skipped = fetch_all(http, part, a, deadline)
+        os.makedirs(os.path.dirname(os.path.abspath(a.raw_out)), exist_ok=True)
         save_json(a.raw_out, dict(shard=a.shard, fetched_at=run_at, skipped=skipped, requests=http.count,
                                   duration_seconds=round(time.time() - t0), results=raw))
         ok = sum(1 for v in raw.values() if v['ok'])
@@ -1391,13 +1392,15 @@ def cmd_run(a):
 
     if a.raw_in:                      # merge step: results of the fetch shards
         raw, fetch_requests = {}, 0
-        for fn in sorted(os.listdir(a.raw_in)):
+        for fn in sorted(os.listdir(a.raw_in) if os.path.isdir(a.raw_in) else []):
             if not fn.endswith('.json'): continue
             d = load_json(os.path.join(a.raw_in, fn), {})
             raw.update(d.get('results') or {})
             skipped += d.get('skipped', 0); fetch_requests += d.get('requests', 0)
             run_at = min(run_at, d.get('fetched_at') or run_at)
         print(f"run: merged {len(raw)} company results from {a.raw_in}")
+        if not raw:     # every fetch job failed: keep the last good results rather than an empty file
+            print("run: no fetch results to merge; results left unchanged"); return 1
     else:
         print(f"run: checking {len(rows)} companies with a job endpoint (window {a.hours}h)")
         try:
