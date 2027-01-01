@@ -229,6 +229,7 @@ Daily endpoints used:
 | Freshteam | `<slug>.freshteam.com/hire/widgets/jobs.json` | `created_at` | in list |
 | Breezy | `<slug>.breezy.hr/json` | `published_date` | salary |
 | Recruitee | `<slug>.recruitee.com/api/offers/` | `published_at` | in list |
+| BambooHR | `<slug>.bamboohr.com/careers/list` | detail call `datePosted` for matching titles | none |
 | Radancy (TalentBrew) | `<careers host>/<lang>/search-jobs?k=<keyword>` (job links) | none → seen-jobs file | none |
 | Workable, plain pages | the page HTML (JSON-LD JobPosting + job-like links) | none → seen-jobs file, then the job's own page | JSON-LD only |
 | Darwinbox, iCIMS, SuccessFactors login pages | **not read** (Darwinbox: Cloudflare answers 403; iCIMS: job-site names give no address to GitHub's machines; bare `career{N}.successfactors.com`: no job list without a browser). Listed in `results/health.json` under `cannot_read`. | | |
