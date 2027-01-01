@@ -233,6 +233,17 @@ Daily endpoints used:
 | Workable, plain pages | the page HTML (JSON-LD JobPosting + job-like links) | none → seen-jobs file, then the job's own page | JSON-LD only |
 | Darwinbox, iCIMS, SuccessFactors login pages | **not read** (Darwinbox: Cloudflare answers 403; iCIMS: job-site names give no address to GitHub's machines; bare `career{N}.successfactors.com`: no job list without a browser). Listed in `results/health.json` under `cannot_read`. | | |
 
+### Extra board lookup (Jan 2027)
+
+`python3 jobwatch.py detect --more-probes` (Actions > detect-job-systems > Run workflow > tick
+*more_probes*) looks for Keka, Zoho Recruit, Freshteam, Recruitee and Breezy boards under the
+names of companies with no job system found and of plain careers-page companies. Keka and Zoho
+answer for any name, so a board counts only if its page names the company and its job list loads;
+the others must list an India location. Resumable (`state/probed_more.json`). New companies going
+through detection get the same lookups. Tested on a sample first: about 3% of companies with no
+job system and 7% of plain careers pages had such a board. Sitemaps were tested too (17% list job
+pages, almost none with fresh dates) and are not used.
+
 ## Known limits
 
 - Many Indian companies post only on Naukri, LinkedIn or Instahyre. Those stay

@@ -89,6 +89,10 @@ def routes():
              "jobLocation": {"@type": "Place", "address": {"addressLocality": "Pune", "addressCountry": "IN"}}}) + '</script></html>',
         '/kappa.example/jobs/sre': '<html><script type="application/ld+json">' + json.dumps(
             {"@type": "JobPosting", "title": "SRE", "datePosted": (NOW - dt.timedelta(days=90)).strftime('%Y-%m-%d')}) + '</script></html>',
+        # no job system on file: a Keka board under the company's name
+        '/lambdaworks.keka.com/careers/': "<html><title>Lambda Works Careers</title><img src='/ats/documents/5a5a5a5a-65fe-44de-96af-5e42436d1e3c/orglogo/x.png'></html>",
+        '/lambdaworks.keka.com/careers/api/embedjobs/default/active/5a5a5a5a-65fe-44de-96af-5e42436d1e3c': [
+            {"id": 5, "title": "DevOps Engineer", "jobLocations": [{"city": "Pune", "countryName": "India"}], "publishedOn": iso(2)}],
         '/omx.fa.us2.oraclecloud.com/hcmRestApi/resources/latest/recruitingCEJobRequisitions': {"items": [{"requisitionList": [
             {"Id": "55", "Title": "Platform Engineer", "PostedDate": TODAY, "PrimaryLocation": "Pune, Maharashtra, India",
              "PrimaryLocationCountry": "IN"}]}]},
@@ -125,6 +129,7 @@ def main():
         w.writerow(dict(company_id='c8', name='Omega', category='GCC', website='omega.example', detect_status='pending_detect'))
         w.writerow(dict(company_id='c9', name='Blocked Co', category='startup', ats='darwinbox',
                         ats_endpoint='https://blocked.darwinbox.in/ms/candidate/careers', detect_status='detected_from_careers_page'))
+        w.writerow(dict(company_id='c11', name='Lambda Works Pvt Ltd', category='startup', detect_status='no_endpoint_found'))
         w.writerow(dict(company_id='c10', name='Kappa Tech', category='services', ats='html',
                         ats_endpoint='https://kappa.example/careers', detect_status='careers_page_html'))
     env = dict(os.environ, JOBWATCH_URL_REWRITE=f'http://127.0.0.1:{srv.server_port}')
@@ -145,6 +150,10 @@ def main():
     assert rows['c7']['ats'] == 'freshteam' and rows['c7']['ats_endpoint'].endswith('/hire/widgets/jobs.json'), rows['c7']
     assert rows['c8']['ats'] == 'oracle' and rows['c8']['ats_endpoint'].endswith('|CX_1'), rows['c8']
     assert 'nothing to do' in run('detect', '--auto') or True   # idle unless Sunday
+    print(run('detect', '--more-probes'))
+    rows = {r['company_id']: r for r in csv.DictReader(open(comp))}
+    assert rows['c11']['ats'] == 'keka' and rows['c11']['ats_endpoint'] == 'https://lambdaworks.keka.com/careers/', rows['c11']
+    assert rows['c10']['ats'] == 'html' and rows['c4']['ats'] == ''   # nothing found: left as they were
 
     out = run('run')
     res = json.load(open(os.path.join(tmp, 'results', 'latest.json')))
@@ -166,7 +175,7 @@ def main():
     assert ('Gamma Infra Pvt Ltd', 'DevOps Instructor') not in titles        # not an infra role
     assert ('Delta Bank', 'Site Reliability Engineer') in titles and ('Delta Bank', 'DevOps Engineer') not in titles
     assert ('Epsilon', 'Cloud Engineer') in titles and ('Omega', 'Platform Engineer') in titles
-    assert res['meta']['status'] == 'ok' and res['meta']['successes'] == 8, res['meta']
+    assert res['meta']['status'] == 'ok' and res['meta']['successes'] == 9, res['meta']
     assert not any(j['company'] == 'Kappa Tech' for j in res['jobs'])   # first look at a page: nothing is "new"
     assert all(j['confidence'] == 'high' for j in res['jobs'])
     h0 = json.load(open(os.path.join(tmp, 'results', 'health.json')))
@@ -207,7 +216,7 @@ def main():
     run('run', '--shard', '1/2', '--raw-out', os.path.join(raw, 's1.json'))
     run('run', '--raw-in', raw)
     res3 = json.load(open(os.path.join(tmp, 'results', 'latest.json')))
-    assert res3['meta']['companies_checked'] == 8 and res3['meta']['successes'] == 8, res3['meta']
+    assert res3['meta']['companies_checked'] == 9 and res3['meta']['successes'] == 9, res3['meta']
     print(run('due'))
     srv.shutdown()
     print("ALL OFFLINE TESTS PASSED")
