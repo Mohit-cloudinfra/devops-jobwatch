@@ -1,0 +1,10 @@
+company,category,tags,title,location,url,ats,posted_at,reason,confidence,senior_flag,fit_score,skills_matched,description_read,exp_min,exp_max,experience_fit,salary_text,salary_lpa_min,salary_lpa_max,salary_10lpa_plus
+Oneture Technologies Private Limited,aws_partner,aws_partner,Senior Devops Engineer,"Navi Mumbai, India",https://oneture.keka.com/careers/jobdetails/151483,keka,2026-12-31T05:33:53.057000+00:00,posted_in_window,high,yes,27,linux,yes,4.0,,stretch,,,,unknown
+PayU,GCC,,Data Platform Engineer,"Bengaluru, IN",https://careers.payu.in/PayU/job/Bengaluru-Data-Platform-Engineer/3752980/,rmk,2026-12-31T00:00:00+00:00,posted_in_window,high,,15,,no,,,unknown,,,,unknown
+Barry-Wehmiller,GCC,,Observability Engineer,"Chennai, India",https://barrywehmiller.wd1.myworkdayjobs.com/BWCareers/job/Chennai-India/Observability-Engineer_R023856,workday,2026-12-31T14:32:33.900993+00:00,posted_in_window,high,,0,,no,,,unknown,,,,unknown
+DevOps TechLab,aws_partner,aws_partner;aws_shortlist,01 Cloud Engineer (AWS) cloud open,see posting,https://devopstechlab.com/careers/,html,,new_since_last_run,low,,28,aws,no,,,unknown,,,,unknown
+DevOps TechLab,aws_partner,aws_partner;aws_shortlist,02 DevOps Engineer devops open,see posting,https://devopstechlab.com/careers/,html,,new_since_last_run,low,,15,,no,,,unknown,,,,unknown
+DevOps TechLab,aws_partner,aws_partner;aws_shortlist,03 Azure Cloud Engineer cloud open,see posting,https://devopstechlab.com/careers/,html,,new_since_last_run,low,,15,,no,,,unknown,,,,unknown
+CloudJournee,aws_partner,aws_partner;aws_shortlist,01. Job Title - Cloud Engineer,see posting,https://cloudjournee.com/careers,html,,new_since_last_run,low,,15,,no,,,unknown,,,,unknown
+CloudJournee,aws_partner,aws_partner;aws_shortlist,02. Job Title - DevOps Cloud Engineer,see posting,https://cloudjournee.com/careers,html,,new_since_last_run,low,,15,,no,,,unknown,,,,unknown
+DevOps TechLab,aws_partner,aws_partner;aws_shortlist,05 Cloud Support Engineer cloud open,see posting,https://devopstechlab.com/careers/,html,,new_since_last_run,low,,0,,no,,,unknown,,,,unknown
