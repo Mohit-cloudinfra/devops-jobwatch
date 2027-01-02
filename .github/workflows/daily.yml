@@ -2,13 +2,18 @@ name: daily-devops-jobs
 # Daily check of every company with a known job endpoint. Results land in results/latest.json,
 # results/latest.csv and results/health.json (plus a copy named for the morning they are for).
 #
-# Why five start times: GitHub starts scheduled runs late, often by 2-5 hours (Dec 2026: the
-# 04:30 IST run started between 07:45 and 10:03 IST). The first start of the night does the work;
-# later starts exit in seconds unless that run failed or is more than 4 hours old ("due" step).
+# Why seven start times: GitHub starts scheduled runs late, often by 2-6 hours, and sometimes
+# not at all (Dec 2026: the 04:30 IST run started between 07:45 and 10:03 IST; night of 1-2 Jan:
+# the first start came at 03:48 IST and one of five never ran). Starting from 18:23 IST gives a
+# late start room to land before the 05:31 IST morning search. The first start of the night does
+# the work; later starts exit in seconds unless that run failed or is more than 6 hours old, so a
+# second run refreshes the results after midnight ("due" step).
 # Why six fetch jobs: the list is split over six GitHub machines so the whole run takes ~5 minutes.
 # All Workday companies stay in slice 0 (one machine), so Workday is read at the same pace as before.
 on:
   schedule:
+    - cron: '53 12 * * *'   # 18:23 IST
+    - cron: '23 14 * * *'   # 19:53 IST
     - cron: '23 16 * * *'   # 21:53 IST
     - cron: '23 18 * * *'   # 23:53 IST
     - cron: '53 19 * * *'   # 01:23 IST
@@ -36,7 +41,7 @@ jobs:
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             echo "manual run"; echo "run=true" >> "$GITHUB_OUTPUT"
           else
-            python3 jobwatch.py due --min-gap-hours 4
+            python3 jobwatch.py due --min-gap-hours 6
           fi
   fetch:
     needs: due

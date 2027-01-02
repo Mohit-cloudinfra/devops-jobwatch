@@ -163,6 +163,8 @@ def main():
     j = titles[('Acme Cloud', 'DevOps Engineer')]
     assert j['exp_min'] == 2.0 and j['experience_fit'] == 'good' and j['salary_lpa_max'] == 12.0 and j['salary_10lpa_plus'] == 'yes', j
     assert titles[('Acme Cloud', 'Senior SRE')]['experience_fit'] == 'stretch'
+    assert titles[('Acme Cloud', 'Senior SRE')]['likely_fit'] == 'no' and 'senior' in titles[('Acme Cloud', 'Senior SRE')]['not_fit_reason']
+    assert titles[('Acme Cloud', 'DevOps Engineer')]['likely_fit'] == 'yes'
     assert ('Acme Cloud', 'Cloud Engineer') not in titles          # older than 24 h
     p = titles[('Beta', 'Platform Engineer')]
     assert p['salary_lpa_min'] == 9.0 and p['salary_lpa_max'] == 14.0, p

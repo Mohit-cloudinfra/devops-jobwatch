@@ -14,7 +14,7 @@ import argparse, csv, concurrent.futures as cf, datetime as dt, gzip, html, json
 import os, re, sys, threading, time, unicodedata, urllib.error, urllib.parse, urllib.request
 from collections import Counter
 
-VERSION = "2.3"
+VERSION = "2.4"
 HERE = os.path.dirname(os.path.abspath(__file__))
 # Generic, no personal details.
 UA = "Mozilla/5.0 (compatible; jobwatch/2.2; reads public job listings)"
@@ -67,6 +67,17 @@ TITLE_EXCLUDE_RE = re.compile(r'\b(sales|account\s+(executive|manager)|business\
 REMOTE_RE = re.compile(r'\b(remote|anywhere|work\s+from\s+home|wfh|hybrid)\b', re.I)
 SENIOR_EXCLUDE_RE = re.compile(r"\b(principal|staff|director|head|vp|vice\s+president|distinguished|"
                                r"chief|senior\s+manager|manager)\b", re.I)
+DATA_ROLE_RE = re.compile(r"\b(data\s+(platform|engineer|engineering|ops)|mlops|ml\s+ops|machine\s+learning|analytics)\b", re.I)
+
+def likely_fit(title, exp_min):
+    """Quick pre-check for the morning search: 'no' with a reason when the role is plainly not his
+    (senior title, asks 4+ years, data/ML role). It never drops a job; the search still opens the page."""
+    why = []
+    if SENIOR_FLAG_RE.search(title or ''): why.append('senior title')
+    if exp_min is not None and exp_min > 3: why.append(f'asks {exp_min:g}+ years')
+    if DATA_ROLE_RE.search(title or ''): why.append('data/ML role')
+    return ('no' if why else 'yes'), '; '.join(why)
+
 SENIOR_FLAG_RE = re.compile(r"\b(senior|sr\.?|lead|architect|iii|iv)\b", re.I)
 INDIA_RE = re.compile(r"""\b(india|bengaluru|bangalore|hyderabad|secunderabad|pune|chennai|mumbai|
     navi\s+mumbai|thane|gurugram|gurgaon|noida|greater\s+noida|delhi|new\s+delhi|ncr|kolkata|
@@ -1382,6 +1393,7 @@ def evaluate_jobs(http, r, jobs, known, first_time, cutoff, a, stats, reported):
         exp_fit = 'unknown' if exp_min is None else 'good' if exp_min <= 3 else 'stretch'
         sal_text, lpa_lo, lpa_hi = parse_salary(sal, desc)
         score, skills = fit_score(title, desc)
+        fit, fit_why = likely_fit(title, exp_min)
         hits.append(dict(
             company=r['name'], category=r['category'], tags=r.get('tags', ''), title=title,
             location=loc or 'see posting', url=j.get('url', ''), ats=r['ats'],
@@ -1391,12 +1403,13 @@ def evaluate_jobs(http, r, jobs, known, first_time, cutoff, a, stats, reported):
             exp_min='' if exp_min is None else exp_min, exp_max='' if exp_max is None else exp_max,
             experience_fit=exp_fit, salary_text=sal_text,
             salary_lpa_min='' if lpa_lo is None else lpa_lo, salary_lpa_max='' if lpa_hi is None else lpa_hi,
-            salary_10lpa_plus=('yes' if (lpa_hi or 0) >= 10 else 'no' if lpa_hi else 'unknown')))
+            salary_10lpa_plus=('yes' if (lpa_hi or 0) >= 10 else 'no' if lpa_hi else 'unknown'),
+            likely_fit=fit, not_fit_reason=fit_why))
     return hits
 
 OUT_FIELDS = ['company', 'category', 'tags', 'title', 'location', 'url', 'ats', 'posted_at', 'reason', 'confidence',
               'senior_flag', 'fit_score', 'skills_matched', 'description_read', 'exp_min', 'exp_max',
-              'experience_fit', 'salary_text', 'salary_lpa_min', 'salary_lpa_max', 'salary_10lpa_plus', 'carried_from']
+              'experience_fit', 'salary_text', 'salary_lpa_min', 'salary_lpa_max', 'salary_10lpa_plus', 'likely_fit', 'not_fit_reason', 'carried_from']
 
 def job_to_raw(j):
     return {k: (v.isoformat() if isinstance(v, (dt.datetime, dt.date)) else v) for k, v in j.items()}
@@ -1554,7 +1567,8 @@ def cmd_run(a):
     conf_rank = {'high': 0, 'medium': 1, 'low': 2}
     hits = sorted(uniq.values(), key=lambda h: h.get('posted_at') or '', reverse=True)
     hits.sort(key=lambda h: h.get('fit_score') or 0, reverse=True)
-    hits.sort(key=lambda h: conf_rank.get(h.get('confidence'), 1))   # stable: confidence, then fit, then newest
+    hits.sort(key=lambda h: h.get('likely_fit') == 'no')              # plainly-not-his roles last
+    hits.sort(key=lambda h: conf_rank.get(h.get('confidence'), 1))   # stable: confidence, likely fit, fit score, newest
     today = today_ist()
     for k in new_keys: reported.setdefault(k, today)
     old = (dt.datetime.now(IST) - dt.timedelta(days=60)).strftime('%Y-%m-%d')
