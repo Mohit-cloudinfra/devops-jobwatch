@@ -14,7 +14,7 @@ import argparse, csv, concurrent.futures as cf, datetime as dt, gzip, html, json
 import os, re, sys, threading, time, unicodedata, urllib.error, urllib.parse, urllib.request
 from collections import Counter
 
-VERSION = "2.2"
+VERSION = "2.3"
 HERE = os.path.dirname(os.path.abspath(__file__))
 # Generic, no personal details.
 UA = "Mozilla/5.0 (compatible; jobwatch/2.2; reads public job listings)"
@@ -223,6 +223,9 @@ def morning_date():
     """The morning a run is for: runs from noon IST onwards count for the next morning."""
     n = dt.datetime.now(IST)
     return (n + dt.timedelta(days=1) if n.hour >= 12 else n).strftime('%Y-%m-%d')
+
+def previous_day(day):
+    return (dt.date.fromisoformat(day) - dt.timedelta(days=1)).isoformat()
 
 def strip_html(s):
     s = html.unescape(s or '')
@@ -1393,7 +1396,7 @@ def evaluate_jobs(http, r, jobs, known, first_time, cutoff, a, stats, reported):
 
 OUT_FIELDS = ['company', 'category', 'tags', 'title', 'location', 'url', 'ats', 'posted_at', 'reason', 'confidence',
               'senior_flag', 'fit_score', 'skills_matched', 'description_read', 'exp_min', 'exp_max',
-              'experience_fit', 'salary_text', 'salary_lpa_min', 'salary_lpa_max', 'salary_10lpa_plus']
+              'experience_fit', 'salary_text', 'salary_lpa_min', 'salary_lpa_max', 'salary_10lpa_plus', 'carried_from']
 
 def job_to_raw(j):
     return {k: (v.isoformat() if isinstance(v, (dt.datetime, dt.date)) else v) for k, v in j.items()}
@@ -1533,11 +1536,21 @@ def cmd_run(a):
     new_keys = set(uniq)
     # A second run for the same morning keeps what the first one found.
     prev = load_json(os.path.join(a.out_dir, 'latest.json'), {})
-    carried = 0
-    if (prev.get('meta') or {}).get('for_date') == for_date:
+    carried = carried_yday = 0
+    prev_for = (prev.get('meta') or {}).get('for_date')
+    if prev_for == for_date:
         for h in prev.get('jobs') or []:
             k = h.get('key') or h.get('url')
             if k and k not in uniq: uniq[k] = h; carried += 1
+    elif prev_for and prev_for == previous_day(for_date):
+        # The morning search reads only latest.json. If yesterday's file landed after that search had
+        # already run (GitHub starts scheduled runs hours late), its finds would never be seen, because
+        # 'reported' keeps them out of later runs. So today's file repeats yesterday's own finds once,
+        # marked carried_from; the morning search skips roles it already listed.
+        for h in prev.get('jobs') or []:
+            k = h.get('key') or h.get('url')
+            if k and k not in uniq and not h.get('carried_from'):
+                uniq[k] = dict(h, carried_from=prev_for); carried_yday += 1
     conf_rank = {'high': 0, 'medium': 1, 'low': 2}
     hits = sorted(uniq.values(), key=lambda h: h.get('posted_at') or '', reverse=True)
     hits.sort(key=lambda h: h.get('fit_score') or 0, reverse=True)
@@ -1555,7 +1568,7 @@ def cmd_run(a):
                 companies_in_list=len(all_rows), companies_with_endpoint=len(rows),
                 companies_checked=len(results), successes=ok, failures=len(results) - ok,
                 skipped_time_limit=skipped, requests=http.count + fetch_requests, matches=len(hits),
-                new_matches=len(new_keys), carried_from_earlier_run=carried,
+                new_matches=len(new_keys), carried_from_earlier_run=carried, carried_from_yesterday=carried_yday,
                 matches_by_confidence=dict(Counter(h.get('confidence') or '-' for h in hits)),
                 dropped_for_experience=stats['dropped_experience'], dropped_foreign=stats['dropped_foreign'],
                 dropped_closed_or_old=stats['dropped_closed'] + stats['dropped_old_page'],

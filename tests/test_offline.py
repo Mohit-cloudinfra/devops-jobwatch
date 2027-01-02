@@ -193,6 +193,20 @@ def main():
     assert res2['meta']['dropped_foreign'] == 1 and res2['meta']['dropped_closed_or_old'] == 1, res2['meta']
     assert res2['meta']['carried_from_earlier_run'] == len(res['jobs']), res2['meta']   # first run's finds kept
     assert res2['meta']['new_matches'] == 1, res2['meta']                               # nothing reported twice
+    # next morning: yesterday's file may have landed after the morning search, so its own finds
+    # come along once (marked carried_from); finds that were themselves carried do not
+    lp = os.path.join(tmp, 'results', 'latest.json')
+    fake = json.load(open(lp)); real_for = fake['meta']['for_date']
+    yday = (dt.date.fromisoformat(real_for) - dt.timedelta(days=1)).isoformat()
+    fake['meta']['for_date'] = yday
+    fake['jobs'].append(dict(fake['jobs'][0], key='old-carried', url='https://x.example/old', carried_from='2000-01-01'))
+    json.dump(fake, open(lp, 'w'))
+    run('run')
+    res_n = json.load(open(lp))
+    carried = [j for j in res_n['jobs'] if j.get('carried_from') == yday]
+    assert res_n['meta']['carried_from_yesterday'] == len(res2['jobs']) == len(carried), res_n['meta']
+    assert not any(j.get('key') == 'old-carried' for j in res_n['jobs'])
+    assert res_n['meta']['new_matches'] == 0 and res_n['meta']['for_date'] == real_for, res_n['meta']
     # failures: greenhouse down 3 runs -> broken 'failing'; lever empty 3 runs after 2 full -> 'went_empty'
     STATE['gh_fail'] = True; STATE['lever_empty'] = True
     for _ in range(3): run('run')
